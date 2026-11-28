@@ -1,8 +1,9 @@
 # Book v11 (28 Nov, user: "we need a bigger expert book for the Antsy dance. it's hard to play, so more lines around
-# this one common opening"). The engine's own move for 4,994 more positions (tools/book11-positions.txt): every position
-# in the first 20 plies of the 670 dance games (Black's G, B, Q in a straight line) beyond v9 and v10. 20 s each if seen
-# twice or more, else 8 s; 6 workers x 2 threads (~2.3 h). Laid over v10 (or v9, v8). Then v11 v the installed book,
-# 200 games at 1 s; installed if >= 100/200.
+# this one common opening"; "download the most recent expert games from hivegame.com"). The engine's own move for
+# 7,436 more positions (tools/book11-positions.txt) from 990 dance games (Black's G, B, Q in a straight line), incl. all
+# dance games in Antsy's 6,813 hivegame games: every position in the first 20 plies, plus plies 20-23 seen twice, beyond
+# v9 and v10. 20 s if seen twice or more, else 6 s; 6 workers x 2 threads (~3 h). Laid over v10 (or v9, v8).
+# Then v11 v the installed book, 200 games at 1 s; installed if >= 100/200.
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
 BASE=tools/thoraxrex-book-v10.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v9.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v8.txt

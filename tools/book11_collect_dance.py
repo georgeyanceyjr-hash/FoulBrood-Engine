@@ -15,7 +15,7 @@ def work(chunk):
             pre.append(mv)
     return res
 if __name__ == '__main__':
-    G = [g['moves'] for g in json.load(open('../dance.json'))]
+    G = [g['moves'] for g in json.load(open(sys.argv[2] if len(sys.argv) > 2 else '../dance.json'))]
     with mp.Pool(4) as p: rows = [r for part in p.map(work, [G[i::8] for i in range(8)]) for r in part]
     pos = {}
     for k, ply, pre in rows:
