@@ -1,0 +1,16 @@
+# 28 Nov: test the Dock app. Open it, check the board starts and the app stays running (Dock icon), quit it the
+# way the Dock does (a Quit Apple event), check the board stopped, then open it again and leave it running.
+S=$HOME/Documents/Codex/FoulBroodData/server.json; L=results/docktest.log
+{
+echo "== $(date)"
+/usr/bin/open -a /Applications/FoulBrood.app; sleep 10
+echo "after open: server.json $( [ -f $S ] && cat $S || echo missing )"
+echo "app process: $(pgrep -lf 'FoulBrood.app/Contents/MacOS/FoulBrood' | head -2 | tr '\n' ' ')"
+echo "dock app: $(lsappinfo info -only type -app local.foulbrood.board 2>&1 | tr '\n' ' ')"
+/usr/bin/osascript -e 'tell application id "local.foulbrood.board" to quit' 2>&1; sleep 6
+echo "after quit: server.json $( [ -f $S ] && cat $S || echo missing )"
+echo "app process after quit: $(pgrep -lf 'FoulBrood.app/Contents/MacOS/FoulBrood' | tr '\n' ' ')"
+echo "server process after quit: $(pgrep -lf 'ui/server.py' | tr '\n' ' ')"
+/usr/bin/open -a /Applications/FoulBrood.app; sleep 10
+echo "reopened: server.json $( [ -f $S ] && cat $S || echo missing ) app: $(pgrep -lf 'FoulBrood.app/Contents/MacOS/FoulBrood' | tr '\n' ' ')"
+} >> $L 2>&1
