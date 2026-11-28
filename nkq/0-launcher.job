@@ -1,0 +1,11 @@
+# 28 Nov: the installed FoulBrood II becomes a Dock app (user: "can I also quit it from the Dock?").
+# Builds ui/launcher.m (Cocoa) into the app, replacing the old launcher (copy + mv), and drops LSUIElement.
+A=/Applications/FoulBrood.app/Contents
+SRC=$A/Resources/ui/launcher.m
+[ -s $SRC ] || exit 1
+/usr/bin/clang $SRC -fobjc-arc -framework Cocoa -Os -mmacosx-version-min=11.0 -o /tmp/FoulBrood.launcher > results/launcher-build.log 2>&1 || exit 1
+cp /tmp/FoulBrood.launcher $A/MacOS/FoulBrood.new && chmod 755 $A/MacOS/FoulBrood.new && mv -f $A/MacOS/FoulBrood.new $A/MacOS/FoulBrood
+/usr/libexec/PlistBuddy -c "Delete :LSUIElement" $A/Info.plist 2>/dev/null
+cp $A/Resources/ui/launcher.py $A/Resources/launcher.py
+touch /Applications/FoulBrood.app
+echo "launcher built $(date)" >> results/launcher-build.log
