@@ -1,0 +1,13 @@
+# Batch D2 (28 Nov): installed engine (v220, no book) v Nokamute, 100 games at 2 s, 1 thread, 2 random opening plies,
+# 4 at a time. Extension at depth 4 (TR_EXT4=1).
+E=$HOME/Documents/Codex/FoulBroodData/Engines; FB=$E/ThoraxRex/thoraxrex; NK=$E/Nokamute/nokamute
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM
+export TR_BOOK=none TR_EXT4=1
+TAG=nkD2-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $FB "$NK" 25 2 Base+MLP $((s*631+610000)) > results/par-nk-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt

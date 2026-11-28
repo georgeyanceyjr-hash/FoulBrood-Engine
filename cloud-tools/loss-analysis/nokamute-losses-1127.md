@@ -31,3 +31,17 @@ Replay: each position searched again for 3 s with 4 threads (`replay_losses.py`,
 - Threat detection around our own queen at low depth (pillbug/ladybug/beetle drops), and when winning.
 - Black-side eval: positions from plies 8-20 of these games with the queen boxed in; add to training.
 - Re-run v Nokamute (1,000 games) as the release gate: target 100%.
+
+## Batches of 96 v Nokamute, 28 Nov (same 96 openings each time; 2 random plies)
+| Batch | Setting | Score | Non-wins |
+|---|---|---|---|
+| A1 | as installed | 93.5/96 | 2 L, 1 D |
+| B1 | whole 2 s (TR_SOFT=100) | 83/87 (one shard stopped: Nokamute crashed, rc=101) | 4 L |
+| C1 | whole 2 s + partial iteration | 89/96 | 7 L |
+
+Using the whole time does not help (if anything worse); default kept.
+**11 of the 14 non-wins are as Black**, and the same openings lose across batches: White starting with the
+mosquito (wM first, 6 of 14), wG1;bL, wL;bG1, wP;bM, wM;bA1. So it is systematic, not luck: the random first
+moves put us in openings our nets have rarely seen (they are trained on normal openings).
+Next: A2 (A1 repeated, to measure noise), D1 caution (TR_CAUTION=30), D2 depth-4 extension (TR_EXT4=1);
+then self-play from random 2-4 ply openings (both colours) so the nets learn these positions.
