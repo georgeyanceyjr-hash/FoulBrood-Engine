@@ -1,0 +1,30 @@
+# Book v11 (28 Nov, user: "cancel all other opening runs ... start over ... make the best book").
+# A new book from scratch, every move a deep search (20-60 s, 2 threads) instead of ~1.6 s:
+#  1) HotFrass's 48 lost/drawn online games: every position it was to move in, through ply 23 (60 s)
+#  2) every opening through both sides' second moves, any first piece (799 positions, 30 s)
+#  3) positions real games reach (expert 1900+, HotFrass, the Antsy dance) seen 3+ times (20-60 s by frequency)
+# Then 200 games against the installed book (1 s/move); installs at >= 100/200 (the book rule).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
+[ -x $B/thoraxrex ] && [ -s tools/book11-positions.txt ] && [ -s $E/thoraxrex-book.txt ] || exit 1
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT
+cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v11.txt
+TR_BOOK=none TR_POLICY=$P4 python3 -u tools/makebook11.py $B/thoraxrex tools/book11-positions.txt tools/thoraxrex-book-v11.txt 6 > results/book11.log 2>&1
+[ -s tools/thoraxrex-book-v11.txt ] || exit 1
+TAG=$(date +%m%d-%H%M)
+PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v11.txt TR_POLICY=$P4 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v11.txt,TR_POLICY=$P4" MATCH_GAMES=results/games-book11-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*461+640000)) > results/par-book11-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+SC=$(grep -o "book11-inst: [0-9.]*" results/summary-$TAG.txt | awk '{print $2}')
+echo "book11 v installed: ${SC:-none}" | tee results/book11-decision.txt
+if [ -n "$SC" ] && awk "BEGIN{exit !($SC>=100)}"; then
+  cp $E/thoraxrex-book.txt $E/thoraxrex-book-before-v11.txt
+  cp tools/thoraxrex-book-v11.txt $E/thoraxrex-book.txt && echo "installed book v11" | tee -a results/book11-decision.txt
+fi
+exit 0
