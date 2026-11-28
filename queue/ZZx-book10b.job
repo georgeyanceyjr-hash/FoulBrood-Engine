@@ -1,0 +1,27 @@
+# Book v10b (28 Nov). v9 (the engine's own 30 s moves at the 707 most common positions, replacing v8's moves there)
+# lost to v8: 84/192. v10 is laid over v9, so also build v10b = v8 kept exactly as it is, plus v10's new engine moves
+# only where v8 has no move (filling v8's holes, which is what the user wants). Then v10b v the installed book,
+# 200 games at 1 s; installed if >= 100/200.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
+[ -s tools/thoraxrex-book-v10.txt ] && [ -s tools/thoraxrex-book-v9.txt ] && [ -s tools/thoraxrex-book-v8.txt ] && [ -s $E/thoraxrex-book.txt ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM
+TR_BOOK=none python3 -u tools/book_fill.py $B/thoraxrex tools/thoraxrex-book-v8.txt tools/thoraxrex-book-v10.txt tools/thoraxrex-book-v9.txt tools/book10-positions.txt tools/thoraxrex-book-v10b.txt | tee results/book10b.log
+[ -s tools/thoraxrex-book-v10b.txt ] || exit 1
+cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v10b.txt
+TAG=$(date +%m%d-%H%M)
+PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v10b.txt TR_POLICY=$P4 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v10b.txt,TR_POLICY=$P4" MATCH_GAMES=results/games-book10b-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*467+550000)) > results/par-book10b-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+SC=$(grep -o "book10b-inst: [0-9.]*" results/summary-$TAG.txt | awk '{print $2}')
+echo "book10b v installed: ${SC:-none}" | tee results/book10b-decision.txt
+if [ -n "$SC" ] && awk "BEGIN{exit !($SC>=100)}"; then
+  cp $E/thoraxrex-book.txt $E/thoraxrex-book-before-v10b.txt
+  cp tools/thoraxrex-book-v10b.txt $E/thoraxrex-book.txt && echo "installed book v10b" | tee -a results/book10b-decision.txt
+fi
+exit 0
