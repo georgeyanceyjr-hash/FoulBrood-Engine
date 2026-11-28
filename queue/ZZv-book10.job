@@ -1,15 +1,30 @@
-# Book v10 (28 Nov, user: "at least the first 4 moves should be in a book, at least all the openings played against us;
-# we're off book far too easily"). The engine's own move for 4,001 more positions (tools/book10-positions.txt): every
-# position in the first 8 plies of 4,073 expert games (both 1900+) and 243 HotFrass games, plus plies 8-9 seen 3+ times
-# or against us, beyond v9's 707. 20 s each if seen against us or twice, else 6 s; 6 workers x 2 threads (~2 h).
-# Laid over v9 (or v8 if v9 is missing). Not tested or installed on its own: v11 is built on it and tested.
+# Book v10 (28 Nov): every position up to move 4 from expert and HotFrass games, plus the Antsy dance lines up to
+# move 10-12 (user: "call both of the changes v10 then and test"). 11,437 positions (tools/book10-positions.txt), the
+# engine's own move for each (20 s if seen against us or twice, else 6 s), 6 workers x 2 threads (~5 h), laid over v9
+# (or v8). Then v10 v the installed book, 200 games at 1 s; installed if >= 100/200.
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
 BASE=tools/thoraxrex-book-v9.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v8.txt
 [ -x $B/thoraxrex ] && [ -s tools/book10-positions.txt ] && [ -s $BASE ] && [ -s $E/thoraxrex-book.txt ] || exit 1
 mkdir -p results/err
 unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT
+cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v10.txt
 TR_BOOK=none TR_POLICY=$P4 python3 -u tools/makebook10.py $B/thoraxrex tools/book10-positions.txt $BASE tools/thoraxrex-book-v10.txt 6 6 > results/book10.log 2>&1
 [ -s tools/thoraxrex-book-v10.txt ] || exit 1
-# (28 Nov, user: skip v10's own test; v11 is built on top of it and tested once against the installed book.)
+TAG=$(date +%m%d-%H%M)
+PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v10.txt TR_POLICY=$P4 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v10.txt,TR_POLICY=$P4" MATCH_GAMES=results/games-book10-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*461+530000)) > results/par-book10-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+SC=$(grep -o "book10-inst: [0-9.]*" results/summary-$TAG.txt | awk '{print $2}')
+echo "book10 v installed: ${SC:-none}" | tee results/book10-decision.txt
+if [ -n "$SC" ] && awk "BEGIN{exit !($SC>=100)}"; then
+  [ -s $E/thoraxrex-book-v8.txt ] || cp $E/thoraxrex-book.txt $E/thoraxrex-book-v8.txt
+  cp $E/thoraxrex-book.txt $E/thoraxrex-book-before-v10.txt
+  cp tools/thoraxrex-book-v10.txt $E/thoraxrex-book.txt && echo "installed book v10" | tee -a results/book10-decision.txt
+fi
 exit 0
