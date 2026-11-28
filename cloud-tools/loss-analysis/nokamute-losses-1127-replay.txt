@@ -1,0 +1,289 @@
+
+=== game 1 (-1) we are White, BlackWins, 38 plies
+ 1 w wA1            eval   16  <- we played wA1, engine now prefers wP
+ 2 b bL -wA1        eval   -2
+ 3 w wA2 wA1-       eval   24  <- we played wA2 wA1-, engine now prefers wQ wA1-
+ 4 b bB1 \bL        eval    6
+ 5 w wM wA1/        eval   36
+ 6 b bP /bB1        eval   32
+ 7 w wQ wA2\        eval   31
+ 8 b bQ -bB1        eval   37
+ 9 w wM bB1/        eval   39
+10 b bA1 bP\        eval   52
+11 w wM bB1         eval   41
+12 b bA1 /wQ        eval   46
+13 w wS1 wM/        eval   46  <- we played wS1 wM/, engine now prefers wB1 wM/
+14 b bB2 bA1\       eval   41
+15 w wM bQ          eval   26
+16 b bB2 wQ\        eval   40
+17 w wB1 \wM        eval   40
+18 b bB2 wQ         eval   23
+19 w wB2 /wB1       eval   20  <- we played wB2 /wB1, engine now prefers wS2 -wB1
+20 b bG1 bB2-       eval    9
+21 w wA3 wA2/       eval   30  <- we played wA3 wA2/, engine now prefers wA3 wA1/
+22 b bG2 bB2\       eval   20
+23 w wP \wS1        eval   43  <- we played wP \wS1, engine now prefers wL /wB2
+24 b bA1 wS1\       eval   32
+25 w wG1 wB1/       eval   43  <- we played wG1 wB1/, engine now prefers wP -wS1
+26 b bB1 wS1        eval   41
+27 w wG1 wB1-       eval  -47
+28 b bL wA3\        eval  -62
+29 w wA3 /bG2       eval  -85
+30 b bA2 bA1/       eval  -96
+31 w wA3 wB2\       eval -100
+32 b bP wA3\        eval -100
+33 w wM wA3-        eval -100
+34 b wA3 bP\        eval -100
+35 w wL /wA1        eval -100
+36 b bG3 /bB2       eval -100
+37 w wA3 wB2\       eval -100
+38 b bB2 wA1\       eval -100
+
+=== game 2 (-1) we are Black, WhiteWins, 41 plies
+ 1 w wA1            eval   16
+ 2 b bB1 wA1/       eval   -4  <- we played bB1 wA1/, engine now prefers bP wA1/
+ 3 w wM wA1\        eval   21
+ 4 b bP \bB1        eval   21  <- we played bP \bB1, engine now prefers bA1 bB1-
+ 5 w wQ -wA1        eval   36
+ 6 b bM bB1/        eval   25
+ 7 w wM /bP         eval   30
+ 8 b bQ \bP         eval   14  <- we played bQ \bP, engine now prefers bQ \bM
+ 9 w wM bP          eval    8
+10 b bM wM          eval   22
+11 w wP \wQ         eval  -12
+12 b bA1 bQ-        eval  -25  <- we played bA1 bQ-, engine now prefers bA1 \bQ
+13 w wS1 \wP        eval  -29
+14 b bA1 /wQ        eval  -31  <- we played bA1 /wQ, engine now prefers bA1 wQ\
+15 w wA2 /wS1       eval  -26
+16 b bA2 bA1\       eval  -36  <- we played bA2 bA1\, engine now prefers bA2 -bA1
+17 w wA2 /bA2       eval  -39
+18 b bB2 bA2-       eval  -51
+19 w wA2 bB2\       eval  -46
+20 b bA3 bB1/       eval  -33  <- we played bA3 bB1/, engine now prefers bL -bA1
+21 w wS1 \bQ        eval  -24
+22 b bA3 -wA2       eval  -29
+23 w wA2 wA2/       eval    1
+24 b bA3 wA1\       eval  -56
+25 w wA2 /bA2       eval  -48
+26 b bB2 bA3        eval  -72
+27 w wS2 -wP        eval  -47
+28 b bB2 wA1        eval  -80
+29 w wS2 /wS1       eval  -84
+30 b bB2 wQ         eval  -84
+31 w wG1 -wS2       eval  -45
+32 b bB2 wP         eval  -92
+33 w wG1 bM/        eval  -47
+34 b bL -bA1        eval  -47  <- we played bL -bA1, engine now prefers bL -bB2
+35 w wG2 -wS1       eval   41
+36 b bA3 -wG2       eval  100  <- we played bA3 -wG2, engine now prefers bA3 \wG2
+37 w wL wG1-        eval  100
+38 b bL wQ\         eval  100
+39 w wL wS2\        eval  100
+40 b bM wQ/         eval  100  <- we played bM wQ/, engine now prefers bA3 -wQ
+41 w wA2 \wG1       eval  100
+
+=== game 3 (-1) we are Black, WhiteWins, 27 plies
+ 1 w wM             eval   16
+ 2 b bA1 -wM        eval    7  <- we played bA1 -wM, engine now prefers bG1 wM-
+ 3 w wB1 wM\        eval   13
+ 4 b bM -bA1        eval   -6  <- we played bM -bA1, engine now prefers bM /bA1
+ 5 w wQ wB1-        eval   -9
+ 6 b bQ /bM         eval   -1
+ 7 w wA1 wB1\       eval   -1
+ 8 b bP bQ-         eval   -6
+ 9 w wA1 -bQ        eval   -6
+10 b bM wQ/         eval  -23
+11 w wB2 \wA1       eval   -9
+12 b bB1 bM-        eval  -48
+13 w wB2 \bQ        eval  -17
+14 b bB1 wQ-        eval  -53
+15 w wB2 bQ         eval  -48
+16 b bB1 wQ         eval  -51
+17 w wG1 wA1\       eval    6
+18 b bL bB1\        eval  -63  <- we played bL bB1\, engine now prefers bB2 bB1-
+19 w wS1 \wB2       eval   83
+20 b bA2 bB1-       eval   80
+21 w wP wG1\        eval   87
+22 b bM wP-         eval  100  <- we played bM wP-, engine now prefers bA2 wP-
+23 w wA2 /wG1       eval  100
+24 b bB2 bB1/       eval  100  <- we played bB2 bB1/, engine now prefers bA3 bB1/
+25 w wA2 wB2\       eval  100
+26 b bB1 \wQ        eval  100
+27 w wB2 -bA1       eval  100
+
+=== game 4 (-3) we are Black, WhiteWins, 35 plies
+ 1 w wS1            eval   16
+ 2 b bA1 wS1-       eval   -6  <- we played bA1 wS1-, engine now prefers bP \wS1
+ 3 w wA1 \wS1       eval   11
+ 4 b bP bA1\        eval    8  <- we played bP bA1\, engine now prefers bM bA1-
+ 5 w wP /wA1        eval   16
+ 6 b bQ bP-         eval   30
+ 7 w wQ -wP         eval   14
+ 8 b bM \bQ         eval   22
+ 9 w wA1 bQ\        eval   24
+10 b bM wQ\         eval    4
+11 w wB1 wA1-       eval    6
+12 b bB1 bM\        eval    8
+13 w wB1 \wB1       eval    4
+14 b wQ /wS1        eval  -39
+15 w wB1 bQ         eval  -50
+16 b bB1 wQ         eval  -45
+17 w wG1 wA1/       eval  -35
+18 b bB2 bB1\       eval  -69
+19 w wG2 \wG1       eval  -71
+20 b bS1 /bB1       eval  -85
+21 w bM -wP         eval  -45
+22 b bA2 bS1\       eval  -80  <- we played bA2 bS1\, engine now prefers bL bS1\
+23 w wG3 wG1\       eval  -35
+24 b bA2 wG3\       eval   71
+25 w wL wG1/        eval  100
+26 b bM /wP         eval  100
+27 w wP -wP         eval  100
+28 b bA2 -wS1       eval  100
+29 w bM \bA2        eval  100
+30 b bB1 wQ-        eval  100
+31 w wS1 -wG2       eval  100
+32 b bP bB1\        eval  100
+33 w wG3 /wB1       eval  100
+34 b bM wQ/         eval  100  <- we played bM wQ/, engine now prefers bA1 wQ/
+35 w wL bA1\        eval  100
+
+=== game 5 (-5) we are Black, WhiteWins, 55 plies
+ 1 w wM             eval   16
+ 2 b bP -wM         eval   10  <- we played bP -wM, engine now prefers bG1 wM-
+ 3 w wP wM/         eval   17
+ 4 b bB1 \bP        eval   11  <- we played bB1 \bP, engine now prefers bA1 \bP
+ 5 w wQ wP\         eval   13
+ 6 b bQ -bB1        eval   21  <- we played bQ -bB1, engine now prefers bA1 /bP
+ 7 w wB1 wM\        eval   22
+ 8 b bM bQ\         eval   -6
+ 9 w wB1 bP\        eval    7
+10 b bA1 /bQ        eval  -18
+11 w wB1 bP         eval   -6
+12 b bB1 wB1        eval  -29
+13 w wA1 wP/        eval  -34
+14 b bA1 \wA1       eval  -43  <- we played bA1 \wA1, engine now prefers bA1 wA1/
+15 w wB2 wM\        eval  -44
+16 b bB2 bQ-        eval  -43
+17 w wA2 wA1-       eval  -29
+18 b bA2 /bB1       eval  -51
+19 w wA2 -bQ        eval  -42
+20 b bM wB2\        eval  -51
+21 w wQ /bA1        eval  -53
+22 b bA3 bQ\        eval  -57  <- we played bA3 bQ\, engine now prefers bL bQ\
+23 w wA1 bA2\       eval  -61
+24 b bM wB2         eval  -66  <- we played bM wB2, engine now prefers bA3 /wA1
+25 w wA2 wA2\       eval  -74
+26 b bQ \wA2        eval  -86
+27 w wA3 /wA2       eval  -88
+28 b bS1 bM-        eval  -88
+29 w wS1 /wA3       eval  -90
+30 b bM wM          eval  -91
+31 w wS1 -bQ        eval  -91
+32 b bM wP          eval  -90
+33 w wA3 \bQ        eval  -83
+34 b bS2 bA1-       eval  -97  <- we played bS2 bA1-, engine now prefers bB2 /wQ
+35 w wS2 -wA3       eval  -51
+36 b bS2 \wQ        eval  -56
+37 w wS2 bQ/        eval  -18
+38 b bS1 wA1\       eval  -19
+39 w wG1 -wA3       eval   -3
+40 b bA1 -wG1       eval   30
+41 w wG2 wS2/       eval   43
+42 b bS2 wG2-       eval   15
+43 w wG3 -wG2       eval   24
+44 b bL bS1-        eval   24  <- we played bL bS1-, engine now prefers bG1 /bA1
+45 w wL -wG3        eval   44
+46 b bL -wB2        eval   48
+47 w wL wS1\        eval   48
+48 b bA1 \wG3       eval  100
+49 w wG1 wL\        eval  100
+50 b bA2 /wG1       eval  100
+51 w wB2 bL\        eval  100
+52 b bM wM-         eval  100  <- we played bM wM-, engine now prefers bB1 wM
+53 w wA1 \wG2       eval  100
+54 b bS2 \wQ        eval  100
+55 w wG3 wS2\       eval  100
+
+=== game 6 (-5) we are White, BlackWins, 46 plies
+ 1 w wS1            eval   16  <- we played wS1, engine now prefers wP
+ 2 b bB1 -wS1       eval   -1
+ 3 w wB1 wS1/       eval   24  <- we played wB1 wS1/, engine now prefers wA1 wS1/
+ 4 b bP -bB1        eval   12
+ 5 w wQ wB1-        eval    6
+ 6 b bQ /bP         eval    7
+ 7 w wA1 wS1\       eval   17  <- we played wA1 wS1\, engine now prefers wM /wQ
+ 8 b bA1 bP\        eval    9
+ 9 w wP /wQ         eval   15
+10 b bA1 wQ/        eval   15
+11 w wA1 bQ\        eval   18
+12 b bB2 \bA1       eval   15
+13 w wB2 /wA1       eval   33
+14 b bB2 bA1        eval   24
+15 w wM wB2-        eval   32  <- we played wM wB2-, engine now prefers wB2 -wA1
+16 b bB2 wQ         eval   29
+17 w wB1 bB2        eval   66
+18 b bM \bB1        eval   66
+19 w wB2 wA1        eval   76
+20 b bM bP          eval   71
+21 w wM wB2         eval   85
+22 b bS1 \bA1       eval   89
+23 w wM bQ          eval   96
+24 b bS1 bA1\       eval   96
+25 w wM bM          eval   97
+26 b bA2 -bQ        eval   98
+27 w wB2 bQ         eval   98
+28 b bS2 bS1/       eval   98
+29 w wA1 -bA2       eval   99  <- we played wA1 -bA2, engine now prefers wA1 /bA2
+30 b bS2 -bA1       eval   98
+31 w wA2 wP\        eval   98
+32 b bG1 \bS2       eval   98
+33 w wA3 wS1\       eval   98
+34 b bG1 wB1\       eval   98
+35 w wS2 wB2\       eval   98  <- we played wS2 wB2\, engine now prefers wL wB2\
+36 b bL bA1/        eval   98
+37 w wA3 bL-        eval   99
+38 b bG2 \bS2       eval   99
+39 w wL /wA2        eval   97  <- we played wL /wA2, engine now prefers bG1 wS1\
+40 b bA3 bS1-       eval -100
+41 w wA1 -bS2       eval -100  <- we played wA1 -bS2, engine now prefers bG1 wS1\
+42 b bG3 -bL        eval -100
+43 w bG1 wS1\       eval -100
+44 b bA2 wB1\       eval -100
+45 w wB2 wS2/       eval -100
+46 b bG3 wA1\       eval -100
+
+=== game 7 (-6) we are Black, WhiteWins, 33 plies
+ 1 w wG1            eval   16
+ 2 b bB1 /wG1       eval    9  <- we played bB1 /wG1, engine now prefers bP /wG1
+ 3 w wS1 wG1/       eval   22
+ 4 b bM -bB1        eval    0  <- we played bM -bB1, engine now prefers bA1 bB1\
+ 5 w wP wS1\        eval   14
+ 6 b bA1 /bB1       eval   11
+ 7 w wQ wP-         eval    4
+ 8 b bQ bB1\        eval   10
+ 9 w wS1 \bM        eval    7
+10 b bA2 bQ-        eval   -1
+11 w wA1 \wP        eval   10
+12 b bA2 wA1/       eval   13  <- we played bA2 wA1/, engine now prefers bA1 wA1/
+13 w wA2 wS1/       eval   21
+14 b bA1 wQ\        eval    2
+15 w wA2 /bQ        eval   13
+16 b bB2 bA1-       eval  -11
+17 w wA3 /wA2       eval   -1
+18 b bB2 bA1        eval  -15
+19 w wA3 wG1\       eval  -10
+20 b bP /bB2        eval  -32  <- we played bP /bB2, engine now prefers bP /bM
+21 w wS2 -wA2       eval   -6
+22 b bB2 wQ         eval  -51
+23 w wS2 bQ\        eval  -28
+24 b bS1 bB2/       eval  -23  <- we played bS1 bB2/, engine now prefers bA3 bB2-
+25 w wL /wA2        eval   53
+26 b bA2 /wL        eval  100
+27 w wM wA2\        eval  100
+28 b bP wA3-        eval  100
+29 w wG1 wA3\       eval  100
+30 b wA3 wG1-       eval  100
+31 w bP /wP         eval  100
+32 b bB2 wQ-        eval  100
+33 w wM bM\         eval  100
