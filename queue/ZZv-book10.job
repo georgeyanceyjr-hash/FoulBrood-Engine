@@ -1,6 +1,6 @@
 # Book v10 (28 Nov): every position up to move 4 from expert and HotFrass games, plus the Antsy dance lines up to
 # move 10-12 (user: "call both of the changes v10 then and test"). 11,437 positions (tools/book10-positions.txt), the
-# engine's own move for each (20 s if seen against us or twice, else 6 s), 6 workers x 2 threads (~5 h), laid over v9
+# engine's own move for each (20 s if seen against us or twice, else 6 s), 4 workers x 2 threads (~7 h; 4 cores left for the Nokamute batches), laid over v9
 # (or v8). Then v10 v the installed book, 200 games at 1 s; installed if >= 100/200.
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
@@ -9,7 +9,7 @@ BASE=tools/thoraxrex-book-v9.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v8.t
 mkdir -p results/err
 unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT
 cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v10.txt
-TR_BOOK=none TR_POLICY=$P4 python3 -u tools/makebook10.py $B/thoraxrex tools/book10-positions.txt $BASE tools/thoraxrex-book-v10.txt 6 6 > results/book10.log 2>&1
+TR_BOOK=none TR_POLICY=$P4 python3 -u tools/makebook10.py $B/thoraxrex tools/book10-positions.txt $BASE tools/thoraxrex-book-v10.txt 6 4 > results/book10.log 2>&1
 [ -s tools/thoraxrex-book-v10.txt ] || exit 1
 TAG=$(date +%m%d-%H%M)
 PIDS=()

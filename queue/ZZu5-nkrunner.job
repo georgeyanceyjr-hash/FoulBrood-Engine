@@ -1,0 +1,5 @@
+# Starts tools/nk_runner.sh in the background (a second runner for the Nokamute batches, 4 games at a time), then
+# returns so the main queue carries on with the book (v10 now uses 4 workers = 8 cores; the runner uses the other 4).
+( nohup /bin/zsh tools/nk_runner.sh >> results/nk_runner.log 2>&1 & )
+sleep 2
+exit 0
