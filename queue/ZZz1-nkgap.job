@@ -1,0 +1,22 @@
+# Nokamute gap, step 1 (28 Nov evening, user: "examine the loss, compare to nokamute losses and begin closing the nokamute gap").
+#  a) baseline: the INSTALLED engine with book v11 (what HotFrass plays) v Nokamute, 100 games at 2 s, 2 random opening plies
+#  b) at the same time: every position of the 32 Nokamute non-wins + the AlphaHive loss, searched 10 s (no book)
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; FB=$E/ThoraxRex/thoraxrex; NK=$E/Nokamute/nokamute
+[ -x $FB ] && [ -x $NK ] || exit 1
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_BOOK TR_CAUTION
+TAG=nkE1-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $FB "$NK" 25 2 Base+MLP $((s*733+620000)) > results/par-nk-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+rm -f results/critical-[0-9].jsonl
+for s in 0 1 2 3 4 5; do
+  ( TR_BOOK=none python3 -u tools/critical.py $FB tools/critical-input.txt 10 $s 6 results/critical-$s.jsonl > results/critical-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+exit 0
