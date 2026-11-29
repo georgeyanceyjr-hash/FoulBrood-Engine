@@ -5,6 +5,7 @@ usage: loss_data.py results_dir hivebot_games.jsonl out.jsonl
 import sys, json, glob, os
 rdir, hb, outs = sys.argv[1:4]
 games = {}
+SKIP = set(filter(None, os.environ.get('LOSS_SKIP', 'Antsy,Formi').split(',')))
 def add(moves, res):  # res: 1 White won, 0 Black won, 0.5 draw
     key = ';'.join(moves)
     if len(moves) >= 12: games[key] = (moves, res)
@@ -20,6 +21,8 @@ for l in open(hb):
     g = json.loads(l)
     if g.get('bot') != 'HotFrass' or g.get('result') not in ('White won', 'Black won', 'Draw'): continue
     won = (g['result'] == 'White won' and g['white'] == 'HotFrass') or (g['result'] == 'Black won' and g['black'] == 'HotFrass')
+    opp = g['black'] if g['white'] == 'HotFrass' else g['white']
+    if opp in SKIP: continue  # far stronger bots: their wins teach less than losses to near-equal opponents
     if not won: add(list(g['moves']), {'White won': 1, 'Black won': 0}.get(g['result'], 0.5))
 with open(outs, 'w') as f:
     for moves, res in games.values(): f.write(json.dumps({'gt': 'Base+MLP', 'moves': moves, 'result': res}, separators=(',', ':')) + '\n')
