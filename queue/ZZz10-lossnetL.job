@@ -1,0 +1,36 @@
+# 29 Nov, after ZZz9: the relabelled-loss data had to be redone (my filter emptied lossrl-*.jsonl at 10:10: relabel
+# rewrites the moves in its own notation, so they no longer matched the loss list). Redo it for the 172 near-strength
+# losses (Nokamute + AlphaHive), on 10 cores, then train q23L = usual data + sp17 x2 + relabelled losses x10, and test
+# it against the installed engine (200 games at 1 s, no book). Nothing is installed.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; B=h2h/v220; D=data/pp; G=results/datagen
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $B/thoraxrex ] && [ -x $PY ] && [ -s $D/sp17_train.csv ] && [ -s tools/loss-games.jsonl ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+mkdir -p results/err; PIDS=()
+for s in 0 1 2 3 4 5 6 7 8 9; do
+  ( TR_BOOK=none TR_NET=$NET ./$B/thoraxrex relabel tools/loss-games.jsonl $G/lossrlL-$s.jsonl 3000 $s 10 1 > /dev/null 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+cat $G/lossrlL-*.jsonl > $G/lossrlL_train.jsonl
+echo "relabelled (redo): $(wc -l < $G/lossrlL_train.jsonl) games" | tee -a results/lossnet.log
+./$B/thoraxrex dumpfeat $G/lossrlL_train.jsonl $D/lossrlL_train.csv extra > /dev/null 2>&1
+[ -s $D/lossrlL_train.csv ] || exit 1
+echo "rows: losses $(wc -l < $D/lossrlL_train.csv)" | tee -a results/lossnet.log
+A=$D/sp2_train.csv; for i in 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -s $D/sp${i}_train.csv ] && A=$A,$D/sp${i}_train.csv; done
+H=$D/hg_all.csv; S=$D/sp17_train.csv; L=$D/lossrlL_train.csv
+LX=$L; for k in 2 3 4 5 6 7 8 9 10; do LX=$LX,$L; done
+[ -s tools/net_q23L.txt ] || EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $A,$H,$S,$S,$LX,val:$D/sp5_val.csv tools/net_q23L.txt 64 32 0.5 16 > results/tq23L.log 2>&1
+[ -s tools/net_q23L.txt ] || exit 1
+export TR_BOOK=none
+P4=$PWD/tools/policy_v4.txt
+TAG=$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_NET=$PWD/tools/net_q23L.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-q23L-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*443+470000)) > results/par-q23L-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee -a results/lossnet.log
+exit 0
