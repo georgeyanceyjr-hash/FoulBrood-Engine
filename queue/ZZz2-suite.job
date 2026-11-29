@@ -1,0 +1,22 @@
+# Nokamute gap, step 2 (28-29 Nov night): the loss suite. 60 start positions taken just before (a) and two moves
+# before (b) where each of the 33 losses turned. From each, our engine plays on v Nokamute at 2 s.
+# Variants (one new build, v221 = v220 + TR_QDEF/TR_DANGER switches, both off by default):
+#   base | qdef (leaf search defends a five-neighbour queen) | danger4 (no pruning with 4 round our queen)
+#   qdef+danger4 | caution50 | qdef+danger4+caution50
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute
+mkdir -p results/err h2h/v221
+cargo build --release > results/build-v221.log 2>&1 || exit 1
+cp target/release/thoraxrex h2h/v221/thoraxrex && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt h2h/v221/ || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER
+export TR_BOOK=none
+for V in "base:" "qdef:TR_QDEF=1" "danger4:TR_DANGER=4" "qd4:TR_QDEF=1,TR_DANGER=4" "cau50:TR_CAUTION=50" "all3:TR_QDEF=1,TR_DANGER=4,TR_CAUTION=50"; do
+  n=${V%%:*}; ev=${V#*:}; rm -f results/suite-$n-*.tsv; PIDS=()
+  for s in 0 1 2 3 4 5 6 7; do
+    ( PO_ENV="TR_BOOK=none${ev:+,$ev}" MATCH_ERRDIR=results/err python3 -u tools/playout.py $PWD/h2h/v221/thoraxrex $NK tools/suite-starts.tsv 2 $s 8 results/suite-$n-$s.tsv > results/suite-$n-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait "${PIDS[@]}"
+  echo "$n: $(cat results/suite-$n-*.tsv | grep -c WIN)/$(cat results/suite-$n-*.tsv | wc -l) won" | tee -a results/suite-summary.txt
+done
+exit 0

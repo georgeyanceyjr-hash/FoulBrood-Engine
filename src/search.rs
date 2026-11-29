@@ -522,7 +522,7 @@ impl<'a> Worker<'a> {
             return self.qsearch(alpha, beta, ply, 0);
         }
         let me = self.b.side();
-        let in_danger = self.b.queen_neighbors(me) >= 5 || self.b.queen_neighbors(1 - me) >= 5;
+        let in_danger = self.b.queen_neighbors(me) >= danger_me() || self.b.queen_neighbors(1 - me) >= 5;
         let se = if !pv && ply > 0 { evaluate(&mut self.b) } else { -INF };
         // reverse futility
         if rfp_on() && !pv && ply > 0 && !in_danger && depth <= 3 && se - 110 * depth >= beta && beta.abs() < MATE - 1000 {
@@ -795,6 +795,37 @@ impl<'a> Worker<'a> {
         best
     }
 
+    /// Side to move can surround the other queen right now.
+    fn opp_wins_now(&mut self) -> bool {
+        let me = self.b.side();
+        let other = 1 - me;
+        if !self.b.queen_placed(other) || self.b.queen_neighbors(other) < 5 {
+            return false;
+        }
+        let mut mv = Vec::new();
+        self.b.legal_moves(&mut mv);
+        for &m in &mv {
+            if m.is_pass() {
+                continue;
+            }
+            let u = self.b.make(m);
+            let r = self.b.result();
+            self.b.unmake(u);
+            if r != 0 && r != 3 && r - 1 == me {
+                return true;
+            }
+        }
+        false
+    }
+    /// `who` (not to move) could surround our queen if it were their turn.
+    fn threat_win(&mut self, who: u8) -> bool {
+        let _ = who;
+        let u = self.b.make(Move::PASS);
+        let w = self.opp_wins_now();
+        self.b.unmake(u);
+        w
+    }
+
     /// Draw score with contempt: the engine dislikes draws a little.
     #[inline(always)]
     fn draw_score(&self, ply: usize) -> i32 {
@@ -828,6 +859,48 @@ impl<'a> Worker<'a> {
         let eqn = self.b.queen_neighbors(opp);
         if ply >= MAX_PLY - 2 {
             return stand;
+        }
+        // TR_QDEF: our own queen has five neighbours and the opponent threatens to fill the sixth.
+        // Standing pat would ignore a mate in one: search every move that stops it instead (none: lost).
+        if qdef() && qd < 6 && self.b.queen_placed(me) && self.b.queen_neighbors(me) >= 5 && self.threat_win(opp) {
+            // our own win first
+            let mut mv = std::mem::take(&mut self.moves[ply]);
+            self.b.legal_moves(&mut mv);
+            let mut defs: Vec<Move> = Vec::new();
+            for &m in &mv {
+                let u = self.b.make(m);
+                let r = self.b.result();
+                if r != 0 && r != 3 && r - 1 == me {
+                    self.b.unmake(u);
+                    self.moves[ply] = mv;
+                    return MATE - ply as i32 - 1;
+                }
+                let safe = r == 0 && !self.opp_wins_now();
+                self.b.unmake(u);
+                if safe {
+                    defs.push(m);
+                }
+            }
+            self.moves[ply] = mv;
+            if defs.is_empty() {
+                return -MATE + ply as i32 + 2;
+            }
+            let mut best = -INF;
+            for &m in &defs {
+                let u = self.b.make(m);
+                let v = -self.qsearch(-beta, -alpha.max(best), ply + 1, qd + 1);
+                self.b.unmake(u);
+                if self.stopped {
+                    return 0;
+                }
+                if v > best {
+                    best = v;
+                    if v >= beta {
+                        break;
+                    }
+                }
+            }
+            return best;
         }
         if eqn < 4 && stand >= beta {
             return stand;
@@ -932,6 +1005,14 @@ fn null_on() -> bool {
 fn drawc() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *D.get_or_init(|| std::env::var("TR_DRAWC").map(|v| v != "0").unwrap_or(true))
+}
+fn qdef() -> bool {
+    static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_QDEF").map(|v| v != "0").unwrap_or(false))
+}
+fn danger_me() -> u32 {
+    static D: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_DANGER").ok().and_then(|v| v.parse().ok()).unwrap_or(5))
 }
 fn ext4() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
