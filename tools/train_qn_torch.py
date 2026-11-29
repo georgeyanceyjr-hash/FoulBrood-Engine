@@ -75,7 +75,9 @@ def val_loss(ix):
             xb, yb = rows(ix[s:s + 65536]); tot += float(((torch.sigmoid(net(xb)) - yb) ** 2).sum())
     net.train(); return tot / len(ix)
 
-best = (val_loss(vit), None, -1); init_loss = best[0]; print('val loss init', round(best[0], 5), flush=True)
+best = (val_loss(vit), None, -1); init_loss = best[0]
+print('val loss init', round(best[0], 5), flush=True)
+if not np.isfinite(init_loss): sys.exit('the data gives no usable starting loss (nan/inf): no net written')
 for ep in range(EPOCHS):
     perm = tit[torch.randperm(len(tit), device=tit.device)]
     for s in range(0, len(perm), B):
@@ -84,6 +86,8 @@ for ep in range(EPOCHS):
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
     v = val_loss(vit)
     print('epoch', ep, 'train', round(val_loss(tit[:200000]), 5), 'val', round(v, 5), f'{time.time()-t0:.0f}s', flush=True)
+    if ep == 0 and (not np.isfinite(v) or v > init_loss - 0.001):
+        sys.exit(f'stopped after the first epoch: not learning (val {v} from {init_loss}); no net written')
     if v < best[0]: best = (v, {k: t.detach().cpu().clone() for k, t in net.state_dict().items()}, ep)
 if best[1] is None or not np.isfinite(best[0]) or best[0] > init_loss - 0.002:
     sys.exit(f'did not learn (val {best[0]} from {init_loss}): no net written')

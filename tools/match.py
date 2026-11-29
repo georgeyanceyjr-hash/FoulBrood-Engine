@@ -1,5 +1,8 @@
 """Play a UHP engine match. usage: match.py engA engB games secs [gametype] [seed]"""
 import random, sys, time, os
+# Tests are held while queue/NO-TESTS exists (29 Nov: no games until the trainer is confirmed fixed).
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'queue', 'NO-TESTS')):
+    print('tests on hold (queue/NO-TESTS)', flush=True); sys.exit(0)
 sys.path.insert(0, os.path.dirname(__file__))
 from uhp import Engine
 
@@ -83,6 +86,8 @@ def main():
     seconds = ['bG1','bS1','bB1','bA1','bL','bP','bM']
     dirs = ['-wX', 'wX-', '/wX', 'wX/', '\\wX', 'wX\\']
     for i in range(n // 2):
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'queue', 'NO-TESTS')):
+            print('stopped: tests on hold (queue/NO-TESTS)', flush=True); break  # lets a running test be stopped from outside
         f = rng.choice(firsts); s = rng.choice(seconds); dr = rng.choice(dirs).replace('wX', f)
         opening = [f, f'{s} {dr}']
         extra = int(os.environ.get('MATCH_RANDPLIES', '0'))
