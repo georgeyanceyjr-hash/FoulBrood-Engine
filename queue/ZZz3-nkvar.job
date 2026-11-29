@@ -1,0 +1,19 @@
+# Nokamute gap, step 3: every variant of v221 v Nokamute, 400 games each at 1 s (losses show up more at 1 s),
+# book v11, 2 random opening plies, 8 at a time. Same seeds for every variant (same openings).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$PWD/h2h/v221/thoraxrex
+[ -x $B ] || exit 1
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER
+export TR_BOOK=$E/ThoraxRex/thoraxrex-book.txt
+for V in "base:" "qdef:TR_QDEF=1" "danger4:TR_DANGER=4" "qd4:TR_QDEF=1 TR_DANGER=4" "cau50:TR_CAUTION=50" "all3:TR_QDEF=1 TR_DANGER=4 TR_CAUTION=50"; do
+  n=${V%%:*}; ev=${V#*:}; TAG=nkV-$n-$(date +%m%d-%H%M); PIDS=()
+  for s in 1 2 3 4 5 6 7 8; do
+    ( env $ev MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+      python3 -u tools/match.py $B "$NK" 50 1 Base+MLP $((s*977+650000)) > results/par-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait "${PIDS[@]}"
+  python3 tools/sumpar.py results "$TAG" | sed "s/^/$n /" | tee -a results/nkvar-summary.txt
+done
+exit 0

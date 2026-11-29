@@ -1,0 +1,33 @@
+# Nokamute gap, step 4: a bigger loss sample. Every non-win from the ZZz3 variant batches (1 s games) gets the
+# critical-position search (10 s at each of our moves, no book), and the unchanged engine plays 300 games at 2 s
+# to pin down the loss rate at the usual test speed.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$PWD/h2h/v221/thoraxrex
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER TR_BOOK
+python3 - <<'PY'
+import glob
+out=[]
+for f in sorted(glob.glob('results/games-nkV-*.txt')):
+    v=f.split('games-nkV-')[1].split('-')[0]
+    for i,l in enumerate(open(f)):
+        p=l.split(' ',2)
+        if len(p)<3: continue
+        res,side=p[0],p[1].split('=')[1]
+        if (res=='WhiteWins' and side=='W') or (res=='BlackWins' and side=='B'): continue
+        out.append(f"{v}:{f.split('/')[-1][:-4]}:{i}:{res}\t{side}\t{p[2].strip()}")
+open('tools/critical-input2.txt','w').write('\n'.join(out)+'\n'); print(len(out),'losses')
+PY
+rm -f results/critical2-[0-9].jsonl; PIDS=()
+for s in 0 1 2 3 4; do
+  ( TR_BOOK=none python3 -u tools/critical.py $B tools/critical-input2.txt 10 $s 5 results/critical2-$s.jsonl > results/critical2-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+TAG=nkB2s-$(date +%m%d-%H%M)
+for s in 1 2 3 4 5 6; do
+  ( TR_BOOK=$E/ThoraxRex/thoraxrex-book.txt MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $B "$NK" 50 2 Base+MLP $((s*977+650000)) > results/par-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+exit 0

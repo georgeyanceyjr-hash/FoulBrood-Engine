@@ -1,0 +1,15 @@
+# Nokamute gap, step 6: does more thinking time close the gap? (The 10 s re-search picked a different move just
+# before the turn in 55 of 68 new losses.) Unchanged engine at 4 s, Nokamute at 2 s, 240 games, same seeds.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$PWD/h2h/v221/thoraxrex
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER
+export TR_BOOK=$E/ThoraxRex/thoraxrex-book.txt
+TAG=nkT4-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_SECS_B=2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $B "$NK" 30 4 Base+MLP $((s*977+650000)) > results/par-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+exit 0

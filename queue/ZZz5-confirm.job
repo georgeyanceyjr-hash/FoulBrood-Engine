@@ -1,0 +1,24 @@
+# Nokamute gap, step 5: confirm the caution variants at the usual 2 s (same seeds/openings as ZZz4's base run),
+# then a no-harm match: all3 v the installed engine (both with book v11), 200 games at 1 s.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$PWD/h2h/v221/thoraxrex
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER
+export TR_BOOK=$E/ThoraxRex/thoraxrex-book.txt
+for V in "all3:TR_QDEF=1 TR_DANGER=4 TR_CAUTION=50" "cau50:TR_CAUTION=50"; do
+  n=${V%%:*}; ev=${V#*:}; TAG=nkC2s-$n-$(date +%m%d-%H%M); PIDS=()
+  for s in 1 2 3 4 5 6; do
+    ( env $ev MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+      python3 -u tools/match.py $B "$NK" 50 2 Base+MLP $((s*977+650000)) > results/par-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait "${PIDS[@]}"
+done
+TAG=nh-all3-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_QDEF=1 TR_DANGER=4 TR_CAUTION=50 MATCH_OPPENV="TR_BOOK=$TR_BOOK" MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $B "$E/ThoraxRex/thoraxrex" 25 1 Base+MLP $((s*461+660000)) > results/par-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+exit 0
