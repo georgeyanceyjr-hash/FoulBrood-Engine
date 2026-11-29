@@ -1,0 +1,31 @@
+# 29 Nov 11:30: ZZz10's nets came out NaN (the first trainer fix copied batches to the GPU unsafely). Trainer fixed again:
+# the rows now go to the GPU in blocks under 2^31 numbers, and a net that does not learn is not written at all.
+# Train q23L (usual + sp17 x2 + relabelled near-strength losses x10) and q23s (usual + sp17); each that was written plays
+# the installed engine, 200 games at 1 s, no book. Nothing is installed.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; B=h2h/v220; D=data/pp
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $B/thoraxrex ] && [ -x $PY ] && [ -s $D/sp17_train.csv ] && [ -s $D/lossrlL_train.csv ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+mkdir -p results/err
+A=$D/sp2_train.csv; for i in 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -s $D/sp${i}_train.csv ] && A=$A,$D/sp${i}_train.csv; done
+H=$D/hg_all.csv; S=$D/sp17_train.csv; L=$D/lossrlL_train.csv
+LX=$L; for k in 2 3 4 5 6 7 8 9 10; do LX=$LX,$L; done
+rm -f tools/net_q23L.txt tools/net_q23s.txt
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $A,$H,$S,$S,$LX,val:$D/sp5_val.csv tools/net_q23L.txt 64 32 0.5 16 > results/tq23L.log 2>&1
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $A,$H,$S,val:$D/sp5_val.csv tools/net_q23s.txt 64 32 0.5 16 > results/tq23s.log 2>&1
+export TR_BOOK=none
+P4=$PWD/tools/policy_v4.txt
+for N in q23L q23s; do
+  [ -s tools/net_$N.txt ] || { echo "$N: not trained (see results/t$N.log), not tested" | tee -a results/lossnet.log; continue; }
+  TAG=$(date +%m%d-%H%M); PIDS=()
+  for s in 1 2 3 4 5 6 7 8; do
+    ( TR_NET=$PWD/tools/net_$N.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-$N-inst-$TAG-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*443+470000)) > results/par-$N-inst-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait "${PIDS[@]}"
+  python3 tools/sumpar.py results "$TAG" | sed "s/^/$N /" | tee -a results/lossnet.log
+  sleep 61
+done
+exit 0

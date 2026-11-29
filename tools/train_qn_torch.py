@@ -39,19 +39,22 @@ for s0 in range(0, total, 200000):
     c = X[s0:s0 + 200000][~isval[s0:s0 + 200000]].astype(np.float64); S1 += c.sum(0); S2 += (c * c).sum(0)
 mean = (S1 / len(ti)).astype(np.float32); std = (np.sqrt(np.maximum(S2 / len(ti) - (S1 / len(ti)) ** 2, 0)) + 1e-6).astype(np.float32)
 X -= mean; X /= std  # in place: only one copy on the CPU side
-# One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving): above that the rows stay
-# in main memory and each batch is copied over.
-BIG = dev != 'cpu' and total * ncols >= 2**31 - 2**20
-if BIG:
-    Xt = torch.from_numpy(X); Yt = torch.from_numpy(Y)
-    tit = torch.from_numpy(ti); vit = torch.from_numpy(vi)
-else:
-    Xt = torch.from_numpy(X).to(dev); Yt = torch.from_numpy(Y).to(dev)
-    if dev != 'cpu': del X
-    tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)
+# One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving), so the rows go to the
+# device in blocks well under that, and each batch is gathered from the blocks.
+C = max(1, (2**30) // ncols)  # rows per block
+Xs = [torch.from_numpy(X[s0:s0 + C]).to(dev) for s0 in range(0, total, C)]; Yt = torch.from_numpy(Y).to(dev)
+if dev != 'cpu': del X
+tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)
+BIG = len(Xs) > 1
 def rows(b):  # a batch of inputs and targets on the device
-    return (Xt[b].to(dev, non_blocking=True), Yt[b].to(dev, non_blocking=True)) if BIG else (Xt[b], Yt[b])
-print(f'loaded {total} rows, {ncols} inputs in {time.time()-t0:.0f}s, device {dev}' + (' (rows kept in main memory)' if BIG else ''), flush=True)
+    if not BIG:
+        return Xs[0][b], Yt[b]
+    k = torch.div(b, C, rounding_mode='floor'); out = torch.empty((len(b), ncols), device=dev)
+    for j in range(len(Xs)):
+        m = k == j
+        if bool(m.any()): out[m] = Xs[j][b[m] - j * C]
+    return out, Yt[b]
+print(f'loaded {total} rows, {ncols} inputs in {time.time()-t0:.0f}s, device {dev}' + (f' ({len(Xs)} blocks)' if BIG else ''), flush=True)
 
 torch.manual_seed(1)
 class Net(nn.Module):
@@ -72,7 +75,7 @@ def val_loss(ix):
             xb, yb = rows(ix[s:s + 65536]); tot += float(((torch.sigmoid(net(xb)) - yb) ** 2).sum())
     net.train(); return tot / len(ix)
 
-best = (val_loss(vit), None, -1); print('val loss init', round(best[0], 5), flush=True)
+best = (val_loss(vit), None, -1); init_loss = best[0]; print('val loss init', round(best[0], 5), flush=True)
 for ep in range(EPOCHS):
     perm = tit[torch.randperm(len(tit), device=tit.device)]
     for s in range(0, len(perm), B):
@@ -82,7 +85,9 @@ for ep in range(EPOCHS):
     v = val_loss(vit)
     print('epoch', ep, 'train', round(val_loss(tit[:200000]), 5), 'val', round(v, 5), f'{time.time()-t0:.0f}s', flush=True)
     if v < best[0]: best = (v, {k: t.detach().cpu().clone() for k, t in net.state_dict().items()}, ep)
-if best[1] is not None: net.load_state_dict(best[1])
+if best[1] is None or not np.isfinite(best[0]) or best[0] > init_loss - 0.002:
+    sys.exit(f'did not learn (val {best[0]} from {init_loss}): no net written')
+net.load_state_dict(best[1])
 print('best epoch', best[2], 'val', round(best[0], 5), flush=True)
 sd = {k: t.detach().cpu().numpy().astype(np.float32) for k, t in net.state_dict().items()}
 with open(out, 'w') as f:
