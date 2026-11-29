@@ -4,6 +4,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from uhp import Engine
 
 DEPTH = int(os.environ.get('MATCH_DEPTH', '0'))
+OPPB = [None]  # engine B (the opponent) may get its own time: MATCH_SECS_B
+_sb = float(os.environ.get('MATCH_SECS_B', '0') or 0)
+TB = (time.strftime('%H:%M:%S', time.gmtime(int(_sb))) + ('.%03d' % round((_sb % 1) * 1000) if _sb % 1 else '')) if _sb else ''
 def play_game(white, black, gt, opening, secs, maxply=400):
     for e in (white, black):
         e.cmd('newgame ' + gt)
@@ -21,7 +24,7 @@ def play_game(white, black, gt, opening, secs, maxply=400):
         e = white if side == 0 else black
         try:
             if DEPTH: r = e.cmd('bestmove depth %d' % DEPTH)
-            elif t: r = e.cmd('bestmove time ' + t)
+            elif t: r = e.cmd('bestmove time ' + (TB if (TB and e is OPPB[0]) else t))
             else: r = e.cmd('bestmove time 00:00:01')
         except EOFError as ex:
             raise EOFError(str(ex) + ' moves=' + ';'.join(moves))
@@ -61,6 +64,7 @@ def main():
     for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
         k, v = kv.split('=', 1); os.environ[k] = v
     B = Engine(b)
+    OPPB[0] = B
     for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
         os.environ.pop(kv.split('=', 1)[0], None)
     os.environ.update(saved)
