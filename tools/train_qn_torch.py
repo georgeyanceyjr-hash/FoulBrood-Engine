@@ -39,10 +39,19 @@ for s0 in range(0, total, 200000):
     c = X[s0:s0 + 200000][~isval[s0:s0 + 200000]].astype(np.float64); S1 += c.sum(0); S2 += (c * c).sum(0)
 mean = (S1 / len(ti)).astype(np.float32); std = (np.sqrt(np.maximum(S2 / len(ti) - (S1 / len(ti)) ** 2, 0)) + 1e-6).astype(np.float32)
 X -= mean; X /= std  # in place: only one copy on the CPU side
-Xt = torch.from_numpy(X).to(dev); Yt = torch.from_numpy(Y).to(dev)
-if dev != 'cpu': del X
-tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)
-print(f'loaded {total} rows, {ncols} inputs in {time.time()-t0:.0f}s, device {dev}', flush=True)
+# One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving): above that the rows stay
+# in main memory and each batch is copied over.
+BIG = dev != 'cpu' and total * ncols >= 2**31 - 2**20
+if BIG:
+    Xt = torch.from_numpy(X); Yt = torch.from_numpy(Y)
+    tit = torch.from_numpy(ti); vit = torch.from_numpy(vi)
+else:
+    Xt = torch.from_numpy(X).to(dev); Yt = torch.from_numpy(Y).to(dev)
+    if dev != 'cpu': del X
+    tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)
+def rows(b):  # a batch of inputs and targets on the device
+    return (Xt[b].to(dev, non_blocking=True), Yt[b].to(dev, non_blocking=True)) if BIG else (Xt[b], Yt[b])
+print(f'loaded {total} rows, {ncols} inputs in {time.time()-t0:.0f}s, device {dev}' + (' (rows kept in main memory)' if BIG else ''), flush=True)
 
 torch.manual_seed(1)
 class Net(nn.Module):
@@ -60,15 +69,15 @@ def val_loss(ix):
     net.eval(); tot = 0.0
     with torch.no_grad():
         for s in range(0, len(ix), 65536):
-            b = ix[s:s + 65536]; tot += float(((torch.sigmoid(net(Xt[b])) - Yt[b]) ** 2).sum())
+            xb, yb = rows(ix[s:s + 65536]); tot += float(((torch.sigmoid(net(xb)) - yb) ** 2).sum())
     net.train(); return tot / len(ix)
 
 best = (val_loss(vit), None, -1); print('val loss init', round(best[0], 5), flush=True)
 for ep in range(EPOCHS):
-    perm = tit[torch.randperm(len(tit), device=dev)]
+    perm = tit[torch.randperm(len(tit), device=tit.device)]
     for s in range(0, len(perm), B):
-        b = perm[s:s + B]
-        loss = ((torch.sigmoid(net(Xt[b])) - Yt[b]) ** 2).mean()
+        xb, yb = rows(perm[s:s + B])
+        loss = ((torch.sigmoid(net(xb)) - yb) ** 2).mean()
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
     v = val_loss(vit)
     print('epoch', ep, 'train', round(val_loss(tit[:200000]), 5), 'val', round(v, 5), f'{time.time()-t0:.0f}s', flush=True)
