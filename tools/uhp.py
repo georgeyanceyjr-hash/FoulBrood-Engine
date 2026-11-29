@@ -25,3 +25,5 @@ class Engine:
             self.p.stdin.write('exit\n'); self.p.stdin.flush()
         except Exception: pass
         self.p.kill()
+        try: self.p.stdin.close()
+        except Exception: pass

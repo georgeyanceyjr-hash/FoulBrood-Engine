@@ -60,26 +60,29 @@ def main():
     a, b, n, secs = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
     gt = sys.argv[5] if len(sys.argv) > 5 else 'Base+MLP'
     rng = random.Random(int(sys.argv[6]) if len(sys.argv) > 6 else 1)
-    A = Engine(a)
-    # The opponent must not inherit the variant's TR_* settings (net, book, eval terms); give it its own via MATCH_OPPENV="K=V,K=V".
-    saved = {k: v for k, v in os.environ.items() if k.startswith('TR_')}
-    for k in saved: del os.environ[k]
-    for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
-        k, v = kv.split('=', 1); os.environ[k] = v
-    B = Engine(b)
-    OPPB[0] = B
-    for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
-        os.environ.pop(kv.split('=', 1)[0], None)
-    os.environ.update(saved)
-    for E, tag in ((A, 'A'), (B, 'B')):
-        threads = os.environ.get('MATCH_THREADS_' + tag) or os.environ.get('MATCH_THREADS')
-        if threads:
-            E.cmd('options set Threads ' + threads)
-            E.cmd('options set NumThreads ' + threads)
-        # keep reference engines from pondering on the opponent's time
-        E.cmd('options set BackgroundPondering False')
-        E.cmd('options set PonderDuringIdle Disabled')
-        E.cmd('options set RandomOpening False')
+    def start():
+        A = Engine(a)
+        # The opponent must not inherit the variant's TR_* settings (net, book, eval terms); give it its own via MATCH_OPPENV="K=V,K=V".
+        saved = {k: v for k, v in os.environ.items() if k.startswith('TR_')}
+        for k in saved: del os.environ[k]
+        for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
+            k, v = kv.split('=', 1); os.environ[k] = v
+        B = Engine(b)
+        OPPB[0] = B
+        for kv in filter(None, os.environ.get('MATCH_OPPENV', '').split(',')):
+            os.environ.pop(kv.split('=', 1)[0], None)
+        os.environ.update(saved)
+        for E, tag in ((A, 'A'), (B, 'B')):
+            threads = os.environ.get('MATCH_THREADS_' + tag) or os.environ.get('MATCH_THREADS')
+            if threads:
+                E.cmd('options set Threads ' + threads)
+                E.cmd('options set NumThreads ' + threads)
+            # keep reference engines from pondering on the opponent's time
+            E.cmd('options set BackgroundPondering False')
+            E.cmd('options set PonderDuringIdle Disabled')
+            E.cmd('options set RandomOpening False')
+        return A, B
+    A, B = start()
     names = (os.path.basename(a), os.path.basename(b))
     score = [0.0, 0.0]; w = d = l = 0
     firsts = ['wG1','wS1','wB1','wA1','wL','wP','wM']
@@ -109,6 +112,13 @@ def main():
             try:
                 res, moves = play_game(white, black, gt, opening, secs)
             except EOFError as ex:
+                # The opponent crashing (e.g. Nokamute's own panic) costs only that game: restart both, don't count it.
+                if a != b and (os.path.realpath(b) in str(ex) or b in str(ex)):
+                    print('OPPONENT CRASHED, game not counted:', ex, 'opening', opening, flush=True)
+                    for E in (A, B):
+                        try: E.close()
+                        except Exception: pass
+                    A, B = start(); continue
                 print('CRASH', ex, 'opening', opening, flush=True); raise
             if res == 'Draw': r = 0.5
             elif (res == 'WhiteWins') == (swap == 0): r = 1.0
