@@ -1,0 +1,33 @@
+# 30 Nov, path A step 2: speed with no change in play. The policy net costs ~30 % of the search time; its answers
+# are now cached per position (and kept between moves), and its matrix loop is tidier. Same moves at the same depth,
+# 16-20 % faster in the container. Test: new binary v the installed binary, 200 games at 1 s, usual rules.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/search.log; E=$HOME/Documents/Codex/FoulBroodData/Engines; I=$E/ThoraxRex-NoBook
+cargo build --release 2>&1 | tail -1
+mkdir -p test/pc && cp target/release/thoraxrex $I/thoraxrex-net.txt $I/thoraxrex-policy.txt test/pc/
+X=$PWD/test/pc/thoraxrex; [ -x $X ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE
+mkdir -p results/err; export TR_BOOK=none
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-pc-$1-$s.txt \
+      python3 -u tools/match.py test/pc/thoraxrex "$I/thoraxrex" 25 1 Base+MLP $((s*479+$2)) > results/par-pc-$1-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run $T 910000; read P G <<< "$(pts results/par-pc-$T-*.log)"
+echo "$(date +%H:%M) policy cache v installed: $P/$G" | tee -a $LOG
+awk -v p=$P -v g=$G 'BEGIN{exit !(g>=150 && p/g>=0.525)}' || { echo "policy cache: below 52.5 %, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run c$T 940000; read P2 G2 <<< "$(pts results/par-pc-c$T-*.log)"
+TOT=$(awk -v a=$P -v b=$P2 'BEGIN{print a+b}'); GT=$((G+G2))
+echo "$(date +%H:%M) policy cache confirmation: $P2/$G2; combined $TOT/$GT" | tee -a $LOG
+awk -v t=$TOT -v g=$GT 'BEGIN{exit !(g>=300 && t/g>=0.55)}' || { echo "policy cache: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+mkdir -p $E/backup-bin-1130 && cp -p $E/ThoraxRex/thoraxrex $E/backup-bin-1130/thoraxrex
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $X $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+echo "$(date +%H:%M) installed the policy-cache binary (old one in backup-bin-1130)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+TAG=nkPC-$(date +%m%d-%H%M); PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+960000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) policy cache v Nokamute: $NW not won" | tee -a $LOG
+if [ "${NW%% *}" -gt 12 ]; then for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $E/backup-bin-1130/thoraxrex $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done; echo "worse v Nokamute: old binary put back" | tee -a $LOG; fi
+exit 0

@@ -128,6 +128,7 @@ impl TT {
 // ---------------------------------------------------------------- Searcher
 pub struct Searcher {
     pub tt: Arc<TT>,
+    pcache: Vec<(u64, u64, Vec<f32>)>,
 }
 
 struct Shared {
@@ -156,6 +157,7 @@ struct Worker<'a> {
     salt: u64,
     stopped: bool,
     null_ok: bool,
+    pcache: Vec<(u64, u64, Vec<f32>)>,
 }
 
 #[inline(always)]
@@ -181,7 +183,7 @@ fn score_from_tt(s: i32, ply: usize) -> i32 {
 
 impl Searcher {
     pub fn new(mb: usize) -> Searcher {
-        Searcher { tt: Arc::new(TT::new(mb)) }
+        Searcher { tt: Arc::new(TT::new(mb)), pcache: Vec::new() }
     }
     pub fn clear(&mut self) {
         self.tt.clear();
@@ -225,6 +227,8 @@ impl Searcher {
             hard,
         };
         let mut best = SearchResult { best: legal[0], score: 0, depth: 0, nodes: 0, ms: 0 };
+        // the main thread's policy cache lives on between moves
+        let mut pc = std::mem::take(&mut self.pcache);
         std::thread::scope(|scope| {
             let shr = &sh;
             for id in 1..threads.max(1) {
@@ -246,6 +250,7 @@ impl Searcher {
                 });
             }
             let mut w = Worker::new(root.clone(), shr);
+            w.pcache = std::mem::take(&mut pc);
             let mut prev: i32 = 0;
             let mut last_done = Duration::ZERO;
             let mut prev_it = Duration::ZERO;
@@ -313,7 +318,9 @@ impl Searcher {
                 }
             }
             sh.stop.store(true, Ordering::Relaxed);
+            pc = std::mem::take(&mut w.pcache);
         });
+        self.pcache = pc;
         // Use a helper's result if it completed a deeper iteration than the main thread.
         let hb = sh.helper_best.load(Ordering::Relaxed);
         if hb != 0 && use_helpers() {
@@ -351,7 +358,32 @@ impl<'a> Worker<'a> {
             salt: 0,
             stopped: false,
             null_ok: true,
+            pcache: Vec::new(),
         }
+    }
+
+    /// Policy logits for the moves at this ply, cached by position: iterative deepening asks for the
+    /// same positions again and again, and the move list of a position is generated in a fixed order.
+    fn policy_logits(&mut self, pn: &crate::policy::Net, ply: usize, key: u64) -> Vec<f32> {
+        let sz = pcache_size();
+        if sz == 0 {
+            return pn.logits(&self.b, &self.moves[ply]);
+        }
+        let mut mh: u64 = self.moves[ply].len() as u64;
+        for m in self.moves[ply].iter() {
+            mh = (mh ^ m.0 as u64).wrapping_mul(0x100000001b3);
+        }
+        if self.pcache.is_empty() {
+            self.pcache = vec![(0, 0, Vec::new()); sz];
+        }
+        let slot = (key ^ mh.rotate_left(17)) as usize & (sz - 1);
+        let e = &self.pcache[slot];
+        if e.0 == key && e.1 == mh && e.2.len() == self.moves[ply].len() {
+            return e.2.clone();
+        }
+        let lg = pn.logits(&self.b, &self.moves[ply]);
+        self.pcache[slot] = (key, mh, lg.clone());
+        lg
     }
 
     #[inline(always)]
@@ -601,7 +633,7 @@ impl<'a> Worker<'a> {
         if (ply == 0 || depth >= pol_depth()) && self.moves[ply].len() > 2 {
             if let Some(pn) = crate::policy::net() {
                 self.pol[ply].resize(self.moves[ply].len(), -1.0);
-                let lg = pn.logits(&self.b, &self.moves[ply]);
+                let lg = self.policy_logits(pn, ply, key);
                 let mx = lg.iter().cloned().fold(f32::MIN, f32::max);
                 let z: f32 = lg.iter().map(|v| (v - mx).exp()).sum();
                 let mut idx: Vec<usize> = (0..lg.len()).collect();
@@ -1032,6 +1064,11 @@ fn ext4() -> bool {
 fn drawe() -> i32 {
     static D: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
     *D.get_or_init(|| std::env::var("TR_DRAWE").ok().and_then(|v| v.parse().ok()).unwrap_or(0))
+}
+fn pcache_size() -> usize {
+    use std::sync::OnceLock;
+    static D: OnceLock<usize> = OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_PCACHE").ok().and_then(|v| v.parse::<usize>().ok()).map(|v| if v == 0 { 0 } else { v.next_power_of_two() }).unwrap_or(16384))
 }
 fn cord() -> i32 {
     use std::sync::OnceLock;

@@ -378,8 +378,8 @@ fn matvec(x: &[f32], w: &[f32], bias: &[f32], cols: usize, y: &mut [f32]) {
             continue;
         }
         let row = &w[i * cols..(i + 1) * cols];
-        for j in 0..cols {
-            y[j] += xi * row[j];
+        for (yj, wj) in y[..cols].iter_mut().zip(row) {
+            *yj += xi * wj;
         }
     }
 }
