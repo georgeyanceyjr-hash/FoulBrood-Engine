@@ -1,0 +1,29 @@
+# 30 Nov: path A step 1. Search settings at the 36 turning points (18 Nokamute non-wins), 2 s each,
+# to see which ones find what the 32 s search found. Results: results/tsuite/<config>.jsonl
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+cargo build --release 2>&1 | tail -2
+I=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex-NoBook
+mkdir -p test/sx results/tsuite
+cp target/release/thoraxrex $I/thoraxrex-net.txt $I/thoraxrex-policy.txt test/sx/
+E=$PWD/test/sx/thoraxrex
+run() { name=$1; shift; rm -f results/tsuite/$name.jsonl; PIDS=()
+  for s in 0 1 2 3 4 5 6 7 8; do ( env "$@" TR_BOOK=none python3 -u tools/deep.py $E results/deep-points.jsonl 2 $s 9 results/tsuite/$name-$s.jsonl > /dev/null 2>&1 ) & PIDS+=($!); done
+  wait "${PIDS[@]}"; cat results/tsuite/$name-?.jsonl > results/tsuite/$name.jsonl; rm -f results/tsuite/$name-?.jsonl
+  echo "$(date +%H:%M) tsuite $name: $(wc -l < results/tsuite/$name.jsonl)" >> results/lambda.log; }
+run base   X=1
+run base2  X=2
+run ext4   TR_EXT4=1
+run ext4pv TR_EXT4PV=1
+run qlmr4  TR_QLMR=4
+run qlmr3  TR_QLMR=3
+run dang4  TR_DANGER=4
+run dang3  TR_DANGER=3
+run qdef   TR_QDEF=1
+run contact TR_CONTACT=1
+run lmrb25 TR_LMRB=2.5
+run lmrb12 TR_LMRB=1.2
+run lmp8   TR_LMP=8
+run lmp16  TR_LMP=16
+run nonull TR_NULL=0
+run norfp  TR_RFP=0
+exit 0

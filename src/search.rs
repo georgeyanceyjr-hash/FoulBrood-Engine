@@ -580,7 +580,7 @@ impl<'a> Worker<'a> {
             tt_move = self.pv_root;
         }
         self.order(ply, tt_move);
-        if depth >= 2 {
+        if depth >= cord() {
             // refine ordering with a one-ply static look at each child
             let n = self.moves[ply].len();
             for i in 0..n {
@@ -640,6 +640,9 @@ impl<'a> Worker<'a> {
         let mut best = -INF;
         let mut best_move = Move::NULL;
         let orig_alpha = alpha;
+        // queen zone: either queen already has this many neighbours -> reduce at most one ply
+        let qz = qlmr();
+        let qzone = qz > 0 && (self.b.queen_neighbors(me) >= qz || self.b.queen_neighbors(opp) >= qz);
         for i in 0..n {
             let m = self.pick(ply, i);
             let pr = if self.pol[ply].len() == self.moves[ply].len() { self.pol[ply][i] } else { -1.0 };
@@ -695,6 +698,11 @@ impl<'a> Worker<'a> {
                 ext = 1;
             } else if ext4() && before < 4 && self.b.queen_neighbors(opp) >= 4 && (ply as i32) < depth + 2 {
                 ext = 1;
+            } else if pv && ext4pv() && (ply as i32) < 2 * depth + 4
+                && ((before < 4 && self.b.queen_neighbors(opp) >= 4) || (before_me < 4 && self.b.queen_neighbors(1 - opp) >= 4))
+            {
+                // PV only: a move that brings either queen to four neighbours
+                ext = 1;
             }
             let new_depth = depth - 1 + ext;
             let mut score;
@@ -733,6 +741,9 @@ impl<'a> Worker<'a> {
                         } else if pr < 0.01 {
                             r += 1;
                         }
+                    }
+                    if qzone {
+                        r = r.min(1);
                     }
                     r = r.clamp(0, depth - 2);
                     if ply == 0 && root_lmr_cap() >= 0 {
@@ -1021,6 +1032,21 @@ fn ext4() -> bool {
 fn drawe() -> i32 {
     static D: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
     *D.get_or_init(|| std::env::var("TR_DRAWE").ok().and_then(|v| v.parse().ok()).unwrap_or(0))
+}
+fn cord() -> i32 {
+    use std::sync::OnceLock;
+    static D: OnceLock<i32> = OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_CORD").ok().and_then(|v| v.parse().ok()).unwrap_or(2))
+}
+fn ext4pv() -> bool {
+    use std::sync::OnceLock;
+    static D: OnceLock<bool> = OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_EXT4PV").map(|v| v != "0").unwrap_or(false))
+}
+fn qlmr() -> u32 {
+    use std::sync::OnceLock;
+    static D: OnceLock<u32> = OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_QLMR").ok().and_then(|v| v.parse().ok()).unwrap_or(0))
 }
 fn climb_on() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
