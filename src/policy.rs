@@ -384,6 +384,43 @@ fn matvec(x: &[f32], w: &[f32], bias: &[f32], cols: usize, y: &mut [f32]) {
     }
 }
 
+/// Y[r] = X[r] * W + bias for `rows` rows (X rows x inn, W inn x cols, row-major). On a Mac this runs on
+/// Apple's matrix unit through Accelerate (TR_ACCEL=0 turns that off); elsewhere it is `matvec` per row.
+fn matmul(x: &[f32], rows: usize, inn: usize, w: &[f32], bias: &[f32], cols: usize, y: &mut [f32]) {
+    #[cfg(any(target_os = "macos", accel_check))]
+    {
+        if accel_on() && rows > 0 {
+            for r in 0..rows {
+                y[r * cols..(r + 1) * cols].copy_from_slice(&bias[..cols]);
+            }
+            unsafe {
+                accel::cblas_sgemm(101, 111, 111, rows as i32, cols as i32, inn as i32, 1.0, x.as_ptr(), inn as i32,
+                    w.as_ptr(), cols as i32, 1.0, y.as_mut_ptr(), cols as i32);
+            }
+            return;
+        }
+    }
+    for r in 0..rows {
+        matvec(&x[r * inn..(r + 1) * inn], w, bias, cols, &mut y[r * cols..(r + 1) * cols]);
+    }
+}
+
+#[cfg(any(target_os = "macos", accel_check))]
+fn accel_on() -> bool {
+    use std::sync::OnceLock;
+    static D: OnceLock<bool> = OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_ACCEL").map(|v| v != "0").unwrap_or(true))
+}
+
+#[cfg(any(target_os = "macos", accel_check))]
+mod accel {
+    #[cfg_attr(target_os = "macos", link(name = "Accelerate", kind = "framework"))]
+    extern "C" {
+        pub fn cblas_sgemm(order: i32, ta: i32, tb: i32, m: i32, n: i32, k: i32, alpha: f32, a: *const f32, lda: i32,
+            b: *const f32, ldb: i32, beta: f32, c: *mut f32, ldc: i32);
+    }
+}
+
 fn gelu(x: f32) -> f32 {
     0.5 * x * (1.0 + (0.797_884_6 * (x + 0.044715 * x * x * x)).tanh())
 }
@@ -404,9 +441,8 @@ impl Net {
         let h = self.heads;
         let hd = d / h;
         let mut x = vec![0f32; n * d];
-        for i in 0..n {
-            matvec(&e.tok[i], &self.w_in, &self.b_in, d, &mut x[i * d..(i + 1) * d]);
-        }
+        let tflat: Vec<f32> = e.tok.iter().flat_map(|t| t.iter().copied()).collect();
+        matmul(&tflat, n, TF, &self.w_in, &self.b_in, d, &mut x);
         // distance buckets
         let mut db = vec![0usize; n * n];
         for i in 0..n {
@@ -414,21 +450,22 @@ impl Net {
                 db[i * n + j] = if e.cell[i] == NONE || e.cell[j] == NONE { 8 } else { (hexdist(e.cell[i], e.cell[j]) as usize).min(7) };
             }
         }
-        let mut ln = vec![0f32; d];
+        let mut lnn = vec![0f32; n * d];
+        let mut attn = vec![0f32; n * d];
+        let mut tmpn = vec![0f32; n * d];
+        let mut hidn = vec![0f32; n * self.ff];
         let mut q = vec![0f32; n * d];
         let mut k = vec![0f32; n * d];
         let mut v = vec![0f32; n * d];
         let mut att = vec![0f32; d];
-        let mut tmp = vec![0f32; d];
-        let mut hid = vec![0f32; self.ff];
         let scale = 1.0 / (hd as f32).sqrt();
         for l in &self.lay {
             for i in 0..n {
-                layernorm(&x[i * d..(i + 1) * d], &l.ln1_g, &l.ln1_b, &mut ln);
-                matvec(&ln, &l.wq, &l.bq, d, &mut q[i * d..(i + 1) * d]);
-                matvec(&ln, &l.wk, &l.bk, d, &mut k[i * d..(i + 1) * d]);
-                matvec(&ln, &l.wv, &l.bv, d, &mut v[i * d..(i + 1) * d]);
+                layernorm(&x[i * d..(i + 1) * d], &l.ln1_g, &l.ln1_b, &mut lnn[i * d..(i + 1) * d]);
             }
+            matmul(&lnn, n, d, &l.wq, &l.bq, d, &mut q);
+            matmul(&lnn, n, d, &l.wk, &l.bk, d, &mut k);
+            matmul(&lnn, n, d, &l.wv, &l.bv, d, &mut v);
             let mut newx = x.clone();
             let mut sc = vec![0f32; n];
             for i in 0..n {
@@ -457,20 +494,21 @@ impl Net {
                         }
                     }
                 }
-                matvec(&att, &l.wo, &l.bo, d, &mut tmp);
-                for c in 0..d {
-                    newx[i * d + c] += tmp[c];
-                }
+                attn[i * d..(i + 1) * d].copy_from_slice(&att);
+            }
+            matmul(&attn, n, d, &l.wo, &l.bo, d, &mut tmpn);
+            for (a, t) in newx.iter_mut().zip(&tmpn) {
+                *a += t;
             }
             x = newx;
             for i in 0..n {
-                layernorm(&x[i * d..(i + 1) * d], &l.ln2_g, &l.ln2_b, &mut ln);
-                matvec(&ln, &l.f1, &l.f1b, self.ff, &mut hid);
-                hid.iter_mut().for_each(|a| *a = gelu(*a));
-                matvec(&hid, &l.f2, &l.f2b, d, &mut tmp);
-                for c in 0..d {
-                    x[i * d + c] += tmp[c];
-                }
+                layernorm(&x[i * d..(i + 1) * d], &l.ln2_g, &l.ln2_b, &mut lnn[i * d..(i + 1) * d]);
+            }
+            matmul(&lnn, n, d, &l.f1, &l.f1b, self.ff, &mut hidn);
+            hidn.iter_mut().for_each(|a| *a = gelu(*a));
+            matmul(&hidn, n, self.ff, &l.f2, &l.f2b, d, &mut tmpn);
+            for (a, t) in x.iter_mut().zip(&tmpn) {
+                *a += t;
             }
         }
         let mut xo = vec![0f32; n * d];
@@ -478,13 +516,11 @@ impl Net {
             layernorm(&x[i * d..(i + 1) * d], &self.lnf_g, &self.lnf_b, &mut xo[i * d..(i + 1) * d]);
         }
         let mut out = Vec::with_capacity(mfs.len());
-        let mut inp = vec![0f32; 2 * d + MF];
-        let mut hm = vec![0f32; d];
-        for mfo in mfs {
-            let Some(mf) = mfo else {
-                out.push(0.0);
-                continue;
-            };
+        let iw = 2 * d + MF;
+        let live: Vec<&MoveFeat> = mfs.iter().flatten().collect();
+        let mut inps = vec![0f32; live.len() * iw];
+        for (r, mf) in live.iter().enumerate() {
+            let inp = &mut inps[r * iw..(r + 1) * iw];
             if mf.piece_tok >= 0 {
                 let t = mf.piece_tok as usize;
                 inp[..d].copy_from_slice(&xo[t * d..(t + 1) * d]);
@@ -509,7 +545,17 @@ impl Net {
                 }
             }
             inp[2 * d..].copy_from_slice(&mf.f);
-            matvec(&inp, &self.m1, &self.m1b, d, &mut hm);
+        }
+        let mut hms = vec![0f32; live.len() * d];
+        matmul(&inps, live.len(), iw, &self.m1, &self.m1b, d, &mut hms);
+        let mut r = 0;
+        for mfo in mfs {
+            if mfo.is_none() {
+                out.push(0.0);
+                continue;
+            }
+            let hm = &hms[r * d..(r + 1) * d];
+            r += 1;
             let mut s = self.m2b;
             for c in 0..d {
                 s += gelu(hm[c]) * self.m2[c];
