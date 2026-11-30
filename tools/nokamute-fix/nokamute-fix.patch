@@ -1,0 +1,20 @@
+diff --git a/src/player.rs b/src/player.rs
+index c74c9ed..f12f88e 100644
+--- a/src/player.rs
++++ b/src/player.rs
+@@ -165,7 +165,14 @@ impl Player for NokamutePlayer {
+                 }
+             }
+         }
+-        self.strategy.choose_move(&self.board).unwrap()
++        // FoulBrood test fix: the search can return no move (seen in long repetition loops); play any legal move
++        // instead of panicking, so a long test match is not cut short.
++        if let Some(turn) = self.strategy.choose_move(&self.board) {
++            return turn;
++        }
++        let mut moves = Vec::new();
++        Rules::generate_moves(&self.board, &mut moves);
++        moves.into_iter().next().unwrap_or(Turn::Pass)
+     }
+ 
+     fn principal_variation(&self) -> Vec<Turn> {
