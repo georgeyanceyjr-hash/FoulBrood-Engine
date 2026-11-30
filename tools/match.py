@@ -88,10 +88,21 @@ def main():
     firsts = ['wG1','wS1','wB1','wA1','wL','wP','wM']
     seconds = ['bG1','bS1','bB1','bA1','bL','bP','bM']
     dirs = ['-wX', 'wX-', '/wX', 'wX/', '\\wX', 'wX\\']
+    # MATCH_ALLOPEN="k/m": play every first-two-move opening (7 x 7 x 6 = 294) whose index % m == k, once each colour
+    allopen = os.environ.get('MATCH_ALLOPEN')
+    olist = None
+    if allopen:
+        k, m = (int(x) for x in allopen.split('/'))
+        olist = [(f, s, dr) for f in firsts for s in seconds for dr in dirs]
+        olist = [o for j, o in enumerate(olist) if j % m == k]
+        n = 2 * len(olist)
     for i in range(n // 2):
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'queue', 'NO-TESTS')):
             print('stopped: tests on hold (queue/NO-TESTS)', flush=True); break  # lets a running test be stopped from outside
-        f = rng.choice(firsts); s = rng.choice(seconds); dr = rng.choice(dirs).replace('wX', f)
+        if olist is not None:
+            f, s, dr = olist[i]; dr = dr.replace('wX', f)
+        else:
+            f = rng.choice(firsts); s = rng.choice(seconds); dr = rng.choice(dirs).replace('wX', f)
         opening = [f, f'{s} {dr}']
         extra = int(os.environ.get('MATCH_RANDPLIES', '0'))
         if extra:

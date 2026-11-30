@@ -1,0 +1,14 @@
+# 30 Nov: the book never played in the Nokamute tests (2 random plies after the 2 opening moves put every game out of
+# book). This one is like real play: every first-two-move opening (294) once with each colour, no random plies, the
+# installed engine WITH its book, 2 s a move. Shows which real openings still lose or draw. Results: results/nkopen.log
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_BOOK
+[ -f queue/NO-TESTS ] && exit 0
+mkdir -p results/err; TAG=nkopen-$(date +%m%d-%H%M); PIDS=()
+for s in 0 1 2 3 4 5 6 7; do
+  ( MATCH_ALLOPEN=$s/8 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 2 2 Base+MLP 1 > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) $TAG: $NW not won (installed engine with book, every opening, 2 s)" | tee -a results/nkopen.log
+exit 0
