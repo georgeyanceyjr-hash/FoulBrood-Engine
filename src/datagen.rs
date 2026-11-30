@@ -113,6 +113,13 @@ pub fn dumpfeat(args: &[String]) {
     let mut f = std::io::BufWriter::new(std::fs::File::create(out).expect("create output"));
     let gt = GameType::parse("Base+MLP").unwrap();
     let mut ngames = 0;
+    // Stockfish-style filtering (all off unless set): DF_MINPLY skips the opening plies; DF_QUEEN skips positions
+    // where either queen already has that many neighbours (the Hive version of "in check"); DF_QUIET skips
+    // positions where the static eval and the stored search score differ by more than that many points
+    // (a tactic is under way, so the position is not quiet).
+    let envn = |k: &str| std::env::var(k).ok().and_then(|v| v.parse::<i64>().ok());
+    let (minply, queen_n, quiet) = (envn("DF_MINPLY").unwrap_or(0) as usize, envn("DF_QUEEN"), envn("DF_QUIET"));
+    let (mut kept, mut skip_ply, mut skip_queen, mut skip_quiet) = (0u64, 0u64, 0u64, 0u64);
     for line in r.lines() {
         let Ok(line) = line else { continue };
         let moves = json_str_array(&line, "\"moves\"");
@@ -125,7 +132,30 @@ pub fn dumpfeat(args: &[String]) {
             if b.result() != 0 {
                 break;
             }
-            if ply >= 4.max(start) {
+            let mut use_row = ply >= 4.max(start);
+            if use_row && ply < minply {
+                use_row = false;
+                skip_ply += 1;
+            }
+            if use_row {
+                if let Some(qn) = queen_n {
+                    if b.queen_neighbors(0) as i64 >= qn || b.queen_neighbors(1) as i64 >= qn {
+                        use_row = false;
+                        skip_queen += 1;
+                    }
+                }
+            }
+            if use_row {
+                if let (Some(q), Some(p)) = (quiet, scores.iter().find(|p| p.0 == ply as i64)) {
+                    let st = crate::eval::evaluate(&mut b) as i64;
+                    if (st - p.1 as i64).abs() > q {
+                        use_row = false;
+                        skip_quiet += 1;
+                    }
+                }
+            }
+            if use_row {
+                kept += 1;
                 let fb = crate::eval::features_both(&mut b);
                 let me = b.side() as usize;
                 let sc = scores.iter().find(|p| p.0 == ply as i64).map(|p| p.1.to_string()).unwrap_or_default();
@@ -165,7 +195,7 @@ pub fn dumpfeat(args: &[String]) {
             ngames += 1;
         }
     }
-    eprintln!("dumpfeat: {} games", ngames);
+    eprintln!("dumpfeat: {} games, {} rows kept; skipped {} early, {} queen, {} not quiet", ngames, kept, skip_ply, skip_queen, skip_quiet);
 }
 
 fn after_key<'a>(s: &'a str, key: &str, open: char) -> Option<&'a str> {

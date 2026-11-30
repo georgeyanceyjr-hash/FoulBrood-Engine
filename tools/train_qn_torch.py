@@ -4,13 +4,15 @@ output file as train_qn.py, so nets it writes load in the engine unchanged:
 Rows from `thoraxrex dumpfeat`: NF own features, NF opponent features, CSVX extra cols,
 search score (side to move, may be empty), result. Target = LAM*sigmoid(score/K)+(1-LAM)*result.
 Env: WD weight decay, EXTRA extra inputs, CSVX, BATCH (4096), LR (2e-3).
+LAM_END: Stockfish-style lambda schedule, LAM at the first epoch moving linearly to LAM_END at the last
+(e.g. LAM 1.0 -> LAM_END 0.75); validation always uses the final mix, so epochs stay comparable.
 Keeps the epoch with the best validation loss."""
 import os, sys, time, numpy as np, torch, torch.nn as nn
 
 NF = int(sys.argv[1]); files = sys.argv[2].split(','); out = sys.argv[3]
 VAL = {f[4:] for f in files if f.startswith('val:')}; files = [f[4:] if f.startswith('val:') else f for f in files]
 H1 = int(sys.argv[4]) if len(sys.argv) > 4 else 32; H2 = int(sys.argv[5]) if len(sys.argv) > 5 else 32
-LAM = float(sys.argv[6]) if len(sys.argv) > 6 else 0.5; EPOCHS = int(sys.argv[7]) if len(sys.argv) > 7 else 20
+LAM = float(sys.argv[6]) if len(sys.argv) > 6 else 0.5; LAM_END = float(os.environ.get('LAM_END', '') or LAM); EPOCHS = int(sys.argv[7]) if len(sys.argv) > 7 else 20
 K = 333.0
 WD = float(os.environ.get('WD', '0')); EXTRA = int(os.environ.get('EXTRA', '0')); CSVX = int(os.environ.get('CSVX', '288'))
 B = int(os.environ.get('BATCH', '4096')); LR = float(os.environ.get('LR', '2e-3'))
@@ -20,7 +22,7 @@ t0 = time.time()
 
 # Rows are written straight into one preallocated float32 array (4M rows x 408 inputs is about 6.6 GB).
 counts = [sum(1 for _ in open(f)) for f in files]; total = sum(counts)
-X = np.empty((total, ncols), np.float32); Y = np.empty(total, np.float32); isval = np.zeros(total, bool)
+X = np.empty((total, ncols), np.float32); S = np.empty(total, np.float32); R = np.empty(total, np.float32); isval = np.zeros(total, bool)
 r = 0
 for f, n in zip(files, counts):
     isval[r:r + n] = f in VAL
@@ -29,7 +31,7 @@ for f, n in zip(files, counts):
         X[r, :NF - 1] = p[:NF - 1]; X[r, NF - 1:2 * (NF - 1)] = p[NF:2 * NF - 1]
         if EXTRA: X[r, 2 * (NF - 1):] = p[2 * NF:2 * NF + EXTRA]
         sc, res = p[2 * NF + CSVX], float(p[2 * NF + CSVX + 1])
-        Y[r] = LAM / (1 + np.exp(-float(sc) / K)) + (1 - LAM) * res if sc != '' else res
+        S[r] = 1 / (1 + np.exp(-float(sc) / K)) if sc != '' else np.nan; R[r] = res
         r += 1
 rng = np.random.default_rng(1)
 if not isval.any(): isval[rng.permutation(total)[:total // 10]] = True
@@ -42,18 +44,22 @@ X -= mean; X /= std  # in place: only one copy on the CPU side
 # One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving), so the rows go to the
 # device in blocks well under that, and each batch is gathered from the blocks.
 C = max(1, (2**30) // ncols)  # rows per block
-Xs = [torch.from_numpy(X[s0:s0 + C]).to(dev) for s0 in range(0, total, C)]; Yt = torch.from_numpy(Y).to(dev)
+Xs = [torch.from_numpy(X[s0:s0 + C]).to(dev) for s0 in range(0, total, C)]
+St = torch.from_numpy(S).to(dev); Rt = torch.from_numpy(R).to(dev); hasS = ~torch.isnan(St); St = torch.nan_to_num(St)
+def targets(lam): return torch.where(hasS, lam * St + (1 - lam) * Rt, Rt)
+Yt = targets(LAM_END); Yval = Yt  # validation always against the final mix
 if dev != 'cpu': del X
 tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)
 BIG = len(Xs) > 1
-def rows(b):  # a batch of inputs and targets on the device
+def rows(b, Y=None):  # a batch of inputs and targets on the device
+    Y = Yval if Y is None else Y
     if not BIG:
-        return Xs[0][b], Yt[b]
+        return Xs[0][b], Y[b]
     k = torch.div(b, C, rounding_mode='floor'); out = torch.empty((len(b), ncols), device=dev)
     for j in range(len(Xs)):
         m = k == j
         if bool(m.any()): out[m] = Xs[j][b[m] - j * C]
-    return out, Yt[b]
+    return out, Y[b]
 print(f'loaded {total} rows, {ncols} inputs in {time.time()-t0:.0f}s, device {dev}' + (f' ({len(Xs)} blocks)' if BIG else ''), flush=True)
 
 torch.manual_seed(1)
@@ -79,9 +85,10 @@ best = (val_loss(vit), None, -1); init_loss = best[0]
 print('val loss init', round(best[0], 5), flush=True)
 if not np.isfinite(init_loss): sys.exit('the data gives no usable starting loss (nan/inf): no net written')
 for ep in range(EPOCHS):
+    lam = LAM + (LAM_END - LAM) * (ep / max(1, EPOCHS - 1)); Ytr = targets(lam) if LAM_END != LAM else Yval
     perm = tit[torch.randperm(len(tit), device=tit.device)]
     for s in range(0, len(perm), B):
-        xb, yb = rows(perm[s:s + B])
+        xb, yb = rows(perm[s:s + B], Ytr)
         loss = ((torch.sigmoid(net(xb)) - yb) ** 2).mean()
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
     v = val_loss(vit)
