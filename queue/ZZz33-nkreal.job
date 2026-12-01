@@ -1,0 +1,16 @@
+# 1 Dec, overnight: the real-play Nokamute matches so far gave each engine 1 thread. In the viewer and online the
+# engine uses all its threads. Same match (every opening, both colours, book on, 2 s) with 4 threads each side,
+# a few games at once on the performance cores. Shows what users will actually see. Stops for the bot at 5:45.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_BOOK TR_ACCEL
+[ -f queue/NO-TESTS ] && exit 0
+PC=$(sysctl -n hw.perflevel0.physicalcpu 2>/dev/null || echo 8); PAR=$((PC / 4)); [ $PAR -lt 2 ] && PAR=2
+echo "$(date +%H:%M) nkreal: $PC performance cores, $PAR games at once, 4 threads each side" | tee -a results/nkopen.log
+mkdir -p results/err; TAG=nkreal-$(date +%m%d-%H%M); PIDS=()
+for s in $(seq 0 $((PAR - 1))); do
+  ( MATCH_ALLOPEN=$s/$PAR MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=4 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 2 2 Base+MLP 1 > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) $TAG: $NW not won (4 threads each side, every opening, book on, 2 s)" | tee -a results/nkopen.log
+exit 0
