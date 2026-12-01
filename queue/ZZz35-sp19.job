@@ -1,0 +1,29 @@
+# 1 Dec (user: next step = better training data): sp19 = self-play with the installed faster engine at depth 7
+# (sp2-sp18 were depth 6), so every position's score comes from a deeper search. 6 workers (cores left for the
+# viewer today): 3 from random openings, 3 from the loss games' positions. Until 18:30, then turned into training rows.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+X=test/ac/thoraxrex; D=data/pp; G=results/datagen; LOG=results/bignet.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $X ] && [ -s $NET ] || exit 1
+mkdir -p $G
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_ACCEL TR_STARTS
+END=$(date -j -f "%Y-%m-%d %H:%M" "$(date +%Y-%m-%d) 18:30" +%s); n=0
+while [ "$(date +%s)" -lt "$END" ]; do
+  [ -f queue/NO-TESTS ] && break
+  n=$((n+1)); T=$(date +%m%d-%H%M); DP=()
+  for i in 1 2 3; do
+    TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $((i*310049+n*8111+${T//-/})) $G/sp19-$T-r$i.jsonl > /dev/null 2>&1 & DP+=($!)
+    TR_STARTS=$PWD/tools/loss-games.jsonl TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $((i*290027+n*7919+${T//-/})) $G/sp19-$T-l$i.jsonl > /dev/null 2>&1 & DP+=($!)
+  done
+  wait "${DP[@]}"
+  echo "$(date +%H:%M) sp19 batch $n: $(cat $G/sp19-*.jsonl 2>/dev/null | wc -l) games" | tee -a $LOG
+done
+cat $G/sp19-*.jsonl > $G/sp19_train.jsonl
+N=$(wc -l < $G/sp19_train.jsonl); [ "$N" -gt 0 ] || { echo "no sp19 games" | tee -a $LOG; exit 1; }
+P=$(( (N + 7) / 8 )); rm -f $G/sp19_part_*; split -l $P $G/sp19_train.jsonl $G/sp19_part_; PIDS=()
+for f in $G/sp19_part_*; do ./$X dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat $G/sp19_part_*.csv > $D/sp19_train.csv.new && rm -f $G/sp19_part_*
+[ -s $D/sp19_train.csv.new ] && mv $D/sp19_train.csv.new $D/sp19_train.csv
+echo "$(date +%H:%M) rows: sp19 $(wc -l < $D/sp19_train.csv 2>/dev/null || echo 0) from $N games (depth 7)" | tee -a $LOG
+exit 0
