@@ -1,0 +1,33 @@
+# 30 Nov, rerun of ZZz31 (its position list came out empty). Real-play Nokamute match (ZZz29) lost/drew 11 of 588 (7 as Black). Nokamute plays the same way each time,
+# so the book can close those lines: the engine's own move, searched 60 s (2 threads), for every position it was to
+# move in through ply 30 of those 11 games, laid over the installed book. Then: the book rule (200 games v the
+# installed book at 1 s, >= 100/200), and if it passes, install and replay all 588 openings v Nokamute.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/nkopen.log; E=$HOME/Documents/Codex/FoulBroodData/Engines; IB=$E/ThoraxRex; NB=$E/ThoraxRex-NoBook/thoraxrex
+G=$(ls results/games-nkopen-1130-1519-*.txt); [ -n "$G" ] && [ -s $IB/thoraxrex-book.txt ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_PCACHE TR_ACCEL
+[ -s tools/book12-positions.txt ] || exit 1   # written beforehand (ZZz31 made an empty one on the Mac)
+echo "$(date +%H:%M) book12: $(wc -l < tools/book12-positions.txt) positions from the 11 games" | tee -a $LOG
+cp $IB/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v12.txt
+TR_BOOK=none python3 -u tools/makebook10.py $NB tools/book12-positions.txt tools/thoraxrex-book-installed-before-v12.txt tools/thoraxrex-book-v12.txt 60 6 > results/book12.log 2>&1
+[ -s tools/thoraxrex-book-v12.txt ] || exit 1; tail -1 results/book12.log | tee -a $LOG
+[ -f queue/NO-TESTS ] && exit 0
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+T=$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v12.txt MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v12.txt" MATCH_GAMES=results/games-book12-$T-$s.txt \
+    python3 -u tools/match.py $NB "$NB" 25 1 Base+MLP $((s*467+1210000)) > results/par-book12-$T-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+read P GN <<< "$(pts results/par-book12-$T-*.log)"
+echo "$(date +%H:%M) book12 v installed book: $P/$GN" | tee -a $LOG
+awk -v p=$P -v g=$GN 'BEGIN{exit !(g>=150 && p/g>=0.5)}' || { echo "book12: below 50 %, not installed" | tee -a $LOG; exit 0; }
+for Dd in ThoraxRex ThoraxRex-Formi; do [ -f $E/$Dd/thoraxrex-book.txt ] || continue; [ "$Dd" = ThoraxRex-Formi ] && continue; cp tools/thoraxrex-book-v12.txt $E/$Dd/thoraxrex-book.txt.new && mv -f $E/$Dd/thoraxrex-book.txt.new $E/$Dd/thoraxrex-book.txt; done
+cp tools/thoraxrex-book-installed-before-v12.txt $IB/thoraxrex-book-before-v12.txt
+echo "$(date +%H:%M) installed book12 (old book: thoraxrex-book-before-v12.txt)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; TAG=nkopen-$(date +%m%d-%H%M); PIDS=()
+for s in 0 1 2 3 4 5 6 7; do
+  ( MATCH_ALLOPEN=$s/8 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB/thoraxrex "$NK" 2 2 Base+MLP 1 > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) $TAG: $NW not won (book12 installed, every opening, 2 s)" | tee -a $LOG
+exit 0
