@@ -1,0 +1,30 @@
+# 1-2 Dec (user: "do it" - more depth-7 data for a fair test): sp19b = more of the sp19 self-play (depth 7, installed
+# engine), after tonight's q28 tests. 8 workers overnight, 6 from 07:30 (cores left for the viewer), until Wed 17:30,
+# then turned into training rows (data/pp/sp19b_train.csv) for Wednesday night's nets (ZZz38).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+X=test/ac/thoraxrex; D=data/pp; G=results/datagen; LOG=results/bignet.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $X ] && [ -s $NET ] || exit 1
+mkdir -p $G
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_ACCEL TR_STARTS
+END=$(date -j -f "%Y-%m-%d %H:%M" "2026-12-02 17:30" +%s); DAY=$(date -j -f "%Y-%m-%d %H:%M" "2026-12-02 07:30" +%s); n=0
+while [ "$(date +%s)" -lt "$END" ]; do
+  [ -f queue/NO-TESTS ] && break
+  n=$((n+1)); T=$(date +%m%d-%H%M); DP=()
+  K=4; [ "$(date +%s)" -ge "$DAY" ] && K=3
+  for i in $(seq 1 $K); do
+    TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $((i*310049+n*8111+${T//-/})) $G/sp19b-$T-r$i.jsonl > /dev/null 2>&1 & DP+=($!)
+    TR_STARTS=$PWD/tools/loss-games.jsonl TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $((i*290027+n*7919+${T//-/})) $G/sp19b-$T-l$i.jsonl > /dev/null 2>&1 & DP+=($!)
+  done
+  wait "${DP[@]}"
+  echo "$(date +%H:%M) sp19b batch $n: $(cat $G/sp19b-*.jsonl 2>/dev/null | wc -l) games" | tee -a $LOG
+done
+cat $G/sp19b-*.jsonl > $G/sp19b_train.jsonl
+N=$(wc -l < $G/sp19b_train.jsonl); [ "$N" -gt 0 ] || { echo "no sp19b games" | tee -a $LOG; exit 1; }
+P=$(( (N + 7) / 8 )); rm -f $G/sp19b_part_*; split -l $P $G/sp19b_train.jsonl $G/sp19b_part_; PIDS=()
+for f in $G/sp19b_part_*; do ./$X dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat $G/sp19b_part_*.csv > $D/sp19b_train.csv.new && rm -f $G/sp19b_part_*
+[ -s $D/sp19b_train.csv.new ] && mv $D/sp19b_train.csv.new $D/sp19b_train.csv
+echo "$(date +%H:%M) rows: sp19b $(wc -l < $D/sp19b_train.csv 2>/dev/null || echo 0) from $N games (depth 7)" | tee -a $LOG
+exit 0

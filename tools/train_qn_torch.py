@@ -6,7 +6,9 @@ search score (side to move, may be empty), result. Target = LAM*sigmoid(score/K)
 Env: WD weight decay, EXTRA extra inputs, CSVX, BATCH (4096), LR (2e-3).
 LAM_END: Stockfish-style lambda schedule, LAM at the first epoch moving linearly to LAM_END at the last
 (e.g. LAM 1.0 -> LAM_END 0.75); validation always uses the final mix, so epochs stay comparable.
-Keeps the epoch with the best validation loss."""
+Keeps the epoch with the best validation loss.
+INIT=<net file>: fine-tune that net (same sizes; its input scaling is kept) instead of starting from random weights;
+then a net is written only if it beats the starting net's validation loss. Use a lower LR (e.g. 5e-4)."""
 import os, sys, time, numpy as np, torch, torch.nn as nn
 
 NF = int(sys.argv[1]); files = sys.argv[2].split(','); out = sys.argv[3]
@@ -40,6 +42,12 @@ S1 = np.zeros(ncols); S2 = np.zeros(ncols)  # training-row mean and std, in chun
 for s0 in range(0, total, 200000):
     c = X[s0:s0 + 200000][~isval[s0:s0 + 200000]].astype(np.float64); S1 += c.sum(0); S2 += (c * c).sum(0)
 mean = (S1 / len(ti)).astype(np.float32); std = (np.sqrt(np.maximum(S2 / len(ti) - (S1 / len(ti)) ** 2, 0)) + 1e-6).astype(np.float32)
+INIT = os.environ.get('INIT')
+if INIT:
+    L = [l.split() for l in open(INIT)]
+    assert [int(v) for v in L[0]] == [ncols, H1, H2], f'INIT net sizes {L[0]} differ from {ncols} {H1} {H2}'
+    IW = [np.array(l, np.float32) for l in L[1:9]]
+    mean, std = IW[0], IW[1]  # keep the starting net's input scaling, or its weights would mean something else
 X -= mean; X /= std  # in place: only one copy on the CPU side
 # One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving), so the rows go to the
 # device in blocks well under that, and each batch is gathered from the blocks.
@@ -70,7 +78,13 @@ class Net(nn.Module):
         nn.init.normal_(s.l3.weight, std=0.1); nn.init.zeros_(s.l3.bias)
     def forward(s, x):  # clipped ReLU 0..8, as in the engine
         return s.l3(torch.clamp(s.l2(torch.clamp(s.l1(x), 0, 8)), 0, 8)).squeeze(-1)
-net = Net().to(dev)
+net = Net()
+if INIT:
+    with torch.no_grad():
+        net.l1.weight.copy_(torch.from_numpy(IW[2].reshape(H1, ncols))); net.l1.bias.copy_(torch.from_numpy(IW[3]))
+        net.l2.weight.copy_(torch.from_numpy(IW[4].reshape(H2, H1))); net.l2.bias.copy_(torch.from_numpy(IW[5]))
+        net.l3.weight.copy_(torch.from_numpy(IW[6].reshape(1, H2))); net.l3.bias.copy_(torch.from_numpy(IW[7]))
+net = net.to(dev)
 opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=WD)
 sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=LR, total_steps=EPOCHS * ((len(ti) + B - 1) // B))
 
@@ -93,10 +107,10 @@ for ep in range(EPOCHS):
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
     v = val_loss(vit)
     print('epoch', ep, 'train', round(val_loss(tit[:200000]), 5), 'val', round(v, 5), f'{time.time()-t0:.0f}s', flush=True)
-    if ep == 0 and (not np.isfinite(v) or v > init_loss - 0.001):
+    if ep == 0 and (not np.isfinite(v) or (v > init_loss + 0.002 if INIT else v > init_loss - 0.001)):
         sys.exit(f'stopped after the first epoch: not learning (val {v} from {init_loss}); no net written')
     if v < best[0]: best = (v, {k: t.detach().cpu().clone() for k, t in net.state_dict().items()}, ep)
-if best[1] is None or not np.isfinite(best[0]) or best[0] > init_loss - 0.002:
+if best[1] is None or not np.isfinite(best[0]) or best[0] > init_loss - (0.0001 if INIT else 0.002):
     sys.exit(f'did not learn (val {best[0]} from {init_loss}): no net written')
 net.load_state_dict(best[1])
 print('best epoch', best[2], 'val', round(best[0], 5), flush=True)
