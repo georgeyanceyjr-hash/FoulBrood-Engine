@@ -2,6 +2,8 @@
 
 # FoulBrood Engine
 
+**Swarm Global. Hive Local.**
+
 A Hive engine (base game plus Mosquito, Ladybug and Pillbug) written from scratch in Rust. It speaks the
 Universal Hive Protocol, so it works in the [FoulBrood viewer](https://github.com/georgeyanceyjr-hash/Foulbrood)
 and other UHP programs. It plays on hivegame.com as the bot **HotFrass**.
