@@ -1,0 +1,20 @@
+# 7 Dec 13:45 (user: keep going on speed): profile the sped-up build (test/speed) and measure thread scaling.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=$PWD/test/speed/thoraxrex; [ -x "$B" ] || exit 0
+mkdir -p results/profile2
+for n in 20 40 60; do
+  ( cat tools/speed/pos$n.txt; sleep 23; echo exit ) | TR_BOOK=none $B > results/profile2/out$n.txt 2> results/profile2/err$n.txt &
+  P=$!; sleep 3
+  EP=$(pgrep -n -f "$B")
+  sample "$EP" 15 -file results/profile2/sample$n.txt > /dev/null 2>&1
+  wait $P
+done
+# thread scaling: time to finish depth 11 from the move-40 position
+for th in 1 2 4 8; do
+  S=$(python3 -c 'import time;print(time.time())')
+  sed -e "s/options set Threads 1/options set Threads $th/" -e 's/bestmove depth 9/bestmove depth 11/' tools/speed/d40.txt | TR_BOOK=none $B > results/profile2/th$th.txt 2>&1
+  T=$(python3 -c "import time;print(round(time.time()-$S,2))")
+  echo "threads $th: depth 11 in $T s, $(grep 'info depth 11' results/profile2/th$th.txt | tail -1 | cut -c1-70)" >> results/profile2/threads.txt
+done
+echo "$(date +%H:%M) profile2 done (results/profile2)" >> results/bignet.log
+exit 0

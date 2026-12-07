@@ -453,8 +453,7 @@ impl<'a> Worker<'a> {
             if a == NONE || c == NONE {
                 return false;
             }
-            let nb = &t.nb[a as usize];
-            nb.contains(&c)
+            crate::board::adjacent(t, a, c)
         };
         for &m in moves.iter() {
             let mut s: i32;
@@ -988,8 +987,8 @@ impl<'a> Worker<'a> {
             }
             let to = m.to();
             let from = m.from();
-            let adj_to = t.nb[to as usize].contains(&eq) && self.b.hgt[to as usize] == 0;
-            let adj_from = t.nb[from as usize].contains(&eq) && self.b.hgt[from as usize] == 1;
+            let adj_to = eq != NONE && crate::board::adjacent(t, to, eq) && self.b.hgt[to as usize] == 0;
+            let adj_from = eq != NONE && crate::board::adjacent(t, from, eq) && self.b.hgt[from as usize] == 1;
             if (adj_to && !adj_from) || to == eq {
                 keep.push(m);
             }

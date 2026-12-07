@@ -1,0 +1,24 @@
+options set Threads 1
+newgame Base+MLP
+play wL
+play bP wL-
+play wQ -wL
+play bM bP-
+play wA1 /wQ
+play bA1 bP\
+play wA1 bA1\
+play bQ \bM
+play wA2 wA1\
+play bM \wQ
+play wA3 wA2/
+play bB1 -bM
+play wA2 \bB1
+play bA2 /bB1
+play wA3 /bA2
+play bB2 bM/
+play wP /wQ
+play bB2 bM
+play wB1 wQ\
+play bA3 bB2/
+bestmove depth 9
+exit

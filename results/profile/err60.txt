@@ -1,0 +1,23 @@
+FoulBroodScore v1;depth=1;score=-949;move=wG1 bG3/
+FoulBroodScore v2;kind=iteration;depth=1;score=-949;move=wG1 bG3/
+FoulBroodScore v1;depth=2;score=-1149;move=wG1 bG3/
+FoulBroodScore v2;kind=iteration;depth=2;score=-1149;move=wG1 bG3/
+FoulBroodScore v1;depth=3;score=-1092;move=wG3 \wP
+FoulBroodScore v2;kind=iteration;depth=3;score=-1092;move=wG3 \wP
+FoulBroodScore v1;depth=4;score=-1159;move=wG3 \wP
+FoulBroodScore v2;kind=iteration;depth=4;score=-1159;move=wG3 \wP
+FoulBroodScore v1;depth=5;score=-975;move=wG1 bG3/
+FoulBroodScore v2;kind=iteration;depth=5;score=-975;move=wG1 bG3/
+FoulBroodScore v1;depth=6;score=-1023;move=wG1 bG3/
+FoulBroodScore v2;kind=iteration;depth=6;score=-1023;move=wG1 bG3/
+FoulBroodScore v1;depth=7;score=-1065;move=wG1 bG3/
+FoulBroodScore v2;kind=iteration;depth=7;score=-1065;move=wG1 bG3/
+FoulBroodScore v1;depth=8;score=-1036;move=wG3 \wP
+FoulBroodScore v2;kind=iteration;depth=8;score=-1036;move=wG3 \wP
+FoulBroodScore v1;depth=9;score=-1070;move=wG1 bG1-
+FoulBroodScore v2;kind=iteration;depth=9;score=-1070;move=wG1 bG1-
+FoulBroodScore v1;depth=10;score=-1009;move=wG3 \wP
+FoulBroodScore v2;kind=iteration;depth=10;score=-1009;move=wG3 \wP
+info depth 10 score -1009 nodes 4127744 time_ms 19974 qnodes 1480242
+FoulBroodScore v1;depth=10;score=-1009;move=wG3 \wP
+FoulBroodScore v2;kind=final;status=complete;depth=10;score=-1009;move=wG3 \wP;evalmove=wG3 \wP

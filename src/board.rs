@@ -10,6 +10,14 @@ pub const NOP: u8 = 0xFF;
 pub const DQ: [i32; 6] = [1, 1, 0, -1, -1, 0];
 pub const DR: [i32; 6] = [0, -1, -1, 0, 1, 1];
 
+/// Are cells `a` and `c` neighbours?
+#[inline(always)]
+pub fn adjacent(t: &Tables, a: u16, c: u16) -> bool {
+    let dq = ((c & 31) as i32 - (a & 31) as i32) & 31;
+    let dr = ((c >> 5) as i32 - (a >> 5) as i32) & 31;
+    t.adj[(dq * 32 + dr) as usize]
+}
+
 #[inline(always)]
 pub fn mix64(x: u64) -> u64 {
     let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -32,6 +40,10 @@ pub struct Tables {
     // repetition hash: by kind (color*8+bug) rather than piece number
     pub rzob: [[u64; CELLS]; 16],
     pub rlvl: [[u64; 8]; 16],
+    /// adj[(dq & 31) * 32 + (dr & 31)]: is that step one of the six neighbour steps (speed: no list search)
+    pub adj: [bool; CELLS],
+    /// The 18 cells within two steps of each cell (itself left out)
+    pub r2: [[u16; 18]; CELLS],
 }
 
 fn splitmix(s: &mut u64) -> u64 {
@@ -57,6 +69,27 @@ pub fn tables() -> &'static Tables {
             for d in 0..6 {
                 t.nb[c][d] = cell(q + DQ[d], r + DR[d]);
             }
+        }
+        for d in 0..6 {
+            t.adj[(((DQ[d] & 31) * 32) + (DR[d] & 31)) as usize] = true;
+        }
+        for c in 0..CELLS {
+            let mut n = 0;
+            for d in 0..6 {
+                let a = t.nb[c][d];
+                if !t.r2[c][..n].contains(&a) {
+                    t.r2[c][n] = a;
+                    n += 1;
+                }
+                for d2 in 0..6 {
+                    let e = t.nb[a as usize][d2];
+                    if e as usize != c && !t.r2[c][..n].contains(&e) {
+                        t.r2[c][n] = e;
+                        n += 1;
+                    }
+                }
+            }
+            debug_assert_eq!(n, 18);
         }
         let mut s = 0x1234_5678_9abc_def0u64;
         for p in 0..28 {
@@ -770,16 +803,20 @@ impl Board {
         }
         // map cell -> local index using a small linear search over neighbors via top piece ids
         // local index by bottom piece id: we use idx_of[cell] via a tiny scan map
-        let mut local = [0u8; CELLS];
-        // mark with index+1
+        // local index of each ground cell, looked up through the piece on top of it (no 1 KB map to clear)
+        let mut local = [0u8; 28];
         for i in 0..n {
-            local[cells[i] as usize] = (i + 1) as u8;
+            local[self.top[cells[i] as usize] as usize] = (i + 1) as u8;
         }
         let mut adj = [0u32; 28];
         for i in 0..n {
             let c = cells[i] as usize;
             for d in 0..6 {
-                let j = local[t.nb[c][d] as usize];
+                let e = t.nb[c][d] as usize;
+                if self.hgt[e] == 0 {
+                    continue;
+                }
+                let j = local[self.top[e] as usize];
                 if j != 0 {
                     adj[i] |= 1 << (j - 1);
                 }
@@ -1335,6 +1372,57 @@ impl Board {
     /// around the defender's queen (one-step ring-fill access)?
     /// Distinct empty cells around the defender's queen that `attacker` can fill with one
     /// movement, and the number of distinct attacker pieces able to do so.
+    /// Which cells of the ring around `dq` (bit d = t.nb[dq][d]) a ground Ant `p` can reach: the same
+    /// flood as `ant`, without building and sorting a move list (speed). With `first`, stop at the first.
+    fn ant_ring(&mut self, p: u8, dq: u16, first: bool) -> u8 {
+        let t = tables();
+        let src = self.pos[p as usize];
+        let si = src as usize;
+        let (saved_top, saved_h) = (self.top[si], self.hgt[si]);
+        self.hgt[si] = saved_h - 1;
+        self.top[si] = self.under[p as usize];
+        let ring = &t.nb[dq as usize];
+        let mut mask = 0u8;
+        let mut visited = [0u64; CELLS / 64];
+        let mut queue = [0u16; 128];
+        let (mut head, mut tail) = (0usize, 0usize);
+        visited[si >> 6] |= 1 << (src & 63);
+        queue[tail] = src;
+        tail += 1;
+        'bfs: while head < tail {
+            let c = queue[head];
+            head += 1;
+            for d in 0..6 {
+                if !self.slide_ok_t(t, c, d) {
+                    continue;
+                }
+                let n = t.nb[c as usize][d];
+                let bit = 1u64 << (n & 63);
+                if visited[n as usize >> 6] & bit != 0 {
+                    continue;
+                }
+                visited[n as usize >> 6] |= bit;
+                if tail < queue.len() {
+                    queue[tail] = n;
+                    tail += 1;
+                }
+                if adjacent(t, n, dq) {
+                    for (k, &r) in ring.iter().enumerate() {
+                        if r == n {
+                            mask |= 1 << k;
+                        }
+                    }
+                    if first {
+                        break 'bfs;
+                    }
+                }
+            }
+        }
+        self.hgt[si] = saved_h;
+        self.top[si] = saved_top;
+        mask
+    }
+
     pub fn ring_fill(&mut self, attacker: u8, buf: &mut Vec<Move>) -> (u32, u32) {
         let t = tables();
         let dq = self.pos[((1 - attacker) * 14) as usize];
@@ -1367,7 +1455,15 @@ impl Board {
             if self.lvl[p as usize] == 0 && (pinned >> p) & 1 != 0 {
                 continue;
             }
-            if ring.contains(&c) && self.hgt[c as usize] == 1 {
+            if adjacent(t, c, dq) && self.hgt[c as usize] == 1 {
+                continue;
+            }
+            if KIND_BUG[k as usize] == Bug::Ant && self.lvl[p as usize] == 0 {
+                let m = self.ant_ring(p, dq, false) & empty;
+                cells |= m;
+                if m != 0 {
+                    pieces += 1;
+                }
                 continue;
             }
             buf.clear();
@@ -1421,7 +1517,7 @@ impl Board {
                 continue;
             }
             // a ground piece already on the ring leaves a hole when it moves
-            if ring.contains(&c) && self.hgt[c as usize] == 1 {
+            if adjacent(t, c, dq) && self.hgt[c as usize] == 1 {
                 continue;
             }
             // all free ants on the ground reach (nearly) the same perimeter: flood only once
@@ -1431,6 +1527,10 @@ impl Board {
                     continue;
                 }
                 ant_tried = true;
+                if self.ant_ring(p, dq, true) & empty != 0 {
+                    return true;
+                }
+                continue;
             }
             buf.clear();
             self.gen_piece_moves(p, buf);

@@ -1,0 +1,45 @@
+# 7 Dec 14:30 (user: speed up the engine): exact speed-ups (same moves, same scores, same node counts):
+# fast tanh in the policy net (GELU), pin check without a 1 KB map, neighbour test without list searches,
+# placement counts with bitsets, ring checks flood ants without building move lists.
+# Check on this Mac: identical depth-9 searches, time per search, with and without Accelerate; then
+# a 96-game 1+2 match v the installed engine; install if it holds its own.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; OLD=$E/ThoraxRex-NoBook/thoraxrex
+mkdir -p results/speed
+for f in board eval search policy; do cp -p src/$f.rs results/speed/$f.rs.pre; cp tools/speed/${f}_speed.rs src/$f.rs; touch src/$f.rs; done
+cargo build --release --target-dir target-speed 2>&1 | tail -1 > results/speed/build.txt
+for f in board eval search policy; do cp -p results/speed/$f.rs.pre src/$f.rs; done
+mkdir -p test/speed && cp target-speed/release/thoraxrex test/speed/ && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt test/speed/
+echo "$(date +%H:%M) speed build: $(tr -d '\n' < results/speed/build.txt)" | tee -a $LOG
+SAME=0; TOT=0
+for n in 20 40 60; do
+  for v in old new newacc0 oldacc0; do
+    case $v in old) B=$OLD; X=;; new) B=test/speed/thoraxrex; X=;; newacc0) B=test/speed/thoraxrex; X="TR_ACCEL=0";; oldacc0) B=$OLD; X="TR_ACCEL=0";; esac
+    S=$(python3 -c 'import time;print(time.time())')
+    env TR_BOOK=none $X $B < tools/speed/d$n.txt > results/speed/$v-$n.txt 2>&1
+    T=$(python3 -c "import time;print(round(time.time()-$S,2))")
+    echo "$n $v $T s $(grep 'info depth' results/speed/$v-$n.txt | tail -1 | cut -c1-60) best $(grep -v '^ok\|^info\|^Base\|^id' results/speed/$v-$n.txt | tail -1)" >> results/speed/times.txt
+  done
+  A=$(grep 'info depth 9 ' results/speed/old-$n.txt | tail -1 | awk '{print $5,$7}'); Bn=$(grep 'info depth 9 ' results/speed/new-$n.txt | tail -1 | awk '{print $5,$7}')
+  TOT=$((TOT+1)); [ "$A" = "$Bn" ] && SAME=$((SAME+1))
+done
+echo "$(date +%H:%M) speed: $SAME/$TOT depth-9 searches identical; times:" | tee -a $LOG; cat results/speed/times.txt | tee -a $LOG
+[ "$SAME" = "$TOT" ] || { echo "speed: searches differ, nothing tested" | tee -a $LOG; exit 0; }
+TAG=speed-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6; do
+  ( MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-$TAG-$s.txt \
+    TR_BOOK=none python3 -u tools/match.py test/speed/thoraxrex "$OLD" 16 2 Base+MLP $((s*1511+2590000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+SC=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d %d %d %d", n,w,d,l}')
+read N W D L <<< "$SC"
+echo "$(date +%H:%M) speed v installed engine (1+2 clock): $N games, $W won, $D drawn, $L lost" | tee -a $LOG
+if [ "$N" -ge 80 ] && [ $((2*W+D)) -ge $((N*94/100)) ]; then
+  BK=$E/backup-pre-speed; mkdir -p $BK && cp -p $E/ThoraxRex/thoraxrex $BK/thoraxrex
+  for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp test/speed/thoraxrex $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+  for f in board eval search policy; do cp tools/speed/${f}_speed.rs src/$f.rs; done
+  echo "$(date +%H:%M) speed installed (old engine in Engines/backup-pre-speed)" | tee -a $LOG
+else
+  echo "$(date +%H:%M) speed NOT installed" | tee -a $LOG
+fi
+exit 0

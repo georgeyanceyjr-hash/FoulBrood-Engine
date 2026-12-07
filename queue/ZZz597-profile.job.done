@@ -1,0 +1,14 @@
+# 7 Dec 13:00 (user: speed up the engine): where does the installed engine spend its time on this Mac?
+# macOS `sample` on 20 s searches from three positions (1 thread), and nodes per second.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex; mkdir -p results/profile
+for n in 20 40 60; do
+  ( cat tools/speed/pos$n.txt; sleep 23; echo exit ) | TR_BOOK=none $E/thoraxrex > results/profile/out$n.txt 2> results/profile/err$n.txt &
+  P=$!; sleep 3
+  EP=$(pgrep -n -f "$E/thoraxrex")
+  sample "$EP" 15 -file results/profile/sample$n.txt > /dev/null 2>&1
+  wait $P
+done
+for n in 20 40 60; do echo "pos$n: $(grep -h 'info depth' results/profile/err$n.txt results/profile/out$n.txt 2>/dev/null | tail -1)"; done | tee results/profile/summary.txt
+echo "$(date +%H:%M) profile done (results/profile)" >> results/bignet.log
+exit 0

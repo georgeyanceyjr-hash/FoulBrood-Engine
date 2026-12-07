@@ -487,7 +487,7 @@ pub fn features_both(b: &mut Board) -> [[i32; NF]; 2] {
 /// Count empty cells where `color` could place (up to `cap`).
 pub fn placement_spots(b: &Board, color: u8, cap: i32) -> i32 {
     let t = tables();
-    let mut seen = [0u16; 64];
+    let mut seen = [0u64; CELLS / 64];
     let mut n = 0usize;
     let mut count = 0;
     for q in 0..28u8 {
@@ -497,11 +497,11 @@ pub fn placement_spots(b: &Board, color: u8, cap: i32) -> i32 {
         }
         for d in 0..6 {
             let e = t.nb[c as usize][d];
-            if b.hgt[e as usize] != 0 || seen[..n].contains(&e) {
+            if b.hgt[e as usize] != 0 || seen[e as usize >> 6] >> (e & 63) & 1 != 0 {
                 continue;
             }
             if n < 64 {
-                seen[n] = e;
+                seen[e as usize >> 6] |= 1 << (e & 63);
                 n += 1;
             }
             let mut ok = true;
@@ -575,16 +575,8 @@ pub fn evaluate_simple(b: &Board) -> i32 {
 /// Number of `color`'s legal placement cells within distance 2 of `q`.
 pub fn drop_spots_near(b: &Board, color: u8, q: u16) -> i32 {
     let t = tables();
-    let mut cells = [0u16; 19];
-    let mut n = 0usize;
-    for &a in t.nb[q as usize].iter() {
-        if !cells[..n].contains(&a) { cells[n] = a; n += 1; }
-        for &c in t.nb[a as usize].iter() {
-            if c != q && !cells[..n].contains(&c) && n < 19 { cells[n] = c; n += 1; }
-        }
-    }
     let mut cnt = 0;
-    for &e in cells[..n].iter() {
+    for &e in t.r2[q as usize].iter() {
         if b.hgt[e as usize] != 0 {
             continue;
         }

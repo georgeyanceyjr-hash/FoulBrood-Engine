@@ -1,0 +1,3 @@
+pos20: info depth 11 score -211 nodes 4801536 time_ms 18741 qnodes 1475028
+pos40: info depth 11 score -692 nodes 4274176 time_ms 16073 qnodes 1457177
+pos60: info depth 10 score -1009 nodes 4127744 time_ms 19974 qnodes 1480242

@@ -1,0 +1,12 @@
+20 old 3.74 s info depth 9 score -59 nodes 1226752 time_ms 3674 qnodes 465 best wA2 A3
+20 new 2.59 s info depth 9 score -59 nodes 1226752 time_ms 2534 qnodes 465 best wA2 A3
+20 newacc0 3.06 s info depth 9 score -59 nodes 1226752 time_ms 3005 qnodes 465 best wA2 A3
+20 oldacc0 4.05 s info depth 9 score -59 nodes 1226752 time_ms 3995 qnodes 465 best wA2 A3
+40 old 2.59 s info depth 9 score -585 nodes 898048 time_ms 2534 qnodes 332 best wM -bQ
+40 new 2.05 s info depth 9 score -585 nodes 898048 time_ms 1996 qnodes 332 best wM -bQ
+40 newacc0 2.37 s info depth 9 score -585 nodes 898048 time_ms 2318 qnodes 332 best wM -bQ
+40 oldacc0 2.91 s info depth 9 score -585 nodes 898048 time_ms 2855 qnodes 332 best wM -bQ
+60 old 3.36 s info depth 9 score -1070 nodes 866304 time_ms 3301 qnodes 32 best wG1 bG1-
+60 new 2.67 s info depth 9 score -1070 nodes 866304 time_ms 2612 qnodes 32 best wG1 bG1-
+60 newacc0 3.31 s info depth 9 score -1070 nodes 866304 time_ms 3249 qnodes 32 best wG1 bG1-
+60 oldacc0 3.96 s info depth 9 score -1070 nodes 866304 time_ms 3907 qnodes 32 best wG1 bG1-

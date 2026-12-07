@@ -1,0 +1,4 @@
+threads 1: depth 11 in 12.71 s, info depth 11 score -692 nodes 4274176 time_ms 12647 qnodes 1457177
+threads 2: depth 11 in 11.16 s, info depth 11 score -671 nodes 7074816 time_ms 11108 qnodes 2391929
+threads 4: depth 11 in 9.77 s, info depth 11 score -659 nodes 12153856 time_ms 9718 qnodes 4174769
+threads 8: depth 11 in 23.25 s, info depth 11 score -778 nodes 58687488 time_ms 23195 qnodes 20455373

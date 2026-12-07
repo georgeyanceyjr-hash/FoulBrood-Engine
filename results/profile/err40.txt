@@ -1,0 +1,25 @@
+FoulBroodScore v1;depth=1;score=-669;move=bG1 wM\
+FoulBroodScore v2;kind=iteration;depth=1;score=-669;move=bG1 wM\
+FoulBroodScore v1;depth=2;score=-345;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=2;score=-345;move=wM -bQ
+FoulBroodScore v1;depth=3;score=-621;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=3;score=-621;move=wM -bQ
+FoulBroodScore v1;depth=4;score=-490;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-490;move=wM -bQ
+FoulBroodScore v1;depth=5;score=-626;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=5;score=-626;move=wM -bQ
+FoulBroodScore v1;depth=6;score=-623;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=6;score=-623;move=wM -bQ
+FoulBroodScore v1;depth=7;score=-571;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=7;score=-571;move=wM -bQ
+FoulBroodScore v1;depth=8;score=-577;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=8;score=-577;move=wM -bQ
+FoulBroodScore v1;depth=9;score=-585;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=9;score=-585;move=wM -bQ
+FoulBroodScore v1;depth=10;score=-706;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=10;score=-706;move=wM -bQ
+FoulBroodScore v1;depth=11;score=-692;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=11;score=-692;move=wM -bQ
+info depth 11 score -692 nodes 4274176 time_ms 16073 qnodes 1457177
+FoulBroodScore v1;depth=11;score=-692;move=wM -bQ
+FoulBroodScore v2;kind=final;status=complete;depth=11;score=-692;move=wM -bQ;evalmove=wM -bQ
