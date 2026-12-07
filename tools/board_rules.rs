@@ -291,8 +291,7 @@ pub struct Board {
     /// game's own result. Off inside the search, which uses the cheaper `history` keys.
     pub canon: bool,
     pub chist: Vec<u64>,
-    /// For each `history` entry: the cell (relative to the Queen, as in `rep_key`) of the piece moved
-    /// last there, NONE if none; a repetition counts only if the stun matches too (see `repetitions`).
+    /// For each `history` entry: the cell of the piece moved last there, NONE if none; a repetition counts only if the stun matches too (see `repetitions`).
     pub hlast: Vec<u16>,
     pub hash: u64,
     pub rhash: u64,
@@ -440,27 +439,12 @@ impl Board {
 
     #[inline(always)]
     pub fn rep_key(&self) -> u64 {
-        // The position as hivegame.com counts repetitions (7 Dec): pieces of a kind are interchangeable,
-        // which piece moved last does not matter, and neither does where the hive sits on the grid
-        // (cells are taken relative to the White Queen, or the Black one before it is placed).
+        // The search's repetition key (7 Dec): pieces of a kind are interchangeable and which piece moved
+        // last is left out, as on hivegame.com; the stunned piece is checked separately (`repetitions`).
+        // The hive's place on the grid is part of this key: a repeat that is the same hive shifted or
+        // turned is left to `canon_key`, which decides the game's own result exactly as hivegame.com.
         let t = tables();
-        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
-        let mut k = if a == NONE {
-            self.rhash
-        } else {
-            let (aq, ar) = ((a & 31) as i32, (a >> 5) as i32);
-            let mut s = 0u64;
-            for p in 0..28u8 {
-                let c = self.pos[p as usize];
-                if c == NONE {
-                    continue;
-                }
-                let rc = cell((c & 31) as i32 - aq, (c >> 5) as i32 - ar) as usize;
-                let rk = Self::rkind(p);
-                s ^= t.rzob[rk][rc] ^ t.rlvl[rk][(self.lvl[p as usize] as usize).min(7)];
-            }
-            s
-        };
+        let mut k = self.rhash;
         if self.side() == 1 {
             k ^= t.zside;
         }
@@ -729,27 +713,19 @@ impl Board {
         n
     }
 
-    /// Cell of the piece moved last, relative to the Queen used by `rep_key` (NONE if none).
+    /// Cell of the piece moved last (NONE if none).
     fn last_rel(&self) -> u16 {
-        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
-        if self.last == NOP || a == NONE {
+        if self.last == NOP {
             return NONE;
         }
-        let c = self.pos[self.last as usize];
-        if c == NONE {
-            return NONE;
-        }
-        cell((c & 31) as i32 - (a & 31) as i32, (c >> 5) as i32 - (a >> 5) as i32)
+        self.pos[self.last as usize]
     }
 
-    /// In this position, is the piece at relative cell `rel` (as if it had moved last) stunned?
-    /// Returns `rel` if so, NONE if not.
-    fn stun_at(&mut self, rel: u16) -> u16 {
-        if rel == NONE || !self.gt.p {
+    /// In this position, is the piece at cell `c` (as if it had moved last) stunned? `c` if so, else NONE.
+    fn stun_at(&mut self, c: u16) -> u16 {
+        if c == NONE || !self.gt.p {
             return NONE;
         }
-        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
-        let c = cell((rel & 31) as i32 + (a & 31) as i32, (rel >> 5) as i32 + (a >> 5) as i32);
         let p = self.top[c as usize];
         if p == NOP {
             return NONE;
@@ -758,7 +734,7 @@ impl Board {
         self.last = p;
         let s = self.compute_stun();
         self.last = saved;
-        if s != NOP { rel } else { NONE }
+        if s != NOP { c } else { NONE }
     }
 
     // ------------------------------------------------------------------

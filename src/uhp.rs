@@ -60,7 +60,7 @@ impl Engine {
             2 => "BlackWins",
             3 => "Draw",
             _ => {
-                if self.board.repetitions() >= 2 {
+                if (if std::env::var("TR_FASTREP").is_ok() { self.board.clone().repetitions() } else { self.board.canon_repetitions() }) >= 2 {
                     "Draw"
                 } else if self.board.ply == 0 {
                     "NotStarted"
@@ -193,6 +193,8 @@ impl Engine {
                 None => return vec![format!("err Invalid GameTypeString '{}'.", fields[0])],
             }
         };
+        let mut board = board;
+        board.canon = true;
         let mut fresh = Engine {
             root: if root.contains('~') { Some(root.to_string()) } else { None },
             board,

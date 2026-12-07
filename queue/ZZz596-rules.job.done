@@ -1,4 +1,5 @@
 # 7 Dec 08:30 (user: "very important! make any necessary changes. must match"): FoulBrood's rules checked move by move
+# 08:55 board_rules.rs updated: the search key is O(1) again (the relative key cost ~13 % speed); results unchanged.
 # against hivegame.com's own engine (legal moves and results in 123,228 positions from 1,684 games + 238,000 positions
 # of shuffling games built to repeat): the legal moves already matched; two repetition details now match too:
 #  - the stunned piece (moved last, and the restriction takes a move away) is part of the position, as there;

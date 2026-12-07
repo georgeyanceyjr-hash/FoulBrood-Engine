@@ -16,6 +16,22 @@ fn contempt() -> i32 {
     static D: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
     *D.get_or_init(|| std::env::var("TR_CONTEMPT").ok().and_then(|v| v.parse::<i32>().ok()).map(|v| v.clamp(-100, 100)).unwrap_or(25))
 }
+/// Draw score that follows the position (7 Dec): when the side to move at the root is clearly ahead, a draw
+/// (repetition) is worth less to it, so it plays on instead of shuffling; when clearly behind, a draw is worth
+/// more. Set from the last finished iteration's score: (|score| - TR_DYNT) * TR_DYNC %, capped at TR_DYNCAP.
+pub static DYN: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+fn dyn_param(name: &str, dflt: i32) -> i32 {
+    std::env::var(name).ok().and_then(|v| v.parse::<i32>().ok()).unwrap_or(dflt)
+}
+fn dyn_contempt(score: i32) -> i32 {
+    static P: std::sync::OnceLock<(i32, i32, i32)> = std::sync::OnceLock::new();
+    let (pct, thr, cap) = *P.get_or_init(|| (dyn_param("TR_DYNC", 50).clamp(0, 100), dyn_param("TR_DYNT", 150).max(0), dyn_param("TR_DYNCAP", 600).clamp(0, 2000)));
+    if pct == 0 || score.abs() >= MATE - 1000 {
+        return 0;
+    }
+    let ex = (score.abs() - thr).max(0) * pct / 100;
+    ex.min(cap) * score.signum()
+}
 const LMR_A: f64 = 1.2;
 const LMR_B: f64 = 1.8;
 pub static QN: AtomicU64 = AtomicU64::new(0);
@@ -198,6 +214,7 @@ impl Searcher {
     ) -> SearchResult {
         let start = Instant::now();
         crate::eval::ROOT_COLOR.store(root.side() as u8, std::sync::atomic::Ordering::Relaxed);
+        DYN.store(0, Ordering::Relaxed);
         let mut b = root.clone();
         let mut legal = Vec::new();
         b.legal_moves(&mut legal);
@@ -290,6 +307,7 @@ impl Searcher {
                     break;
                 }
                 prev = score;
+                DYN.store(dyn_contempt(score), Ordering::Relaxed);
                 best = SearchResult { best: w.pv_root, score, depth: d, nodes: 0, ms: 0 };
                 report(d, score, w.pv_root);
                 if score.abs() > MATE - 1000 && d as i32 > (MATE - score.abs()) + 2 {
@@ -340,6 +358,9 @@ impl Searcher {
 
 impl<'a> Worker<'a> {
     fn new(b: Board, sh: &'a Shared) -> Worker<'a> {
+        let mut b = b;
+        b.canon = false; // the search uses the cheaper repetition keys
+        b.chist = Vec::new();
         let root_ply = b.ply;
         Worker {
             b,
@@ -872,7 +893,7 @@ impl<'a> Worker<'a> {
     /// Draw score with contempt: the engine dislikes draws a little.
     #[inline(always)]
     fn draw_score(&self, ply: usize) -> i32 {
-        let c = contempt();
+        let c = contempt() + DYN.load(Ordering::Relaxed);
         if ply % 2 == 0 { -c } else { c }
     }
 

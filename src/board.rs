@@ -11,6 +11,14 @@ pub const DQ: [i32; 6] = [1, 1, 0, -1, -1, 0];
 pub const DR: [i32; 6] = [0, -1, -1, 0, 1, 1];
 
 #[inline(always)]
+pub fn mix64(x: u64) -> u64 {
+    let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+#[inline(always)]
 pub fn cell(q: i32, r: i32) -> u16 {
     ((q & 31) as u16) | (((r & 31) as u16) << 5)
 }
@@ -263,6 +271,7 @@ impl GameType {
 pub struct Undo {
     pub mv: Move,
     pub last: u8,
+    pub stun: u8,
 }
 
 #[derive(Clone)]
@@ -275,6 +284,15 @@ pub struct Board {
     pub top: [u8; CELLS],
     pub ply: u32,
     pub last: u8, // piece physically moved on previous turn (immobilized), NOP if none
+    /// `last`, but only when that restriction actually takes a legal move away from the side to move
+    /// (hivegame.com's "stunned" piece: it is part of the position for repetitions there), else NOP.
+    pub stun: u8,
+    /// Keep `chist`, the exact hivegame.com repetition keys (rotations and mirrors included), for the
+    /// game's own result. Off inside the search, which uses the cheaper `history` keys.
+    pub canon: bool,
+    pub chist: Vec<u64>,
+    /// For each `history` entry: the cell of the piece moved last there, NONE if none; a repetition counts only if the stun matches too (see `repetitions`).
+    pub hlast: Vec<u16>,
     pub hash: u64,
     pub rhash: u64,
     pub placed: [u8; 2], // number of pieces placed per color
@@ -295,6 +313,10 @@ impl Board {
             top: [NOP; CELLS],
             ply: 0,
             last: NOP,
+            stun: NOP,
+            canon: false,
+            chist: Vec::new(),
+            hlast: Vec::with_capacity(512),
             hash: 0,
             rhash: 0,
             placed: [0; 2],
@@ -384,6 +406,7 @@ impl Board {
             }
             b.last = p;
         }
+        b.stun = b.compute_stun();
         Ok(b)
     }
 
@@ -416,31 +439,133 @@ impl Board {
 
     #[inline(always)]
     pub fn rep_key(&self) -> u64 {
-        // The position as hivegame.com counts repetitions (7 Dec): pieces of a kind are interchangeable,
-        // which piece moved last does not matter, and neither does where the hive sits on the grid
-        // (cells are taken relative to the White Queen, or the Black one before it is placed).
+        // The search's repetition key (7 Dec): pieces of a kind are interchangeable and which piece moved
+        // last is left out, as on hivegame.com; the stunned piece is checked separately (`repetitions`).
+        // The hive's place on the grid is part of this key: a repeat that is the same hive shifted or
+        // turned is left to `canon_key`, which decides the game's own result exactly as hivegame.com.
         let t = tables();
-        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
-        let mut k = if a == NONE {
-            self.rhash
-        } else {
-            let (aq, ar) = ((a & 31) as i32, (a >> 5) as i32);
-            let mut s = 0u64;
-            for p in 0..28u8 {
-                let c = self.pos[p as usize];
-                if c == NONE {
-                    continue;
-                }
-                let rc = cell((c & 31) as i32 - aq, (c >> 5) as i32 - ar) as usize;
-                let rk = Self::rkind(p);
-                s ^= t.rzob[rk][rc] ^ t.rlvl[rk][(self.lvl[p as usize] as usize).min(7)];
-            }
-            s
-        };
+        let mut k = self.rhash;
         if self.side() == 1 {
             k ^= t.zside;
         }
         k
+    }
+
+    /// hivegame.com's stun rule: the piece moved last counts as part of the position only when the
+    /// restriction on it (it may not move or be thrown) removes a legal move from the side to move.
+    /// Cheap filter first: that piece was thrown (it is the mover's), or a Pillbug or Mosquito of
+    /// the side to move stands next to it; only then compare the legal moves with and without it.
+    fn compute_stun(&mut self) -> u8 {
+        let p = self.last;
+        if p == NOP || !self.gt.p {
+            return NOP;
+        }
+        let c = self.pos[p as usize];
+        if c == NONE || self.lvl[p as usize] != 0 || self.result() != 0 {
+            return NOP;
+        }
+        let side = self.side();
+        if !self.queen_placed(side) {
+            return NOP;
+        }
+        let t = tables();
+        // Is there an ability piece of the side to move next to it at all? (cheap; most moves stop here)
+        let thrown = color_of(p) == side;
+        let mut actors = [NOP; 6];
+        let mut na = 0;
+        for d in 0..6 {
+            let n = t.nb[c as usize][d] as usize;
+            let q = self.top[n];
+            if q != NOP && color_of(q) == side && self.hgt[n] == 1 && matches!(bug_of(q), Bug::Pillbug | Bug::Mosquito) {
+                actors[na] = q;
+                na += 1;
+            }
+        }
+        if !thrown && na == 0 {
+            return NOP;
+        }
+        // Without the restriction, would the side to move have a move it now lacks?
+        self.last = NOP;
+        let pinned = self.pinned_mask();
+        let mut v = Vec::new();
+        let mut gained = false;
+        if thrown {
+            // the thrown piece itself: its own move, and its throw if it is a Pillbug or Mosquito
+            if (pinned >> p) & 1 == 0 {
+                self.gen_piece_moves(p, &mut v);
+            }
+            if matches!(bug_of(p), Bug::Pillbug | Bug::Mosquito) {
+                self.gen_pillbug_ability(p, pinned, &mut v);
+            }
+            gained = !v.is_empty();
+        }
+        if !gained {
+            for &q in &actors[..na] {
+                v.clear();
+                self.gen_pillbug_ability(q, pinned, &mut v);
+                if v.iter().any(|m| m.piece() == p) {
+                    gained = true;
+                    break;
+                }
+            }
+        }
+        self.last = p;
+        if gained { p } else { NOP }
+    }
+
+    /// The position key exactly as hivegame.com counts repetitions: stacks by kind (bottom to top),
+    /// the stunned cell, the side to move, and the least of the 12 rotations and mirrors of the
+    /// hive (taken relative to a Queen, so where the hive sits does not matter).
+    pub fn canon_key(&self) -> u64 {
+        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
+        if a == NONE {
+            return self.rep_key();
+        }
+        let (aq, ar) = ((a & 31) as i32, (a >> 5) as i32);
+        const SYM: [[i32; 4]; 12] = [
+            [1, 0, 0, 1], [0, -1, 1, 1], [-1, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, -1], [1, 1, -1, 0],
+            [1, 0, -1, -1], [0, -1, -1, 0], [-1, -1, 0, 1], [-1, 0, 1, 1], [0, 1, 1, 0], [1, 1, 0, -1],
+        ];
+        let mut cells: Vec<(i32, i32, u64)> = Vec::with_capacity(28);
+        for c in 0..CELLS {
+            if self.hgt[c] == 0 {
+                continue;
+            }
+            // stack signature, bottom to top, by kind (colour + bug) only
+            let mut stack = Vec::with_capacity(7);
+            let mut q = self.top[c];
+            while q != NOP {
+                stack.push(Self::rkind(q) as u64 + 1);
+                q = self.under[q as usize];
+            }
+            let mut sig = 0u64;
+            for k in stack.iter().rev() {
+                sig = (sig << 5) | k;
+            }
+            if self.stun != NOP && self.pos[self.stun as usize] == c as u16 {
+                sig |= 1 << 63;
+            }
+            let dq = ((c as i32 & 31) - aq) & 31;
+            let dr = ((c as i32 >> 5) - ar) & 31;
+            cells.push((dq, dr, sig));
+        }
+        let mut best = u64::MAX;
+        for m in SYM.iter() {
+            let mut h = 0u64;
+            for &(q, r, sig) in &cells {
+                let tq = (m[0] * q + m[1] * r) & 31;
+                let tr = (m[2] * q + m[3] * r) & 31;
+                h = h.wrapping_add(mix64(sig ^ ((tq as u64) << 40) ^ ((tr as u64) << 48) ^ 0x9e37_79b9));
+            }
+            best = best.min(h);
+        }
+        if self.side() == 1 { best ^ 0x2d35_8dcc_aa6c_78a5 } else { best }
+    }
+
+    /// Earlier occurrences of this position by hivegame.com's count (only kept while `canon` is on).
+    pub fn canon_repetitions(&self) -> usize {
+        let k = self.canon_key();
+        self.chist.iter().filter(|&&h| h == k).count()
     }
 
     #[inline(always)]
@@ -489,8 +614,13 @@ impl Board {
     }
 
     pub fn make(&mut self, mv: Move) -> Undo {
-        let u = Undo { mv, last: self.last };
+        let u = Undo { mv, last: self.last, stun: self.stun };
         self.history.push(self.rep_key());
+        self.hlast.push(self.last_rel());
+        if self.canon {
+            let k = self.canon_key();
+            self.chist.push(k);
+        }
         if mv.is_pass() {
             self.last = NOP;
         } else {
@@ -506,12 +636,20 @@ impl Board {
             }
         }
         self.ply += 1;
+        if self.canon {
+            self.stun = self.compute_stun();
+        }
         u
     }
 
     pub fn unmake(&mut self, u: Undo) {
         self.ply -= 1;
         self.history.pop();
+        self.hlast.pop();
+        if self.canon {
+            self.chist.pop();
+        }
+        self.stun = u.stun;
         let mv = u.mv;
         if !mv.is_pass() {
             let p = mv.piece();
@@ -555,9 +693,48 @@ impl Board {
     }
 
     /// Count of earlier occurrences of the current repetition key.
-    pub fn repetitions(&self) -> usize {
+    pub fn repetitions(&mut self) -> usize {
         let k = self.rep_key();
-        self.history.iter().filter(|&&h| h == k).count()
+        if !self.history.iter().any(|&h| h == k) {
+            return 0;
+        }
+        // Same pieces in the same places: it also has to agree on the stunned cell (hivegame.com).
+        let cur = self.last_rel();
+        let cur_stun = self.stun_at(cur);
+        let mut n = 0;
+        for i in 0..self.history.len() {
+            if self.history[i] == k {
+                let h = self.hlast[i];
+                if (if h == cur { cur_stun } else { self.stun_at(h) }) == cur_stun {
+                    n += 1;
+                }
+            }
+        }
+        n
+    }
+
+    /// Cell of the piece moved last (NONE if none).
+    fn last_rel(&self) -> u16 {
+        if self.last == NOP {
+            return NONE;
+        }
+        self.pos[self.last as usize]
+    }
+
+    /// In this position, is the piece at cell `c` (as if it had moved last) stunned? `c` if so, else NONE.
+    fn stun_at(&mut self, c: u16) -> u16 {
+        if c == NONE || !self.gt.p {
+            return NONE;
+        }
+        let p = self.top[c as usize];
+        if p == NOP {
+            return NONE;
+        }
+        let saved = self.last;
+        self.last = p;
+        let s = self.compute_stun();
+        self.last = saved;
+        if s != NOP { c } else { NONE }
     }
 
     // ------------------------------------------------------------------
