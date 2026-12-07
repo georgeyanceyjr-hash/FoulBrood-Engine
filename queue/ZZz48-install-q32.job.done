@@ -1,0 +1,27 @@
+# 6 Dec 05:00 (user: "do it"): q32 scored 538.5/960 (56.1 %) v the installed q29 -> install q32 (q29 backed up), then the
+# same two Nokamute matches as ZZz42 (FoulBrood 2 s v Nokamute 2 s and d7, 192 each). q29 had 10 non-wins over both;
+# if q32 has more than 14, q29 is put back.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; BK=$E/backup-net-pre-q32
+[ -s tools/net_q32.txt ] || { echo "install q32: net missing" | tee -a $LOG; exit 1; }
+mkdir -p $BK && cp -p $E/ThoraxRex/thoraxrex-net.txt $BK/thoraxrex-net.txt
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp tools/net_q32.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done
+echo "$(date +%H:%M) installed net q32 (old net q29 in backup-net-pre-q32)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+[ -x $NK ] && [ -x $IB ] || { echo "nk-both: engine missing" | tee -a $LOG; exit 1; }
+[ -f queue/NO-TESTS ] && exit 0
+summary() { cat "$@" | awk '/^game [0-9]+:/{n++; c=($0~/as White/)?"W":"B"; if($0~/Draw/){d++;dd[c]++} else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)){w++;ww[c]++} else {l++;ll[c]++}}
+  END{printf "%d games: %d won, %d drawn, %d lost (as White %d-%d-%d, as Black %d-%d-%d)", n, w, d, l, ww["W"], dd["W"], ll["W"], ww["B"], dd["B"], ll["B"]}'; }
+for MODE in 2s d7; do
+  TAG=nk$MODE-$(date +%m%d-%H%M); TAGS="$TAGS $TAG"; PIDS=()
+  for s in 1 2 3 4 5 6 7 8; do
+    ( [ $MODE = d7 ] && export MATCH_DEPTH_B=7
+      MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+1570000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+  done; wait "${PIDS[@]}"
+  echo "$(date +%H:%M) q32: FoulBrood 2 s v Nokamute $MODE: $(summary results/par-$TAG-*.log)" | tee -a $LOG
+  [ -f queue/NO-TESTS ] && exit 0
+done
+NW=$(for t in ${=TAGS}; do cat results/par-$t-*.log; done | awk '/^game [0-9]+:/{if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0}')
+echo "$(date +%H:%M) q32 v Nokamute (2 s + d7): $NW not won (q29: 10)" | tee -a $LOG
+if [ "$NW" -gt 14 ]; then for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $BK/thoraxrex-net.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done; echo "q32 worse v Nokamute: q29 put back" | tee -a $LOG; fi
+exit 0

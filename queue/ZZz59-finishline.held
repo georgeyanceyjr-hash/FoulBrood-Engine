@@ -1,0 +1,13 @@
+# 6 Dec 12:10 (user: "then 3"): the finish-line run. The installed FoulBrood (book on, 2 s a move, 1 thread) v Nokamute d7,
+# every first-two-move opening (7 x 7 x 6 = 294), each with FoulBrood as White and as Black: 588 games, no random moves.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+NETNAME=$(cmp -s $E/ThoraxRex/thoraxrex-net.txt tools/net_q34.txt && echo q34 || (cmp -s $E/ThoraxRex/thoraxrex-net.txt tools/net_q32.txt && echo q32 || echo installed))
+TAG=finish-$(date +%m%d-%H%M); PIDS=()
+for s in 0 1 2 3 4 5 6 7; do
+  ( MATCH_ALLOPEN=$s/8 MATCH_DEPTH_B=7 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $IB "$NK" 1 2 Base+MLP $((s*1049+1580000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+echo "$(date +%H:%M) FINISH LINE ($NETNAME, 2 s v Nokamute d7, all 294 openings x 2): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; c=($0~/as White/)?"W":"B"; if($0~/Draw/){d++;dd[c]++} else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)){w++;ww[c]++} else {l++;ll[c]++}} END{printf "%d games: %d won, %d drawn, %d lost (as White %d-%d-%d, as Black %d-%d-%d)", n,w,d,l,ww["W"],dd["W"],ll["W"],ww["B"],dd["B"],ll["B"]}')" | tee -a $LOG
+exit 0

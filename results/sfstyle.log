@@ -1,0 +1,25 @@
+07:05 dumping with filters
+lossrlM_train: dumpfeat: 192 games, 4367 rows kept; skipped 768 early, 1326 queen, 2452 not quiet
+sp10_train: dumpfeat: 5000 games, 239754 rows kept; skipped 10000 early, 48287 queen, 56028 not quiet
+sp11_train: dumpfeat: 5000 games, 241495 rows kept; skipped 10000 early, 47815 queen, 53141 not quiet
+sp12_train: dumpfeat: 4000 games, 232280 rows kept; skipped 8000 early, 47507 queen, 43429 not quiet
+sp13_train: dumpfeat: 4000 games, 233394 rows kept; skipped 8000 early, 47717 queen, 43134 not quiet
+sp14_train: dumpfeat: 4000 games, 230139 rows kept; skipped 8000 early, 47909 queen, 42955 not quiet
+sp15_train: dumpfeat: 11760 games, 650248 rows kept; skipped 23520 early, 138553 queen, 125699 not quiet
+sp17_train: dumpfeat: 6080 games, 210064 rows kept; skipped 0 early, 59960 queen, 51962 not quiet
+sp18_train: dumpfeat: 9440 games, 327265 rows kept; skipped 0 early, 90012 queen, 77481 not quiet
+sp2_train: dumpfeat: 3600 games, 95907 rows kept; skipped 14400 early, 43238 queen, 58412 not quiet
+sp3_train: dumpfeat: 3600 games, 113077 rows kept; skipped 14400 early, 45186 queen, 52751 not quiet
+sp4_train: dumpfeat: 3600 games, 128312 rows kept; skipped 14400 early, 51346 queen, 59873 not quiet
+sp5_train: dumpfeat: 3600 games, 140592 rows kept; skipped 14400 early, 50831 queen, 60427 not quiet
+sp6_train: dumpfeat: 3600 games, 146318 rows kept; skipped 14400 early, 49136 queen, 61435 not quiet
+sp7_train: dumpfeat: 3600 games, 143315 rows kept; skipped 14400 early, 48747 queen, 61419 not quiet
+sp8_train: dumpfeat: 3600 games, 92518 rows kept; skipped 0 early, 44742 queen, 58830 not quiet
+sp9_train: dumpfeat: 5000 games, 229022 rows kept; skipped 10000 early, 48581 queen, 59407 not quiet
+07:13 q25f: loaded 3768371 rows, 408 inputs in 73s, device mps (2 blocks) val loss init 0.11094 best epoch 7 val 0.05384  written
+07:13 q25fl: loaded 3768371 rows, 408 inputs in 77s, device mps (2 blocks) val loss init 0.0844 best epoch 7 val 0.03105  written
+07:13 q25l: loaded 5812787 rows, 408 inputs in 120s, device mps (3 blocks) val loss init 0.08489 best epoch 15 val 0.0253  written
+07:40 q25f v installed q23s: 77/192
+08:06 q25fl v installed q23s: 61/192
+08:34 q25l v installed q23s: 78/192
+no net reached 52.5 %, nothing installed

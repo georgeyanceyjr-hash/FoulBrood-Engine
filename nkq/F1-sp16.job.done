@@ -1,0 +1,18 @@
+# Self-play round 16 on the second runner (4 cores), while the main queue tests the books.
+# Random openings (4-8 plies, as in the Nokamute batches, where the losses come from): the installed engine plays itself at depth 6.
+# Until 20:00; output results/datagen/sp16-*.jsonl for the next net.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220; G=results/datagen
+[ -x $B/thoraxrex ] && [ -s $B/thoraxrex-net.txt ] || exit 1
+mkdir -p $G
+n=0
+while [ "$(date +%H%M)" -lt 2000 ] && [ ! -e nkq/STOP ]; do
+  n=$((n+1)); T=$(date +%m%d-%H%M); DP=()
+  for i in 1 2 3 4; do
+    TR_BOOK=none TR_POLICY=none TR_NET=$PWD/$B/thoraxrex-net.txt ./$B/thoraxrex datagen 20 6 $((i*270001+n*7919+${T//-/})) $G/sp16-$T-s$i.jsonl > /dev/null 2>&1 &
+    DP+=($!)
+  done
+  wait "${DP[@]}"
+  echo "$(date +%H:%M) batch $n: $(cat $G/sp16-*.jsonl 2>/dev/null | wc -l) lines" | tee -a results/sp16-progress.txt
+done
+exit 0

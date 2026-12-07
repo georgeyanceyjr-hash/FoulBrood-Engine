@@ -1,0 +1,72 @@
+19:43 nokamute fix installed (crash position now answered: ok)
+192 lost games
+19:44 loss list:      172 before,      192 now
+19:50 sp18 batch 1:      160 games
+19:57 sp18 batch 2:      320 games
+20:03 sp18 batch 3:      480 games
+20:10 sp18 batch 4:      640 games
+20:16 sp18 batch 5:      800 games
+20:23 sp18 batch 6:      960 games
+20:29 sp18 batch 7:     1120 games
+20:36 sp18 batch 8:     1280 games
+20:43 sp18 batch 9:     1440 games
+20:51 sp18 batch 10:     1600 games
+20:57 sp18 batch 11:     1760 games
+21:02 sp18 batch 12:     1920 games
+21:07 sp18 batch 13:     2080 games
+21:12 sp18 batch 14:     2240 games
+21:17 sp18 batch 15:     2400 games
+21:24 sp18 batch 16:     2560 games
+21:29 sp18 batch 17:     2720 games
+21:36 sp18 batch 18:     2880 games
+21:42 sp18 batch 19:     3040 games
+21:48 sp18 batch 20:     3200 games
+21:53 sp18 batch 21:     3360 games
+22:00 sp18 batch 22:     3520 games
+22:07 sp18 batch 23:     3680 games
+22:14 sp18 batch 24:     3840 games
+22:20 sp18 batch 25:     4000 games
+22:25 sp18 batch 26:     4160 games
+22:31 sp18 batch 27:     4320 games
+22:36 sp18 batch 28:     4480 games
+22:41 sp18 batch 29:     4640 games
+22:47 sp18 batch 30:     4800 games
+22:54 sp18 batch 31:     4960 games
+23:02 sp18 batch 32:     5120 games
+23:08 sp18 batch 33:     5280 games
+23:14 sp18 batch 34:     5440 games
+23:20 sp18 batch 35:     5600 games
+23:26 sp18 batch 36:     5760 games
+23:32 sp18 batch 37:     5920 games
+23:39 sp18 batch 38:     6080 games
+23:44 sp18 batch 39:     6240 games
+23:51 sp18 batch 40:     6400 games
+23:57 sp18 batch 41:     6560 games
+00:03 sp18 batch 42:     6720 games
+00:07 sp18 batch 43:     6880 games
+00:13 sp18 batch 44:     7040 games
+00:18 sp18 batch 45:     7200 games
+00:23 sp18 batch 46:     7360 games
+00:28 sp18 batch 47:     7520 games
+00:34 sp18 batch 48:     7680 games
+00:39 sp18 batch 49:     7840 games
+00:44 sp18 batch 50:     8000 games
+00:50 sp18 batch 51:     8160 games
+00:56 sp18 batch 52:     8320 games
+01:01 sp18 batch 53:     8480 games
+01:06 sp18 batch 54:     8640 games
+01:11 sp18 batch 55:     8800 games
+01:18 sp18 batch 56:     8960 games
+01:24 sp18 batch 57:     9120 games
+01:29 sp18 batch 58:     9280 games
+01:35 sp18 batch 59:     9440 games
+01:35 relabelled:      192 games of      192
+01:35 rows: sp18   494758 from     9440 games, losses     8913
+01:42 q24: val loss init 0.11151 best epoch 14 val 0.05025  written
+01:42 q24L: val loss init 0.11151 best epoch 10 val 0.05033  written
+02:16 q24 v installed q23s: 99.5/192
+02:43 q24L v installed q23s: 106/192
+03:13 q24L confirmation: 89/192; combined 195/384
+q24L: below 55 % combined, nothing installed
+03:13 no new net installed, Nokamute check skipped
+05:51 viewer opened

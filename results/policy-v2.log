@@ -1,0 +1,21 @@
+policydump: 4946 games, 249152 positions
+  249152 data/pol_all.txt
+loaded 249152 positions in 24s, device mps
+params 323185, train 229220, val 19932
+epoch 1: train loss 3.074  val loss 2.586  top1 0.272  top3 0.523  (53s)
+epoch 2: train loss 2.645  val loss 2.447  top1 0.300  top3 0.556  (50s)
+epoch 3: train loss 2.511  val loss 2.407  top1 0.306  top3 0.564  (50s)
+epoch 4: train loss 2.420  val loss 2.379  top1 0.308  top3 0.566  (49s)
+epoch 5: train loss 2.343  val loss 2.337  top1 0.315  top3 0.587  (49s)
+epoch 6: train loss 2.273  val loss 2.343  top1 0.306  top3 0.579  (50s)
+epoch 7: train loss 2.203  val loss 2.323  top1 0.320  top3 0.589  (50s)
+epoch 8: train loss 2.133  val loss 2.328  top1 0.323  top3 0.589  (50s)
+epoch 9: train loss 2.064  val loss 2.339  top1 0.322  top3 0.591  (50s)
+epoch 10: train loss 1.994  val loss 2.361  top1 0.322  top3 0.590  (50s)
+epoch 11: train loss 1.929  val loss 2.384  top1 0.321  top3 0.582  (50s)
+epoch 12: train loss 1.876  val loss 2.410  top1 0.318  top3 0.583  (49s)
+epoch 13: train loss 1.837  val loss 2.424  top1 0.319  top3 0.581  (50s)
+epoch 14: train loss 1.817  val loss 2.432  top1 0.318  top3 0.582  (50s)
+REF -10.7403 -10.1244 -9.4854 -10.5868 -9.9115 -7.8447 -7.1481
+saved tools/policy_v2.txt
+RUST -10.7403 -10.1244 -9.4853 -10.5867 -9.9115 -7.8447 -7.1481

@@ -1,0 +1,8 @@
+# 4 Dec 11:10 (user: "yes. of course. do that please"): with the Mac otherwise idle (after ZZz40's self-play, before
+# ZZz41's training), measure how deep Nokamute and FoulBrood get in 2 s (1 and 4 threads), to compare our 2 s Nokamute
+# tests with the community's "Nokamute depth 7" yardstick. About 10-20 minutes; only writes a report.
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+python3 -u tools/depthcheck.py $E/Nokamute/nokamute $E/ThoraxRex/thoraxrex results/depthcheck.txt > results/depthcheck.log 2>&1 \
+  && { echo "$(date +%H:%M) depth check:"; sed 's/^/  /' results/depthcheck.txt; } | tee -a $LOG \
+  || echo "$(date +%H:%M) depth check failed (see results/depthcheck.log)" | tee -a $LOG
+exit 0

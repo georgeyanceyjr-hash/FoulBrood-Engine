@@ -1,0 +1,10 @@
+# 30 Nov: is it search or knowledge? At the turning points of the 18 Nokamute non-wins (and one move before each),
+# search 2 s (game time), 8 s (4x) and 32 s (16x) with the installed engine. Results: results/deep.jsonl
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex-NoBook/thoraxrex
+rm -f results/deep.jsonl; PIDS=()
+for s in 0 1 2 3 4 5 6 7 8; do ( TR_BOOK=none python3 -u tools/deep.py $E results/deep-points.jsonl 2,8,32 $s 9 results/deep-$s.jsonl > results/deep-$s.log 2>&1 ) & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat results/deep-?.jsonl > results/deep.jsonl; rm -f results/deep-?.jsonl
+echo "$(date +%H:%M) deep: $(wc -l < results/deep.jsonl) points" >> results/lambda.log
+exit 0

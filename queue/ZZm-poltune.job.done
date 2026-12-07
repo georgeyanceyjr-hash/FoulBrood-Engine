@@ -1,0 +1,35 @@
+# After installing v219 + policy v4 (27 Nov): tune how the policy is used, check the bot's TR_CLIMB=1 setting with it,
+# and train a bigger policy (v5). Every variant plays the installed engine (v219 + policy_v4, default settings,
+# no climb): 200 games at 1 s, 4 shards. Install rule: >=110/200, then a 200-game confirmation, combined >=55%.
+# Nothing is installed automatically.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3
+B=h2h/v219
+[ -x $B/thoraxrex ] && [ -s tools/policy_v4.txt ] || exit 1
+mkdir -p results/err
+# Policy v5: d128, 4 layers, more epochs, same data (431,788 positions).
+if [ -x "$PY" ] && [ -s data/pol_dump4.txt ] && [ ! -s tools/policy_v5.txt ]; then
+  POL_MAX=450000 POL_DROP=0.1 POL_LS=0.05 $PY -u tools/policy_train.py data/pol_dump4.txt tools/policy_v5.txt 18 128 4 4 256 > results/policy-v5.log 2>&1
+fi
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE
+export TR_BOOK=none
+OPP="TR_BOOK=none,TR_POLICY=$PWD/tools/policy_v4.txt"
+run() { # name, "K=V K=V" settings for the variant
+  TAG=$(date +%m%d-%H%M)
+  PIDS=()
+  for s in 1 2 3 4; do
+    ( env $2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="$OPP" MATCH_GAMES=results/games-$1-i219-$TAG-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 50 1 Base+MLP $((s*433+420000)) > results/par-$1-i219-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait $PIDS
+  python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+  sleep 61
+}
+P4=TR_POLICY=$PWD/tools/policy_v4.txt
+run climb "$P4 TR_CLIMB=1"
+run polk5 "$P4 TR_POLK=5"
+#un pold3 "$P4 TR_POLD=3"
+#un pold6 "$P4 TR_POLD=6"
+[ -s tools/policy_v5.txt ] && #un pol5 "TR_POLICY=$PWD/tools/policy_v5.txt"
+exit 0

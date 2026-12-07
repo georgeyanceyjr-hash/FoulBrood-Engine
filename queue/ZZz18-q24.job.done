@@ -1,0 +1,49 @@
+# Tonight step 3: train q24 (usual data + sp17 + sp18) and q24L (the same + relabelled losses x5) with the guarded trainer
+# (no net is written if it does not learn). Each written net plays the installed net (q23s) 200 games at 1 s; the better one,
+# if it scores 52.5 %+, plays 200 more; installed only if the 400 combined reach 55 % (old net backed up first).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; B=h2h/v220; D=data/pp; LOG=results/tonight.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $B/thoraxrex ] && [ -x $PY ] && [ -s $D/sp17_train.csv ] && [ -s $D/sp18_train.csv ] || { echo "q24: data missing, nothing trained" | tee -a $LOG; exit 1; }
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+mkdir -p results/err
+A=$D/sp2_train.csv; for i in 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -s $D/sp${i}_train.csv ] && A=$A,$D/sp${i}_train.csv; done
+H=$D/hg_all.csv; S=$D/sp17_train.csv,$D/sp18_train.csv
+rm -f tools/net_q24.txt tools/net_q24L.txt
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $A,$H,$S,val:$D/sp5_val.csv tools/net_q24.txt 64 32 0.5 16 > results/tq24.log 2>&1
+if [ -s $D/lossrlM_train.csv ]; then L=$D/lossrlM_train.csv; LX=$L; for k in 2 3 4 5; do LX=$LX,$L; done
+  EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $A,$H,$S,$LX,val:$D/sp5_val.csv tools/net_q24L.txt 64 32 0.5 16 > results/tq24L.log 2>&1; fi
+for N in q24 q24L; do echo "$(date +%H:%M) $N: $(grep -h -e 'val loss init' -e '^best' results/t$N.log 2>/dev/null | tr '\n' ' ') $([ -s tools/net_$N.txt ] && echo written || echo 'NOT written')" | tee -a $LOG; done
+export TR_BOOK=none
+P4=$PWD/tools/policy_v4.txt
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+run() { # net tag seedbase
+  local PIDS=()
+  for s in 1 2 3 4 5 6 7 8; do
+    ( TR_NET=$PWD/tools/net_$1.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-$1-inst-$2-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*461+$3)) > results/par-$1-inst-$2-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait "${PIDS[@]}"
+}
+BEST=; BP=0; BG=0
+for N in q24 q24L; do
+  [ -s tools/net_$N.txt ] || continue
+  [ -f queue/NO-TESTS ] && exit 0
+  T=$(date +%m%d-%H%M); run $N $T 530000
+  read P G <<< "$(pts results/par-$N-inst-$T-*.log)"
+  echo "$(date +%H:%M) $N v installed q23s: $P/$G" | tee -a $LOG
+  if [ "$G" -ge 150 ] && awk -v p=$P -v g=$G -v bp=$BP -v bg=$BG 'BEGIN{exit !(bg==0 || p/g > bp/bg)}'; then BEST=$N; BP=$P; BG=$G; fi
+  sleep 30
+done
+[ -n "$BEST" ] && awk -v p=$BP -v g=$BG 'BEGIN{exit !(p/g>=0.525)}' || { echo "q24: no net reached 52.5 %, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run ${BEST} c$T 560000
+read P2 G2 <<< "$(pts results/par-$BEST-inst-c$T-*.log)"
+TOT=$(awk -v a=$BP -v b=$P2 'BEGIN{print a+b}'); GT=$((BG+G2))
+echo "$(date +%H:%M) $BEST confirmation: $P2/$G2; combined $TOT/$GT" | tee -a $LOG
+awk -v t=$TOT -v g=$GT 'BEGIN{exit !(g>=300 && t/g>=0.55)}' || { echo "$BEST: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+mkdir -p $E/backup-net-q23s && cp -p $NET $E/backup-net-q23s/thoraxrex-net.txt
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp tools/net_$BEST.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done
+echo "$(date +%H:%M) installed net $BEST (old net q23s in backup-net-q23s)" | tee -a $LOG
+exit 0

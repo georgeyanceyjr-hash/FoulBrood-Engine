@@ -1,0 +1,3 @@
+# Start the FoulBrood viewer (user asked for HotFrass online after the Nokamute check).
+open /Applications/FoulBrood.app && echo "$(date) viewer opened" >> results/q23-install.log
+exit 0

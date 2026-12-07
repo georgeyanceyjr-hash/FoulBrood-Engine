@@ -1,0 +1,3 @@
+# Checks that the test queue is running.
+date > results/queue-ping.txt
+exit 0

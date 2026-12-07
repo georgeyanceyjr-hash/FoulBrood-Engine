@@ -1,0 +1,10 @@
+src TR_EXTT: 2
+warning: `thoraxrex` (bin "thoraxrex") generated 4 warnings (run `cargo fix --bin "thoraxrex" -p thoraxrex` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.02s
+-rwxr-xr-x  1 georgeyancey  staff  928184 Dec  6 09:56 target-ext/release/thoraxrex
+-rwxr-xr-x  1 georgeyancey  staff  928184 Dec  6 09:54 target/release/thoraxrex
+binary TR_EXTT: 0
+TR_EXTT=0 info depth 6 score 251 nodes 71680 time_ms 133 qnodes 26098
+TR_EXTT=1 info depth 6 score 251 nodes 70656 time_ms 131 qnodes 26214
+TR_EXTB=1 info depth 6 score 251 nodes 151552 time_ms 359 qnodes 52233
+done

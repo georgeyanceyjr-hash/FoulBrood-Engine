@@ -1,0 +1,6 @@
+base: 22/      60 won
+qdef: 26/      60 won
+danger4: 27/      60 won
+qd4: 21/      60 won
+cau50: 23/      60 won
+all3: 27/      60 won

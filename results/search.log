@@ -1,0 +1,11 @@
+13:37 search A (TR_POLD=6 TR_CORD=4) v installed settings: 87/192
+14:21 search B (TR_POLD=6) v installed settings: 96.5/192
+no search setting reached 52.5 %, nothing installed
+14:52 policy cache v installed: 105.5/192
+15:19 policy cache confirmation: 102/192; combined 207.5/384
+policy cache: below 55 % combined, nothing installed
+16:41 Accelerate speed check: TR_ACCEL=0 14.7s  TR_ACCEL=1 12.8s  speedup 1.15x  same moves: True
+17:09 Accelerate v installed: 105.5/192
+17:38 Accelerate confirmation: 109.5/192; combined 215/384
+17:38 installed the Accelerate binary (old one in backup-bin-1130b)
+18:05 Accelerate v Nokamute: 4 of 192 not won

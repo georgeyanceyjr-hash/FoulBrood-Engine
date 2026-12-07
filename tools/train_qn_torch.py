@@ -7,6 +7,8 @@ Env: WD weight decay, EXTRA extra inputs, CSVX, BATCH (4096), LR (2e-3).
 LAM_END: Stockfish-style lambda schedule, LAM at the first epoch moving linearly to LAM_END at the last
 (e.g. LAM 1.0 -> LAM_END 0.75); validation always uses the final mix, so epochs stay comparable.
 Keeps the epoch with the best validation loss.
+TEACHER=<net file>, TEACHER_W (0.5): distillation; the target becomes TEACHER_W*teacher prediction + (1-TEACHER_W)*the usual
+mix (the teacher is any net of the same inputs, e.g. a bigger, slower one).
 INIT=<net file>: fine-tune that net (same sizes; its input scaling is kept) instead of starting from random weights;
 then a net is written only if it beats the starting net's validation loss. Use a lower LR (e.g. 5e-4)."""
 import os, sys, time, numpy as np, torch, torch.nn as nn
@@ -48,13 +50,29 @@ if INIT:
     assert [int(v) for v in L[0]] == [ncols, H1, H2], f'INIT net sizes {L[0]} differ from {ncols} {H1} {H2}'
     IW = [np.array(l, np.float32) for l in L[1:9]]
     mean, std = IW[0], IW[1]  # keep the starting net's input scaling, or its weights would mean something else
+TEACHER = os.environ.get('TEACHER'); TW = float(os.environ.get('TEACHER_W', '0.5'))
+if TEACHER:  # the teacher's win probability for every row, from the raw inputs and the teacher's own scaling
+    L = [l.split() for l in open(TEACHER)]; tin, th1, th2 = (int(v) for v in L[0])
+    assert tin == ncols, f'teacher inputs {tin} differ from {ncols}'
+    TWs = [torch.from_numpy(np.array(l, np.float32)).to(dev) for l in L[1:9]]
+    tm, ts, w1, b1, w2, b2, w3, b3 = TWs; w1 = w1.reshape(th1, tin); w2 = w2.reshape(th2, th1); w3 = w3.reshape(1, th2)
+    T = np.empty(total, np.float32)
+    with torch.no_grad():
+        for s0 in range(0, total, 262144):
+            x = (torch.from_numpy(X[s0:s0 + 262144]).to(dev) - tm) / ts
+            h = torch.clamp(torch.clamp(x @ w1.T + b1, 0, 8) @ w2.T + b2, 0, 8)
+            T[s0:s0 + 262144] = torch.sigmoid((h @ w3.T + b3).squeeze(-1)).cpu().numpy()
+    print(f'teacher {TEACHER} ({th1}/{th2}) scored {total} rows, weight {TW}, {time.time()-t0:.0f}s', flush=True)
 X -= mean; X /= std  # in place: only one copy on the CPU side
 # One GPU tensor past 2^31 elements breaks silently on Apple's MPS (the loss stops moving), so the rows go to the
 # device in blocks well under that, and each batch is gathered from the blocks.
 C = max(1, (2**30) // ncols)  # rows per block
 Xs = [torch.from_numpy(X[s0:s0 + C]).to(dev) for s0 in range(0, total, C)]
 St = torch.from_numpy(S).to(dev); Rt = torch.from_numpy(R).to(dev); hasS = ~torch.isnan(St); St = torch.nan_to_num(St)
-def targets(lam): return torch.where(hasS, lam * St + (1 - lam) * Rt, Rt)
+Tt = torch.from_numpy(T).to(dev) if TEACHER else None
+def targets(lam):
+    y = torch.where(hasS, lam * St + (1 - lam) * Rt, Rt)
+    return TW * Tt + (1 - TW) * y if TEACHER else y
 Yt = targets(LAM_END); Yval = Yt  # validation always against the final mix
 if dev != 'cpu': del X
 tit = torch.from_numpy(ti).to(dev); vit = torch.from_numpy(vi).to(dev)

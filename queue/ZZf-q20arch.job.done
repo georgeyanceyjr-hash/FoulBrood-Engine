@@ -1,0 +1,42 @@
+# q20: add the Antsy and Formi games that were never used for training.
+# Why: over 25-26 Nov HotFrass lost all 38 games to Antsy and Formi, with q17 and with q19 alike. In those games it rates
+# itself about +30 to +40 from move 7 to move 24 and only sees the loss around move 30. q19 (which added 4,496
+# strong-player games) did not change that. tools/arch_mv.jsonl holds 6,249 Antsy/Formi games; 3,000-odd of them are
+# not in the 4,496 already used. tools/arch_new.jsonl is those unused games; tools/hf_games.jsonl is HotFrass's own
+# 70 bot games.
+#   q20  = sp2..sp14 + strong-player games + the unused Antsy/Formi games once
+#   q20b = the same, with the unused Antsy/Formi games twice and HotFrass's own games three times
+# Same recipe otherwise (64x32, 294 extra inputs, weight decay .02, 8 epochs). Each then plays q19 (installed): 200 games at 1 s.
+# Nothing here is installed automatically.
+export PATH="$HOME/.cargo/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3
+B=h2h/v218
+D=data/pp
+[ -x $B/thoraxrex ] && [ -x $PY ] && [ -s $D/hg_all.csv ] && [ -s tools/arch_new.jsonl ] || exit 1
+[ -s $D/arch_new.csv ] || ./$B/thoraxrex dumpfeat tools/arch_new.jsonl $D/arch_new.csv extra > /dev/null 2>&1
+[ -s $D/hf_games.csv ] || ./$B/thoraxrex dumpfeat tools/hf_games.jsonl $D/hf_games.csv extra > /dev/null 2>&1
+[ -s $D/arch_new.csv ] || { echo "dumpfeat failed" > results/q20-error.txt; exit 1; }
+wc -l $D/arch_new.csv $D/hf_games.csv > results/q20-rows.txt
+A=$D/sp2_train.csv,$D/sp3_train.csv,$D/sp4_train.csv,$D/sp5_train.csv,$D/sp6_train.csv,$D/sp7_train.csv,$D/sp8_train.csv,$D/sp9_train.csv,$D/sp10_train.csv,$D/sp11_train.csv,$D/sp12_train.csv,$D/sp13_train.csv,$D/sp14_train.csv
+H=$D/hg_all.csv
+N=$D/arch_new.csv
+F=$D/hf_games.csv
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn.py 58 $A,$H,$N,val:$D/sp5_val.csv tools/net_q20.txt 64 32 0.5 8 > results/tq20.log 2>&1
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn.py 58 $A,$H,$N,$N,$F,$F,$F,val:$D/sp5_val.csv tools/net_q20b.txt 64 32 0.5 8 > results/tq20b.log 2>&1
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET
+export TR_BOOK=none
+for Q in q20 q20b; do
+  [ -s tools/net_$Q.txt ] || continue
+  TAG=$(date +%m%d-%H%M)
+  PIDS=()
+  for s in 1 2 3 4; do
+    ( TR_NET=$PWD/tools/net_$Q.txt MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_NET=$PWD/tools/net_q19.txt" MATCH_GAMES=results/games-$Q-q19-$TAG-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 50 1 Base+MLP $((s*433+390000)) > results/par-$Q-q19-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait $PIDS
+  python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+  sleep 61
+done
+exit 0

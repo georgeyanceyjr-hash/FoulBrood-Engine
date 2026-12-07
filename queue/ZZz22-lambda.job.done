@@ -1,0 +1,44 @@
+# 30 Nov, after ZZz21: the Stockfish way (more search score, fewer tactical positions) made the net clearly weaker
+# (32-41 % v q23s). So try the other direction: more weight on the game result. q26a = lambda 0.3, q26b = lambda 0.15,
+# usual unfiltered data. Same test and install rules as ZZz21.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; B=h2h/v220; D=data/pp; F=data/ppf; G=results/datagen; LOG=results/lambda.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $PY ] && [ -x $B/thoraxrex ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+mkdir -p results/err
+AU=$D/sp2_train.csv; for i in 3 4 5 6 7 8 9 10 11 12 13 14 15 17 18; do AU=$AU,$D/sp${i}_train.csv; done
+LU=$D/lossrlM_train.csv; H=$D/hg_all.csv; V=val:$D/sp5_val.csv
+rm -f tools/net_q26a.txt tools/net_q26b.txt
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $AU,$H,$LU,$V tools/net_q26a.txt 64 32 0.3 16 > results/tq26a.log 2>&1
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $AU,$H,$LU,$V tools/net_q26b.txt 64 32 0.15 16 > results/tq26b.log 2>&1
+for N in q26a q26b; do echo "$(date +%H:%M) $N: $(grep -h -e 'val loss init' -e '^best' -e 'not learn' results/t$N.log | tr '\n' ' ') $([ -s tools/net_$N.txt ] && echo written || echo 'NOT written')" | tee -a $LOG; done
+export TR_BOOK=none; P4=$PWD/tools/policy_v4.txt
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( TR_NET=$PWD/tools/net_$1.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-$1-inst-$2-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*479+$3)) > results/par-$1-inst-$2-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+BEST=; BP=0; BG=0
+for N in q26a q26b; do
+  [ -s tools/net_$N.txt ] || continue; [ -f queue/NO-TESTS ] && exit 0
+  T=$(date +%m%d-%H%M); run $N $T 610000; read P G <<< "$(pts results/par-$N-inst-$T-*.log)"
+  echo "$(date +%H:%M) $N v installed q23s: $P/$G" | tee -a $LOG
+  if [ "$G" -ge 150 ] && awk -v p=$P -v g=$G -v bp=$BP -v bg=$BG 'BEGIN{exit !(bg==0 || p/g > bp/bg)}'; then BEST=$N; BP=$P; BG=$G; fi
+  sleep 20
+done
+[ -n "$BEST" ] && awk -v p=$BP -v g=$BG 'BEGIN{exit !(p/g>=0.525)}' || { echo "no net reached 52.5 %, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run $BEST c$T 640000; read P2 G2 <<< "$(pts results/par-$BEST-inst-c$T-*.log)"
+TOT=$(awk -v a=$BP -v b=$P2 'BEGIN{print a+b}'); GT=$((BG+G2))
+echo "$(date +%H:%M) $BEST confirmation: $P2/$G2; combined $TOT/$GT" | tee -a $LOG
+awk -v t=$TOT -v g=$GT 'BEGIN{exit !(g>=300 && t/g>=0.55)}' || { echo "$BEST: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+mkdir -p $E/backup-net-q23s && cp -p $NET $E/backup-net-q23s/thoraxrex-net.txt
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp tools/net_$BEST.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done
+echo "$(date +%H:%M) installed net $BEST (q23s in backup-net-q23s)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+TAG=nkQ26-$(date +%m%d-%H%M); PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+760000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) $BEST v Nokamute: $NW not won" | tee -a $LOG
+if [ "${NW%% *}" -gt 12 ]; then for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $E/backup-net-q23s/thoraxrex-net.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done; echo "worse v Nokamute: q23s put back" | tee -a $LOG; fi
+exit 0

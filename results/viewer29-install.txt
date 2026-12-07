@@ -1,0 +1,28 @@
+id ThoraxRex NN NoBook v2.9.0
+Mosquito;Ladybug;Pillbug
+ok
+Base+MLP;NotStarted;White[1]
+ok
+FoulBroodScore v1;depth=1;score=-32;move=wA1
+FoulBroodScore v2;kind=iteration;depth=1;score=-32;move=wA1
+FoulBroodScore v1;depth=2;score=130;move=wA1
+FoulBroodScore v2;kind=iteration;depth=2;score=130;move=wA1
+FoulBroodScore v1;depth=3;score=161;move=wP
+FoulBroodScore v2;kind=iteration;depth=3;score=161;move=wP
+FoulBroodScore v1;depth=4;score=53;move=wP
+FoulBroodScore v2;kind=iteration;depth=4;score=53;move=wP
+FoulBroodScore v1;depth=5;score=149;move=wP
+FoulBroodScore v2;kind=iteration;depth=5;score=149;move=wP
+FoulBroodScore v1;depth=6;score=106;move=wP
+FoulBroodScore v2;kind=iteration;depth=6;score=106;move=wP
+FoulBroodScore v1;depth=7;score=189;move=wP
+FoulBroodScore v2;kind=iteration;depth=7;score=189;move=wP
+FoulBroodScore v1;depth=8;score=115;move=wP
+FoulBroodScore v2;kind=iteration;depth=8;score=115;move=wP
+FoulBroodScore v1;depth=9;score=206;move=wP
+FoulBroodScore v2;kind=iteration;depth=9;score=206;move=wP
+info depth 9 score 206 nodes 1544192 time_ms 661 qnodes 584736
+FoulBroodScore v1;depth=9;score=206;move=wP
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=206;move=wP;evalmove=wP
+wP
+ok

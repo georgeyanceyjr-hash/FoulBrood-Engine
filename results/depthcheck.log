@@ -1,0 +1,7 @@
+26 positions (plies 8-32) from the q29 v Nokamute games
+Nokamute, 1 thread(s): depth reached in 2 s (iterative, from depth 3): median 6.0, min 5, max 11; depth 7 within 2 s in 4/26 positions
+  median time per depth step: d3 0.00s, d4 0.01s, d5 0.08s, d6 0.48s, d7 6.22s
+Nokamute, 4 thread(s): depth reached in 2 s (iterative, from depth 3): median 6.0, min 5, max 11; depth 7 within 2 s in 10/26 positions
+  median time per depth step: d3 0.00s, d4 0.00s, d5 0.04s, d6 0.28s, d7 2.70s, d8 15.64s
+FoulBrood, 1 thread(s), 2 s: depth median 8.0, min 6, max 10
+FoulBrood, 4 thread(s), 2 s: depth median 8.0, min 6, max 10

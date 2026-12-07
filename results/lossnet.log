@@ -1,0 +1,45 @@
+214 lost games
+06:34 sp17 batch 1:      160 games
+06:41 sp17 batch 2:      320 games
+06:48 sp17 batch 3:      480 games
+06:56 sp17 batch 4:      640 games
+07:03 sp17 batch 5:      800 games
+07:10 sp17 batch 6:      960 games
+07:20 sp17 batch 7:     1120 games
+07:27 sp17 batch 8:     1280 games
+07:35 sp17 batch 9:     1440 games
+07:42 sp17 batch 10:     1600 games
+07:49 sp17 batch 11:     1760 games
+07:57 sp17 batch 12:     1920 games
+08:04 sp17 batch 13:     2080 games
+08:09 sp17 batch 14:     2240 games
+08:15 sp17 batch 15:     2400 games
+08:21 sp17 batch 16:     2560 games
+08:27 sp17 batch 17:     2720 games
+08:33 sp17 batch 18:     2880 games
+08:39 sp17 batch 19:     3040 games
+08:45 sp17 batch 20:     3200 games
+08:51 sp17 batch 21:     3360 games
+08:57 sp17 batch 22:     3520 games
+09:02 sp17 batch 23:     3680 games
+09:08 sp17 batch 24:     3840 games
+09:15 sp17 batch 25:     4000 games
+09:20 sp17 batch 26:     4160 games
+09:26 sp17 batch 27:     4320 games
+09:33 sp17 batch 28:     4480 games
+09:40 sp17 batch 29:     4640 games
+09:44 sp17 batch 30:     4800 games
+09:49 sp17 batch 31:     4960 games
+09:55 sp17 batch 32:     5120 games
+10:02 sp17 batch 33:     5280 games
+10:07 sp17 batch 34:     5440 games
+10:13 sp17 batch 35:     5600 games
+10:19 sp17 batch 36:     5760 games
+10:25 sp17 batch 37:     5920 games
+10:31 sp17 batch 38:     6080 games
+relabelled:        0 games
+rows: sp17   321986, losses        0
+relabelled (redo):      172 games
+rows: losses     7971
+q23L q23L-inst: 106.0/192 (+97 =18 -77)  wins as White 61, as Black 36
+q23s q23s-inst: 106.5/192 (+96 =21 -75)  wins as White 54, as Black 42

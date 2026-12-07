@@ -1,0 +1,1 @@
+v4polconf-v218: 112.0/200 (+104 =16 -80)  wins as White 58, as Black 46

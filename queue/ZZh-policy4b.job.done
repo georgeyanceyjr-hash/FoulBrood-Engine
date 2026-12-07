@@ -1,0 +1,17 @@
+# Move-policy v4: more games and less overfitting.
+# Why: policy_v3b picks the Antsy/Formi move in 50% of positions it trained on but only 32% of unseen ones (200 positions
+# from HotFrass's own games of 25-26 Nov) - the same as the search alone - so it adds nothing new there.
+# v4 trains on every archive game once (bots_arch2 + arch_mv + top_mv + hg_all, duplicates dropped): top-bot moves always,
+# otherwise the winner's moves; dropout 0.1, label smoothing 0.05, and it keeps the best validation epoch.
+# Sizes: v4 = d96 L4 (same as v3b), v4s = d64 L3. Measured afterwards on the unseen positions. Nothing is installed.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3
+[ -x "$PY" ] && [ -x h2h/v218/thoraxrex ] || exit 1
+mkdir -p data
+[ -s data/pol_dump4.txt ] || exit 1
+$PY -c "import torch" 2>/dev/null || $PY -m pip install -q torch > results/pip-torch.log 2>&1
+$PY -c "import torch" || { echo "no torch" > results/policy-v4-error.txt; exit 1; }
+POL_MAX=450000 POL_DROP=0.1 POL_LS=0.05 $PY -u tools/policy_train.py data/pol_dump4.txt tools/policy_v4.txt 14 96 4 4 192 >> results/policy-v4.log 2>&1
+./h2h/v218/thoraxrex policycheck tools/policy_v4.txt data/pol_dump4.txt 1 >> results/policy-v4.log 2>&1
+POL_MAX=450000 POL_DROP=0.1 POL_LS=0.05 $PY -u tools/policy_train.py data/pol_dump4.txt tools/policy_v4s.txt 14 64 3 4 128 > results/policy-v4s.log 2>&1
+exit 0

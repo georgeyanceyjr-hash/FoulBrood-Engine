@@ -1,0 +1,34 @@
+# 5 Dec 11:40 (user: "continue both 1 and 2"): odd-opening self-play. Every loss/draw v Nokamute came from an odd opening
+# (Spider, Beetle, Mosquito, Ant, Ladybug first), so: 3,000 depth-7 games with the installed net, each starting from a
+# position 8-40 plies into a real game v Nokamute that opened with a non-Grasshopper piece, or any game it did not win (x5).
+# Same non-stop workers and guards as ZZz40; rows to data/pp/sp20_train.csv.
+[ -f queue/NO-TESTS ] && mv queue/NO-TESTS queue/NO-TESTS.lifted7
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+X=test/ac/thoraxrex; D=data/pp; G=results/datagen; LOG=results/bignet.log; GOAL=3000
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt; ST=$PWD/tools/odd-starts.jsonl
+[ -x $X ] && [ -s $NET ] || exit 1
+python3 tools/make_odd_starts.py $ST | tee -a $LOG; [ -s $ST ] || { echo "sp20: no start positions" | tee -a $LOG; exit 1; }
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_ACCEL TR_STARTS
+total(){ cat $G/sp20-*.jsonl 2>/dev/null | wc -l | tr -d ' '; }
+worker(){ local w=$1 m=0 bad=0 F S
+  while [ "$(total)" -lt $GOAL ] && [ ! -f queue/NO-TESTS ]; do
+    m=$((m+1)); F=$G/sp20-$(date +%m%d-%H%M%S)h-o$w-$m.jsonl; S=$(( w*310049 + m*8111 + $(date +%s) % 1000000007 ))
+    TR_STARTS=$ST TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $S $F > /dev/null 2>&1
+    if [ -s $F ]; then bad=0; else bad=$((bad+1)); [ $bad -ge 2 ] && { echo "$(date +%H:%M) sp20 worker o$w made no games twice, stopping it" | tee -a $LOG; return; }; fi
+  done; }
+P=(); for w in 1 2 3 4 5 6 7 8; do worker $w & P+=($!); done
+( while kill -0 ${P[1]} 2>/dev/null || kill -0 ${P[-1]} 2>/dev/null; do sleep 900; echo "$(date +%H:%M) sp20 odd: $(total) games" | tee -a $LOG; done ) & MON=$!
+wait "${P[@]}"; kill $MON 2>/dev/null
+N=$(total); echo "$(date +%H:%M) sp20 odd done: $N games" | tee -a $LOG
+if [ "$N" -lt $GOAL ] && [ ! -f queue/NO-TESTS ]; then
+  [ -f queue/ZZz46-q33.job ] && mv queue/ZZz46-q33.job queue/ZZz46-q33.job.held
+  echo "$(date +%H:%M) sp20 ended short at $N games: ZZz46 held back" | tee -a $LOG; exit 1
+fi
+cat $G/sp20-*.jsonl > $G/sp20_train.jsonl
+P2=$(( (N + 7) / 8 )); rm -f $G/sp20_part_*; split -l $P2 $G/sp20_train.jsonl $G/sp20_part_; PIDS=()
+for f in $G/sp20_part_*; do ./$X dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat $G/sp20_part_*.csv > $D/sp20_train.csv.new && rm -f $G/sp20_part_*
+[ -s $D/sp20_train.csv.new ] && mv $D/sp20_train.csv.new $D/sp20_train.csv
+echo "$(date +%H:%M) rows: sp20 $(wc -l < $D/sp20_train.csv 2>/dev/null || echo 0) from $N games (depth 7, odd openings)" | tee -a $LOG
+exit 0

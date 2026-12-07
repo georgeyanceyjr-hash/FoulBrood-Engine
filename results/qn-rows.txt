@@ -1,0 +1,9 @@
+  281219 data/qn/hg_all.csv
+  253000 data/qn/hg_tr.csv
+  253931 data/qn/sp4_train.csv
+  266250 data/qn/sp5_train.csv
+   29085 data/qn/sp5_val.csv
+  271289 data/qn/sp6_train.csv
+  267881 data/qn/sp7_train.csv
+  196090 data/qn/sp8_train.csv
+ 1818745 total

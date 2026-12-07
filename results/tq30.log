@@ -1,0 +1,2 @@
+loaded 13264403 rows, 408 inputs in 477s, device mps (6 blocks)
+val loss init 0.11156

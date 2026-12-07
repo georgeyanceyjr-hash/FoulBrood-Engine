@@ -1,0 +1,16 @@
+# 6 Dec 10:30: build the extension engine into its own folder (target-ext) and check it searches differently.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+O=results/extdiag3.txt; : > $O
+cp -p src/search.rs results/search.rs.diag-orig; cp tools/search_ext.rs src/search.rs; touch src/search.rs
+echo "src TR_EXTT: $(grep -c TR_EXTT src/search.rs)" >> $O
+cargo build --release --target-dir target-ext 2>&1 | tail -2 >> $O
+cp -p results/search.rs.diag-orig src/search.rs
+ls -la target-ext/release/thoraxrex target/release/thoraxrex >> $O 2>&1
+echo "binary TR_EXTT: $(strings target-ext/release/thoraxrex | grep -c TR_EXTT)" >> $O
+mkdir -p test/ext2 && cp target-ext/release/thoraxrex test/ext2/ && cp $HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex/thoraxrex-net.txt test/ext2/
+for cfg in TR_EXTT=0 TR_EXTT=1 TR_EXTB=1; do
+  printf 'options set Threads 1\nnewgame Base+MLP\nplay wS1\nplay bG1 wS1-\nplay wB1 /wS1\nplay bQ bG1-\nplay wQ \\wS1\nplay bA1 bQ\\\nplay wA1 wQ/\nplay bB1 bQ-\nplay wB1 wS1\nplay bA1 \\wQ\nbestmove depth 6\nexit\n' \
+   | env TR_BOOK=none $cfg test/ext2/thoraxrex 2>&1 >/dev/null | grep "^info" | tail -1 | sed "s/^/$cfg /" >> $O
+done
+echo done >> $O
+exit 0

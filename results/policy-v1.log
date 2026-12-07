@@ -1,0 +1,27 @@
+python with torch: /Users/georgeyancey/Documents/Codex/hotfrass/.venv-training/bin/python3
+2.14.0 mps True
+policydump: 4946 games, 135673 positions
+  135673 data/pol_dump.txt
+loaded 3000 positions in 0s, device mps
+params 12453, train 2760, val 240
+epoch 1: train loss 3.999  val loss 3.809  top1 0.087  top3 0.192  (3s)
+REF -0.0266 0.0613 0.0184 0.1895 -0.0251 0.0595 0.1957
+saved data/pol_small_w.txt
+RUST -0.0266 0.0613 0.0184 0.1895 -0.0251 0.0595 0.1957
+loaded 135673 positions in 14s, device mps
+params 112365, train 124820, val 10853
+epoch 1: train loss 3.247  val loss 2.449  top1 0.275  top3 0.569  (23s)
+epoch 2: train loss 2.759  val loss 2.247  top1 0.316  top3 0.608  (18s)
+epoch 3: train loss 2.594  val loss 2.125  top1 0.342  top3 0.638  (17s)
+epoch 4: train loss 2.472  val loss 2.067  top1 0.349  top3 0.647  (17s)
+epoch 5: train loss 2.374  val loss 2.003  top1 0.363  top3 0.656  (18s)
+epoch 6: train loss 2.284  val loss 1.988  top1 0.364  top3 0.666  (17s)
+epoch 7: train loss 2.202  val loss 1.989  top1 0.363  top3 0.661  (17s)
+epoch 8: train loss 2.126  val loss 1.956  top1 0.376  top3 0.676  (17s)
+epoch 9: train loss 2.059  val loss 1.946  top1 0.376  top3 0.672  (18s)
+epoch 10: train loss 2.004  val loss 1.959  top1 0.373  top3 0.666  (17s)
+epoch 11: train loss 1.965  val loss 1.959  top1 0.373  top3 0.668  (17s)
+epoch 12: train loss 1.945  val loss 1.964  top1 0.372  top3 0.665  (17s)
+REF -5.8330 -5.8081 -4.8682 -6.2167 -6.5383 -3.1378 -1.5745
+saved tools/policy_v1.txt
+RUST -5.8330 -5.8081 -4.8682 -6.2167 -6.5383 -3.1378 -1.5745

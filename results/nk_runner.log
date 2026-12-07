@@ -1,0 +1,82 @@
+nk runner started Sat Nov 28 07:25:36 MST 2026
+== Sat Nov 28 07:25:36 MST 2026 running nkq/A1-base.job
+nk: 93.5/96 (+93 =1 -2)  wins as White 47, as Black 46
+== Sat Nov 28 07:48:41 MST 2026 finished nkq/A1-base.job
+== Sat Nov 28 07:48:41 MST 2026 running nkq/B1-fulltime.job
+nk: 83.0/87 (+83 =0 -4)  wins as White 43, as Black 40
+== Sat Nov 28 08:13:12 MST 2026 finished nkq/B1-fulltime.job
+== Sat Nov 28 08:13:12 MST 2026 running nkq/C1-partial.job
+nk: 89.0/96 (+89 =0 -7)  wins as White 47, as Black 42
+== Sat Nov 28 08:42:27 MST 2026 finished nkq/C1-partial.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+== Sat Nov 28 08:51:07 MST 2026 running nkq/A2-base.job
+nk: 92.0/96 (+92 =0 -4)  wins as White 46, as Black 46
+== Sat Nov 28 09:14:21 MST 2026 finished nkq/A2-base.job
+== Sat Nov 28 09:14:21 MST 2026 running nkq/D1-caution.job
+nk: 95.0/96 (+95 =0 -1)  wins as White 48, as Black 47
+== Sat Nov 28 09:39:41 MST 2026 finished nkq/D1-caution.job
+== Sat Nov 28 09:39:41 MST 2026 running nkq/0-launcher.job
+== Sat Nov 28 09:39:42 MST 2026 finished nkq/0-launcher.job
+== Sat Nov 28 09:39:42 MST 2026 running nkq/D2-ext4.job
+nk: 90.0/96 (+90 =0 -6)  wins as White 46, as Black 44
+== Sat Nov 28 10:05:09 MST 2026 finished nkq/D2-ext4.job
+== Sat Nov 28 10:05:09 MST 2026 running nkq/0b-docktest.job
+== Sat Nov 28 10:07:35 MST 2026 finished nkq/0b-docktest.job
+== Sat Nov 28 10:07:35 MST 2026 running nkq/D3-caution-again.job
+nk: 90.0/96 (+90 =0 -6)  wins as White 45, as Black 45
+== Sat Nov 28 10:32:32 MST 2026 finished nkq/D3-caution-again.job
+== Sat Nov 28 10:32:32 MST 2026 running nkq/0c-dockfix.job
+== Sat Nov 28 10:33:04 MST 2026 finished nkq/0c-dockfix.job
+== Sat Nov 28 10:33:04 MST 2026 running nkq/D4-caution50.job
+nk: 95.0/96 (+95 =0 -1)  wins as White 48, as Black 47
+== Sat Nov 28 10:57:24 MST 2026 finished nkq/D4-caution50.job
+== Sat Nov 28 10:57:24 MST 2026 running nkq/E1-q22.job
+q22-i220: 107.0/200 (+97 =20 -83)  wins as White 57, as Black 40
+q22w-i220: 101.5/200 (+92 =19 -89)  wins as White 58, as Black 34
+== Sat Nov 28 12:50:51 MST 2026 finished nkq/E1-q22.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+tools/nk_runner.sh:9: no matches found: nkq/*.job
+== Sat Nov 28 12:56:11 MST 2026 running nkq/F1-sp16.job
+13:05 batch 1:       80 lines
+13:15 batch 2:      160 lines
+== Sat Nov 28 13:15:17 MST 2026 finished nkq/F1-sp16.job
+nk runner stopped Sat Nov 28 13:15:17 MST 2026

@@ -1,0 +1,20 @@
+# 4 Dec 11:40 (user: "let's run both tests against nokamute 2sec and d7"): the installed FoulBrood (after ZZz41's
+# install decision) v Nokamute, 200 games each: Nokamute at 2 s a move, and Nokamute at a fixed depth 7 (the community
+# yardstick). FoulBrood at 2 s in both; book on; 1 thread each; 2 random opening plies, both colours.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+[ -x $NK ] && [ -x $IB ] || { echo "nk-both: engine missing" | tee -a $LOG; exit 1; }
+[ -f queue/NO-TESTS ] && exit 0
+summary() { cat "$@" | awk '/^game [0-9]+:/{n++; c=($0~/as White/)?"W":"B"; if($0~/Draw/){d++;dd[c]++} else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)){w++;ww[c]++} else {l++;ll[c]++}}
+  END{printf "%d games: %d won, %d drawn, %d lost (as White %d-%d-%d, as Black %d-%d-%d)", n, w, d, l, ww["W"], dd["W"], ll["W"], ww["B"], dd["B"], ll["B"]}'; }
+for MODE in 2s d7; do
+  TAG=nk$MODE-$(date +%m%d-%H%M); PIDS=()
+  for s in 1 2 3 4 5 6 7 8; do
+    ( [ $MODE = d7 ] && export MATCH_DEPTH_B=7
+      MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+1570000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+  done; wait "${PIDS[@]}"
+  echo "$(date +%H:%M) FoulBrood 2 s v Nokamute $MODE: $(summary results/par-$TAG-*.log)" | tee -a $LOG
+  [ -f queue/NO-TESTS ] && exit 0
+done
+exit 0

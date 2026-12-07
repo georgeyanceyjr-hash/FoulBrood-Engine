@@ -1,0 +1,5 @@
+id ThoraxRex NN Book v2.4.0
+id ThoraxRex NN NoBook v2.4.0
+FoulBroodScore v2;kind=final;status=complete;depth=3;score=293;move=wP;evalmove=wP
+wP
+ok

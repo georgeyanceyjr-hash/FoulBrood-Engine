@@ -1,0 +1,19 @@
+loaded 221902 positions in 22s, device mps
+params 323185, train 204150, val 17752
+epoch 1: train loss 3.052  val loss 2.425  top1 0.302  top3 0.577  (44s)
+epoch 2: train loss 2.546  val loss 2.237  top1 0.346  top3 0.635  (42s)
+epoch 3: train loss 2.380  val loss 2.131  top1 0.360  top3 0.646  (42s)
+epoch 4: train loss 2.264  val loss 2.135  top1 0.374  top3 0.658  (42s)
+epoch 5: train loss 2.169  val loss 2.091  top1 0.372  top3 0.658  (42s)
+epoch 6: train loss 2.082  val loss 2.080  top1 0.377  top3 0.668  (42s)
+epoch 7: train loss 1.998  val loss 2.061  top1 0.383  top3 0.674  (42s)
+epoch 8: train loss 1.914  val loss 2.036  top1 0.385  top3 0.678  (42s)
+epoch 9: train loss 1.830  val loss 2.075  top1 0.380  top3 0.670  (42s)
+epoch 10: train loss 1.749  val loss 2.106  top1 0.376  top3 0.670  (42s)
+epoch 11: train loss 1.675  val loss 2.120  top1 0.380  top3 0.667  (42s)
+epoch 12: train loss 1.613  val loss 2.163  top1 0.375  top3 0.666  (42s)
+epoch 13: train loss 1.568  val loss 2.187  top1 0.373  top3 0.662  (42s)
+epoch 14: train loss 1.545  val loss 2.193  top1 0.373  top3 0.662  (42s)
+REF -9.6764 -9.6474 -8.3333 -9.6226 -9.5366 -6.0504 -4.4407
+saved tools/policy_v3b.txt
+RUST -9.6764 -9.6474 -8.3333 -9.6226 -9.5366 -6.0504 -4.4407

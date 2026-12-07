@@ -1,0 +1,1 @@
+book11-inst: 97.0/192 (+90 =14 -88)  wins as White 54, as Black 36

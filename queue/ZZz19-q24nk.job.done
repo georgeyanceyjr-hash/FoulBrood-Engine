@@ -1,0 +1,25 @@
+# Tonight step 4: only if q24 was installed - 200 games v Nokamute at 2 s. If it loses or draws more than 12 (q23s: 1 in 179,
+# old net 23 in 796) the q23s net goes back from the backup.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/tonight.log
+grep -q "installed net q24" $LOG 2>/dev/null || { echo "$(date +%H:%M) no new net installed, Nokamute check skipped" >> $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$E/ThoraxRex/thoraxrex
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER TR_BOOK TR_EXT4
+D=$(date +%m%d-%H%M); TAG=nkQ24-$D; PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $B "$NK" 25 2 Base+MLP $((s*1039+740000)) > results/par-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+read P G <<< "$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}')"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0}')
+echo "$(date +%H:%M) q24 v Nokamute: $P/$G, $NW not won" | tee -a $LOG
+if [ "$G" -lt 100 ] || [ "$NW" -gt 12 ]; then
+  for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $E/backup-net-q23s/thoraxrex-net.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done
+  echo "$(date +%H:%M) q24 worse v Nokamute (or too few games): q23s net put back" | tee -a $LOG
+fi
+md5sum $E/*/thoraxrex-net.txt | tee -a $LOG
+exit 0

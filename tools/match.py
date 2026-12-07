@@ -7,9 +7,18 @@ sys.path.insert(0, os.path.dirname(__file__))
 from uhp import Engine
 
 DEPTH = int(os.environ.get('MATCH_DEPTH', '0'))
+DEPTH_B = int(os.environ.get('MATCH_DEPTH_B', '0'))  # engine B (the opponent) searches to a fixed depth, e.g. Nokamute d7
 OPPB = [None]  # engine B (the opponent) may get its own time: MATCH_SECS_B
 _sb = float(os.environ.get('MATCH_SECS_B', '0') or 0)
 TB = (time.strftime('%H:%M:%S', time.gmtime(int(_sb))) + ('.%03d' % round((_sb % 1) * 1000) if _sb % 1 else '')) if _sb else ''
+# MATCH_CLOCK="60+2": a real game clock (base seconds + increment) for both sides instead of a fixed time a move; each move
+# gets left/20 + 80 % of the increment (never more than the clock holds), and running out of time loses the game.
+_clk = os.environ.get('MATCH_CLOCK', '')
+CLOCK = tuple(float(x) for x in _clk.split('+')) if _clk else None
+TIMEOUTS = [0]
+def tstr(s):
+    # whole seconds: Nokamute rejects fractions ("time 00:00:04.600" -> UnrecognizedCommand), 6 Dec
+    return time.strftime('%H:%M:%S', time.gmtime(max(1, int(s))))
 def play_game(white, black, gt, opening, secs, maxply=400):
     for e in (white, black):
         e.cmd('newgame ' + gt)
@@ -20,17 +29,27 @@ def play_game(white, black, gt, opening, secs, maxply=400):
             if r and r[0].startswith(('err','invalid')): raise RuntimeError(f'{r} {m}')
         moves.append(m)
     t = time.strftime('%H:%M:%S', time.gmtime(int(secs))) + ('.%03d' % round((secs % 1) * 1000) if secs % 1 else '')
+    left = [CLOCK[0], CLOCK[0]] if CLOCK else None
     while True:
         st = white.cmd('validmoves')  # state check through game string
         gs = white.cmd('undo 0') if False else None
         side = len(moves) % 2
         e = white if side == 0 else black
+        t0 = time.time()
         try:
-            if DEPTH: r = e.cmd('bestmove depth %d' % DEPTH)
+            if CLOCK: r = e.cmd('bestmove time ' + tstr(min(left[side] - 0.3, left[side] / 20 + CLOCK[1] * 0.8)))
+            elif DEPTH_B and e is OPPB[0]: r = e.cmd('bestmove depth %d' % DEPTH_B)
+            elif DEPTH: r = e.cmd('bestmove depth %d' % DEPTH)
             elif t: r = e.cmd('bestmove time ' + (TB if (TB and e is OPPB[0]) else t))
             else: r = e.cmd('bestmove time 00:00:01')
         except EOFError as ex:
             raise EOFError(str(ex) + ' moves=' + ';'.join(moves))
+        if CLOCK:
+            left[side] -= time.time() - t0
+            if left[side] < 0:
+                TIMEOUTS[0] += 1
+                return ('BlackWins' if side == 0 else 'WhiteWins'), moves  # lost on time
+            left[side] += CLOCK[1]
         mv = r[-1]
         if mv.startswith('err') and 'game is over' in mv.lower():
             return 'Draw', moves  # engine applied the repetition-draw rule
@@ -80,7 +99,7 @@ def main():
             # keep reference engines from pondering on the opponent's time
             E.cmd('options set BackgroundPondering False')
             E.cmd('options set PonderDuringIdle Disabled')
-            E.cmd('options set RandomOpening False')
+            E.cmd('options set RandomOpening ' + ('True' if tag == 'B' and os.environ.get('MATCH_RANDOMOPEN_B') else 'False'))  # MATCH_RANDOMOPEN_B: the opponent varies its own openings
         return A, B
     A, B = start()
     names = (os.path.basename(a), os.path.basename(b))
@@ -105,6 +124,10 @@ def main():
             f = rng.choice(firsts); s = rng.choice(seconds); dr = rng.choice(dirs).replace('wX', f)
         opening = [f, f'{s} {dr}']
         extra = int(os.environ.get('MATCH_RANDPLIES', '0'))
+        # MATCH_STARTS=file: each pair of games starts from the next line's moves (';'-separated), once each colour
+        if os.environ.get('MATCH_STARTS'):
+            sl = [x.strip() for x in open(os.environ['MATCH_STARTS']) if x.strip()]
+            opening = sl[(i + int(os.environ.get('MATCH_STARTOFF', '0'))) % len(sl)].split(';'); extra = 0
         if extra:
             A.cmd('newgame ' + gt)
             for mv0 in opening:

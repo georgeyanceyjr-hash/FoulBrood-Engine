@@ -416,11 +416,27 @@ impl Board {
 
     #[inline(always)]
     pub fn rep_key(&self) -> u64 {
+        // The position as hivegame.com counts repetitions (7 Dec): pieces of a kind are interchangeable,
+        // which piece moved last does not matter, and neither does where the hive sits on the grid
+        // (cells are taken relative to the White Queen, or the Black one before it is placed).
         let t = tables();
-        let mut k = self.rhash;
-        if self.gt.p {
-            k ^= t.zlast[if self.last == NOP { 28 } else { self.last as usize }];
-        }
+        let a = if self.pos[0] != NONE { self.pos[0] } else { self.pos[14] };
+        let mut k = if a == NONE {
+            self.rhash
+        } else {
+            let (aq, ar) = ((a & 31) as i32, (a >> 5) as i32);
+            let mut s = 0u64;
+            for p in 0..28u8 {
+                let c = self.pos[p as usize];
+                if c == NONE {
+                    continue;
+                }
+                let rc = cell((c & 31) as i32 - aq, (c >> 5) as i32 - ar) as usize;
+                let rk = Self::rkind(p);
+                s ^= t.rzob[rk][rc] ^ t.rlvl[rk][(self.lvl[p as usize] as usize).min(7)];
+            }
+            s
+        };
         if self.side() == 1 {
             k ^= t.zside;
         }

@@ -1,0 +1,62 @@
+# 30 Nov (user: "let's train more like stockfish"). No new games: the same data, filtered and labelled the Stockfish way.
+#  1) build dumpfeat with filters: skip plies < 8, positions where either queen has 5 neighbours (Hive's "in check"),
+#     and positions whose static eval and search score differ by more than 300 (a tactic under way: not quiet)
+#  2) re-dump every self-play set + relabelled losses with the filters (hivegame games and validation unchanged)
+#  3) train: q25f = filtered data, usual mix (0.5); q25fl = filtered + Stockfish lambda 1.0 -> 0.75;
+#           q25l = unfiltered + lambda 1.0 -> 0.75 (to tell the two ideas apart)
+#  4) each v the installed q23s, 200 games at 1 s; the best (52.5 %+) plays 200 more; installed only at 55 % over 400;
+#     then 200 v Nokamute at 2 s, and q23s goes back if it fails to win more than 12.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; B=h2h/v220; D=data/pp; F=data/ppf; G=results/datagen; LOG=results/sfstyle.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $PY ] && [ -x $B/thoraxrex ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+mkdir -p $F h2h/df results/err
+cargo build --release -q > results/df-build.log 2>&1 && cp target/release/thoraxrex h2h/df/thoraxrex || { echo "build failed" | tee -a $LOG; exit 1; }
+cp $NET h2h/df/thoraxrex-net.txt   # the static eval used by the quiet filter = the installed net
+echo "$(date +%H:%M) dumping with filters" | tee -a $LOG
+PIDS=(); for f in $G/sp{2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18}_train.jsonl $G/lossrlM_train.jsonl; do
+  [ -s $f ] || continue; n=$(basename $f .jsonl)
+  ( TR_BOOK=none TR_NET=$PWD/h2h/df/thoraxrex-net.txt DF_MINPLY=8 DF_QUEEN=5 DF_QUIET=300 ./h2h/df/thoraxrex dumpfeat $f $F/$n.csv.new extra 2> $F/$n.log && [ -s $F/$n.csv.new ] && mv $F/$n.csv.new $F/$n.csv ) &
+  PIDS+=($!); while [ $(jobs -rp | wc -l) -ge 8 ]; do sleep 2; done
+done
+wait "${PIDS[@]}"
+for l in $F/*.log; do echo "$(basename $l .log): $(tail -1 $l)" | tee -a $LOG; done
+for n in sp2 sp3 sp4 sp5 sp6 sp7 sp8 sp9 sp10 sp11 sp12 sp13 sp14 sp15 sp17 sp18; do [ -s $F/${n}_train.csv ] || { echo "missing $n filtered, stopping" | tee -a $LOG; exit 1; }; done
+AF=$F/sp2_train.csv; AU=$D/sp2_train.csv
+for i in 3 4 5 6 7 8 9 10 11 12 13 14 15 17 18; do AF=$AF,$F/sp${i}_train.csv; AU=$AU,$D/sp${i}_train.csv; done
+LF=$F/lossrlM_train.csv; LU=$D/lossrlM_train.csv; H=$D/hg_all.csv; V=val:$D/sp5_val.csv
+rm -f tools/net_q25f.txt tools/net_q25fl.txt tools/net_q25l.txt
+EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $AF,$H,$LF,$V tools/net_q25f.txt 64 32 0.5 16 > results/tq25f.log 2>&1
+EXTRA=294 CSVX=294 WD=0.02 LAM_END=0.75 $PY -u tools/train_qn_torch.py 58 $AF,$H,$LF,$V tools/net_q25fl.txt 64 32 1.0 16 > results/tq25fl.log 2>&1
+EXTRA=294 CSVX=294 WD=0.02 LAM_END=0.75 $PY -u tools/train_qn_torch.py 58 $AU,$H,$LU,$V tools/net_q25l.txt 64 32 1.0 16 > results/tq25l.log 2>&1
+for N in q25f q25fl q25l; do echo "$(date +%H:%M) $N: $(grep -h -e '^loaded' -e 'val loss init' -e '^best' -e 'not learn' -e 'did not' results/t$N.log | tr '\n' ' ') $([ -s tools/net_$N.txt ] && echo written || echo 'NOT written')" | tee -a $LOG; done
+export TR_BOOK=none; P4=$PWD/tools/policy_v4.txt
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( TR_NET=$PWD/tools/net_$1.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-$1-inst-$2-$s.txt \
+      python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*467+$3)) > results/par-$1-inst-$2-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+BEST=; BP=0; BG=0
+for N in q25f q25fl q25l; do
+  [ -s tools/net_$N.txt ] || continue; [ -f queue/NO-TESTS ] && exit 0
+  T=$(date +%m%d-%H%M); run $N $T 610000; read P G <<< "$(pts results/par-$N-inst-$T-*.log)"
+  echo "$(date +%H:%M) $N v installed q23s: $P/$G" | tee -a $LOG
+  if [ "$G" -ge 150 ] && awk -v p=$P -v g=$G -v bp=$BP -v bg=$BG 'BEGIN{exit !(bg==0 || p/g > bp/bg)}'; then BEST=$N; BP=$P; BG=$G; fi
+  sleep 20
+done
+[ -n "$BEST" ] && awk -v p=$BP -v g=$BG 'BEGIN{exit !(p/g>=0.525)}' || { echo "no net reached 52.5 %, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run $BEST c$T 640000; read P2 G2 <<< "$(pts results/par-$BEST-inst-c$T-*.log)"
+TOT=$(awk -v a=$BP -v b=$P2 'BEGIN{print a+b}'); GT=$((BG+G2))
+echo "$(date +%H:%M) $BEST confirmation: $P2/$G2; combined $TOT/$GT" | tee -a $LOG
+awk -v t=$TOT -v g=$GT 'BEGIN{exit !(g>=300 && t/g>=0.55)}' || { echo "$BEST: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+mkdir -p $E/backup-net-q23s && cp -p $NET $E/backup-net-q23s/thoraxrex-net.txt
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp tools/net_$BEST.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done
+echo "$(date +%H:%M) installed net $BEST (q23s in backup-net-q23s)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+TAG=nkQ25-$(date +%m%d-%H%M); PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+760000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) $BEST v Nokamute: $NW not won" | tee -a $LOG
+if [ "${NW%% *}" -gt 12 ]; then for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $E/backup-net-q23s/thoraxrex-net.txt $E/$Dd/thoraxrex-net.txt.new && mv -f $E/$Dd/thoraxrex-net.txt.new $E/$Dd/thoraxrex-net.txt; done; echo "worse v Nokamute: q23s put back" | tee -a $LOG; fi
+exit 0

@@ -1,0 +1,11 @@
+Apple M4 Pro
+12
+25769803776
+/usr/bin/python3
+Python 3.9.6
+ModuleNotFoundError: No module named 'torch'
+ModuleNotFoundError: No module named 'numpy'
+ModuleNotFoundError: No module named 'mlx'
+queue/Q9b-probe.job.running:6: no matches found: /opt/homebrew/bin/python3*
+pip 21.2.4 from /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/pip (python 3.9)
+queue/Q9b-probe.job.running:8: command not found: timeout

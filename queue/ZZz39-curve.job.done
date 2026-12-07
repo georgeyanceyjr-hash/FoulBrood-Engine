@@ -1,0 +1,16 @@
+# 2 Dec (user: "ok"): learning curve on the depth-7 data - is more of it still helping? Runs after ZZz38's tests.
+# Last ~10% of sp19b rows held out as a depth-7 validation set; fresh 64/32 nets on the depth-7 rows only, using
+# 25 %, 50 % and 100 % of the rest. If val loss keeps dropping from 50 % to 100 %, more games are still worth making.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY=$PWD/.venv-training/bin/python3; D=data/pp; LOG=results/bignet.log; C=data/pp/curve
+[ -x $PY ] && [ -s $D/sp19_train.csv ] && [ -s $D/sp19b_train.csv ] || { echo "curve: data missing" | tee -a $LOG; exit 1; }
+mkdir -p $C
+cat $D/sp19_train.csv $D/sp19b_train.csv > $C/all.csv; N=$(wc -l < $C/all.csv); V=$((N/10)); TR=$((N-V))
+tail -n $V $C/all.csv > $C/val.csv; head -n $TR $C/all.csv > $C/train100.csv
+head -n $((TR/2)) $C/train100.csv > $C/train50.csv; head -n $((TR/4)) $C/train100.csv > $C/train25.csv
+for P in 25 50 100; do
+  EXTRA=294 CSVX=294 WD=0.02 $PY -u tools/train_qn_torch.py 58 $C/train$P.csv,val:$C/val.csv tools/net_curve$P.txt 64 32 0.5 16 > results/tcurve$P.log 2>&1
+  echo "$(date +%H:%M) curve $P% of $TR depth-7 rows: $(grep -h -e 'val loss init' -e '^best' -e 'not learn' results/tcurve$P.log | tr '\n' ' ')" | tee -a $LOG
+done
+rm -f $C/all.csv
+exit 0

@@ -1,0 +1,14 @@
+== Sat Nov 28 10:05:09 MST 2026
+after open: server.json missing
+app process: 92292 /Applications/FoulBrood.app/Contents/MacOS/FoulBrood 
+dock app: "type"=[ NULL ]  
+47:51: execution error: FoulBrood got an error: AppleEvent timed out. (-1712)
+after quit: server.json missing
+app process after quit: 92292 /Applications/FoulBrood.app/Contents/MacOS/FoulBrood 
+server process after quit: 944 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Applications/FoulBrood.app/Contents/Resources/ui/server.py --state-file /Users/georgeyancey/Documents/Codex/FoulBroodData/server.json 72216 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Applications/FoulBrood.app/Contents/Resources/ui/server.py --state-file /Users/georgeyancey/Documents/Codex/FoulBroodData/server.json 92299 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -E -s -B /Applications/FoulBrood.app/Contents/Resources/ui/server.py --state-file /Users/georgeyancey/Documents/FoulBroodData/server.json 
+reopened: server.json missing app: 92292 /Applications/FoulBrood.app/Contents/MacOS/FoulBrood 
+== Sat Nov 28 10:32:32 MST 2026 fix
+left running: 
+after open: {"url": "http://127.0.0.1:56453", "pid": 92508} app: 92502 
+after quit: no-server.json app:  server: 
+reopened: {"url": "http://127.0.0.1:56549", "pid": 92533} app: 92529 

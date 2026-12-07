@@ -1,0 +1,46 @@
+# Tonight step 2 (after the 1,000 Nokamute games): rebuild the loss list (Nokamute test losses incl. tonight's + HotFrass
+# online losses to near-strength opponents, e.g. today's Hammerhead loss), label every position of those games by a
+# 3 s search (4 cores), and self-play from those games' positions with the installed net q23s (8 cores) = sp18,
+# until 01:30. Every data step checks its count in and out and never replaces data with an empty file.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220; D=data/pp; G=results/datagen; LOG=results/tonight.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $B/thoraxrex ] && [ -s $NET ] || exit 1
+mkdir -p $G results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+OLD=$(wc -l < tools/loss-games.jsonl)
+python3 tools/loss_data.py results ../FoulBroodData/hivegame-bot/games.jsonl tools/loss-games.new.jsonl | tee -a $LOG
+NEW=$(wc -l < tools/loss-games.new.jsonl 2>/dev/null || echo 0)
+echo "$(date +%H:%M) loss list: $OLD before, $NEW now" | tee -a $LOG
+if [ "$NEW" -ge "$OLD" ]; then mv tools/loss-games.jsonl tools/loss-games.before-1129.jsonl; mv tools/loss-games.new.jsonl tools/loss-games.jsonl
+else echo "loss list shrank - keeping the old one" | tee -a $LOG; fi
+rm -f $G/lossrlM-*.jsonl; PIDS=()
+for s in 0 1 2 3; do
+  ( TR_BOOK=none TR_NET=$NET ./$B/thoraxrex relabel tools/loss-games.jsonl $G/lossrlM-$s.jsonl 3000 $s 4 1 > /dev/null 2>&1 ) &
+  PIDS+=($!)
+done
+END=1796027400; n=0
+while [ "$(date +%s)" -lt "$END" ]; do
+  [ -f queue/NO-TESTS ] && break
+  n=$((n+1)); T=$(date +%m%d-%H%M); DP=()
+  for i in 1 2 3 4 5 6 7 8; do
+    TR_STARTS=$PWD/tools/loss-games.jsonl TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$B/thoraxrex datagen 20 6 $((i*270029+n*7933+${T//-/})) $G/sp18-$T-s$i.jsonl > /dev/null 2>&1 &
+    DP+=($!)
+  done
+  wait "${DP[@]}"
+  echo "$(date +%H:%M) sp18 batch $n: $(cat $G/sp18-*.jsonl 2>/dev/null | wc -l) games" | tee -a $LOG
+done
+wait "${PIDS[@]}"
+cat $G/lossrlM-*.jsonl > $G/lossrlM_train.jsonl
+echo "$(date +%H:%M) relabelled: $(wc -l < $G/lossrlM_train.jsonl) games of $(wc -l < tools/loss-games.jsonl)" | tee -a $LOG
+cat $G/sp18-*.jsonl > $G/sp18_train.jsonl
+N=$(wc -l < $G/sp18_train.jsonl); [ "$N" -gt 0 ] || { echo "no sp18 games" | tee -a $LOG; exit 1; }
+P=$(( (N + 7) / 8 )); rm -f $G/sp18_part_*; split -l $P $G/sp18_train.jsonl $G/sp18_part_; PIDS=()
+for f in $G/sp18_part_*; do ./$B/thoraxrex dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+./$B/thoraxrex dumpfeat $G/lossrlM_train.jsonl $D/lossrlM_train.csv.new extra > /dev/null 2>&1 & PIDS+=($!)
+wait "${PIDS[@]}"
+cat $G/sp18_part_*.csv > $D/sp18_train.csv.new && rm -f $G/sp18_part_*
+[ -s $D/sp18_train.csv.new ] && mv $D/sp18_train.csv.new $D/sp18_train.csv
+[ -s $D/lossrlM_train.csv.new ] && mv $D/lossrlM_train.csv.new $D/lossrlM_train.csv
+echo "$(date +%H:%M) rows: sp18 $(wc -l < $D/sp18_train.csv 2>/dev/null || echo 0) from $N games, losses $(wc -l < $D/lossrlM_train.csv 2>/dev/null || echo 0)" | tee -a $LOG
+exit 0

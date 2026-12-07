@@ -9,3 +9,8 @@ results/games-*
 results/build-*
 __pycache__/
 .DS_Store
+sync/
+target-*/
+test/
+results/rl/
+results/blunders.txt

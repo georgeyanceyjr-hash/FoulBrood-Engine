@@ -1,0 +1,24 @@
+# Confirmation: policy v4 for move ordering only (v219 + policy_v4, TR_POLROOT off) v v218, 200 more games at 1 s, new seeds.
+# First match: 110.0/200 (+105 =10 -95). Install rule: combined 400 games >= 55%. Nothing is installed automatically.
+export PATH="$HOME/.cargo/bin:$PATH"
+[ -x h2h/v218/thoraxrex ] && [ -s tools/policy_v4.txt ] || exit 1
+
+mkdir -p h2h/v219 results/err
+cp target/release/thoraxrex h2h/v219/thoraxrex; cp h2h/v218/thoraxrex-net.txt h2h/v219/thoraxrex-net.txt
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP
+export TR_BOOK=none
+run() { # name, root, cap
+  TAG=$(date +%m%d-%H%M)
+  PIDS=()
+  for s in 1 2 3 4; do
+    ( TR_POLICY=$PWD/tools/policy_v4.txt TR_POLROOT=$2 TR_POLROOTCAP=$3 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=none,TR_POLROOT=0" MATCH_GAMES=results/games-$1-v218-$TAG-$s.txt \
+      python3 -u tools/match.py h2h/v219/thoraxrex "$PWD/h2h/v218/thoraxrex" 50 1 Base+MLP $((s*433+410000)) > results/par-$1-v218-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait $PIDS
+  python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+  sleep 61
+}
+
+run v4polconf 0 200
+exit 0

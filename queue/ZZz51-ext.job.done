@@ -1,0 +1,39 @@
+# 6 Dec 10:05: ZZz50 again; its build had not picked up the new search (cargo saw no change), so it tested the old engine.
+# 6 Dec 09:50 (user: "and try the move deeper thing, sure"): the blunder hunt found 46 positions where FoulBrood missed a
+# clearly better move one ply past its horizon. Two new search extensions, off by default (env): TR_EXTT = threat
+# extension (near the leaves, our queen has 4+ neighbours and the opponent could surround it next move: search one ply
+# deeper), TR_EXTB = a beetle/mosquito move that changes the pieces around either queen gets one more ply.
+# 1) build; 2) the 46 puzzles at 2 s for base / EXTT / EXTB / both; 3) the best setting v the same engine without it,
+# 200 games at 1 s (+200 if >= 52.5 %); 4) the best setting v Nokamute d7, 192 games. Nothing is installed.
+[ -f queue/NO-TESTS ] && mv queue/NO-TESTS queue/NO-TESTS.lifted8
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; T=test/ext
+cp -p src/search.rs results/search.rs.before-ext 2>/dev/null; cp tools/search_ext.rs src/search.rs
+touch src/search.rs; cargo build --release 2>&1 | tail -1 | tee -a $LOG
+mkdir -p $T && cp target/release/thoraxrex $T/thoraxrex && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt $T/ 2>/dev/null
+grep -q TR_EXTT $T/thoraxrex || { echo "ext: the build does not have the extensions, nothing tested" | tee -a $LOG; cp -p results/search.rs.before-ext src/search.rs; exit 1; }
+echo "$(date +%H:%M) ext puzzles (46 missed-move positions, 2 s, 1 thread):" | tee -a $LOG
+for cfg in "" "TR_EXTT=1" "TR_EXTB=1" "TR_EXTT=1 TR_EXTB=1"; do python3 -u tools/puzzles.py $T/thoraxrex results/blunders.json 2 8 ${=cfg} | tee -a $LOG; done
+BEST=$(grep -A4 "ext puzzles" $LOG | tail -4 | awk -F'avoided the blunder ' '{split($2,a,"/"); print a[1]" "$1}' | sort -n | tail -1 | cut -d' ' -f2- | sed 's/: *$//')
+[ "$BEST" = "base" ] || [ -z "$BEST" ] && { echo "ext: no setting beat base on the puzzles" | tee -a $LOG; exit 0; }
+echo "$(date +%H:%M) ext: best on puzzles: $BEST" | tee -a $LOG
+export TR_BOOK=none
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+OPPENV="TR_BOOK=none"; for kv in ${=BEST}; do OPPENV="$OPPENV,${kv%%=*}=0"; done
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( for kv in ${=BEST}; do export $kv; done; MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="$OPPENV" MATCH_GAMES=results/games-ext-$1-$s.txt \
+      python3 -u tools/match.py $T/thoraxrex $T/thoraxrex 25 1 Base+MLP $((s*523+$2)) > results/par-ext-$1-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+TAG=a$(date +%m%d-%H%M); run $TAG 1700000; read P G <<< "$(pts results/par-ext-$TAG-*.log)"
+echo "$(date +%H:%M) ext ($BEST) v without: $P/$G" | tee -a $LOG
+if awk -v p=$P -v g=$G 'BEGIN{exit !(g>0 && p/g>=0.525)}'; then
+  TAG=b$(date +%m%d-%H%M); run $TAG 1710000; read P2 G2 <<< "$(pts results/par-ext-$TAG-*.log)"
+  echo "$(date +%H:%M) ext ($BEST) confirmation: $P2/$G2; combined $(awk -v a=$P -v b=$P2 'BEGIN{print a+b}')/$((G+G2))" | tee -a $LOG
+fi
+NK=$E/Nokamute/nokamute; TAG=extnkd7-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( for kv in ${=BEST}; do export $kv; done; unset TR_BOOK; MATCH_DEPTH_B=7 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $T/thoraxrex "$NK" 25 2 Base+MLP $((s*1049+1570000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+echo "$(date +%H:%M) ext ($BEST) 2 s v Nokamute d7: $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{print n" games: "w" won, "d" drawn, "l" lost"}') (q32 without: 185-2-5)" | tee -a $LOG
+cp -p results/search.rs.before-ext src/search.rs 2>/dev/null  # the source stays as it was until we decide
+exit 0

@@ -1,0 +1,23 @@
+loaded 431788 positions in 48s, device mps
+params 570129, train 397245, val 34543
+epoch 1: train loss 1772530.504  val loss 2.580  top1 0.276  top3 0.527  (86s)
+epoch 2: train loss 1776710.796  val loss 2.393  top1 0.315  top3 0.575  (78s)
+epoch 3: train loss 1779701.591  val loss 2.320  top1 0.329  top3 0.594  (78s)
+epoch 4: train loss 1762438.916  val loss 2.272  top1 0.336  top3 0.606  (76s)
+epoch 5: train loss 1773087.227  val loss 2.241  top1 0.340  top3 0.612  (81s)
+epoch 6: train loss 1778065.728  val loss 2.221  top1 0.349  top3 0.620  (98s)
+epoch 7: train loss 1766969.387  val loss 2.190  top1 0.349  top3 0.624  (94s)
+epoch 8: train loss 1765693.099  val loss 2.163  top1 0.359  top3 0.631  (99s)
+epoch 9: train loss 1782189.992  val loss 2.166  top1 0.358  top3 0.630  (102s)
+epoch 10: train loss 1772883.080  val loss 2.158  top1 0.363  top3 0.634  (74s)
+epoch 11: train loss 1764615.839  val loss 2.148  top1 0.364  top3 0.634  (73s)
+epoch 12: train loss 1767465.412  val loss 2.135  top1 0.365  top3 0.642  (75s)
+epoch 13: train loss 1786328.250  val loss 2.128  top1 0.366  top3 0.641  (75s)
+epoch 14: train loss 1774712.248  val loss 2.135  top1 0.364  top3 0.639  (74s)
+epoch 15: train loss 1773490.905  val loss 2.127  top1 0.367  top3 0.641  (75s)
+epoch 16: train loss 1776117.841  val loss 2.121  top1 0.367  top3 0.644  (75s)
+epoch 17: train loss 1777714.623  val loss 2.126  top1 0.366  top3 0.643  (75s)
+epoch 18: train loss 1771229.189  val loss 2.120  top1 0.368  top3 0.644  (77s)
+keeping epoch 18 val loss 2.120
+REF -180.5662 -180.0591 -179.3260 -180.8838 -179.8167 -176.8338 -176.8208
+saved tools/policy_v5.txt

@@ -1,0 +1,8 @@
+# 6 Dec 07:50 (user: "ok. let's try it"): blunder hunt. Every game FoulBrood did not win in the Nokamute tests since 30 Nov
+# (every-opening runs, 4-thread run, q29 and q32 at 2 s and d7): each FoulBrood position scored with an 8 s search
+# (installed q32, 1 thread), the collapse found, the move played v the deep best, and what it saw at 2 s. 8 games at once.
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+F=$(ls results/games-nkopen-1130-*.txt results/games-nkreal-1201-*.txt results/games-nkQ29-1203-*.txt results/games-nk2s-12*.txt results/games-nkd7-12*.txt 2>/dev/null)
+python3 -u tools/blunders.py $E/ThoraxRex/thoraxrex results/blunders.json 8 8 ${=F} > results/blunders.txt 2>&1
+echo "$(date +%H:%M) blunder hunt: $(grep -c 'collapse at' results/blunders.txt) games analysed (results/blunders.txt)" | tee -a $LOG
+exit 0

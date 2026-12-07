@@ -1,0 +1,50 @@
+id ThoraxRex NN NoBook v2.10.0
+Mosquito;Ladybug;Pillbug
+ok
+Base+MLP;NotStarted;White[1]
+ok
+FoulBroodScore v1;depth=1;score=37;move=wM
+FoulBroodScore v2;kind=iteration;depth=1;score=37;move=wM
+FoulBroodScore v1;depth=2;score=71;move=wA1
+FoulBroodScore v2;kind=iteration;depth=2;score=71;move=wA1
+FoulBroodScore v1;depth=3;score=164;move=wP
+FoulBroodScore v2;kind=iteration;depth=3;score=164;move=wP
+FoulBroodScore v1;depth=4;score=1;move=wM
+FoulBroodScore v2;kind=iteration;depth=4;score=1;move=wM
+FoulBroodScore v1;depth=5;score=137;move=wL
+FoulBroodScore v2;kind=iteration;depth=5;score=137;move=wL
+FoulBroodScore v1;depth=6;score=32;move=wM
+FoulBroodScore v2;kind=iteration;depth=6;score=32;move=wM
+FoulBroodScore v1;depth=7;score=164;move=wM
+FoulBroodScore v2;kind=iteration;depth=7;score=164;move=wM
+info depth 7 score 164 nodes 640000 time_ms 230 qnodes 250864
+FoulBroodScore v1;depth=7;score=164;move=wM
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=164;move=wM;evalmove=wM
+wM
+ok
+TR_BOOK=none TR_POLICY=none $b  1.82s user 0.01s system 766% cpu 0.240 total
+id ThoraxRex NN NoBook v2.10.0
+Mosquito;Ladybug;Pillbug
+ok
+Base+MLP;NotStarted;White[1]
+ok
+FoulBroodScore v1;depth=1;score=37;move=wM
+FoulBroodScore v2;kind=iteration;depth=1;score=37;move=wM
+FoulBroodScore v1;depth=2;score=71;move=wA1
+FoulBroodScore v2;kind=iteration;depth=2;score=71;move=wA1
+FoulBroodScore v1;depth=3;score=164;move=wP
+FoulBroodScore v2;kind=iteration;depth=3;score=164;move=wP
+FoulBroodScore v1;depth=4;score=1;move=wM
+FoulBroodScore v2;kind=iteration;depth=4;score=1;move=wM
+FoulBroodScore v1;depth=5;score=137;move=wL
+FoulBroodScore v2;kind=iteration;depth=5;score=137;move=wL
+FoulBroodScore v1;depth=6;score=32;move=wM
+FoulBroodScore v2;kind=iteration;depth=6;score=32;move=wM
+FoulBroodScore v1;depth=7;score=164;move=wM
+FoulBroodScore v2;kind=iteration;depth=7;score=164;move=wM
+info depth 7 score 164 nodes 681984 time_ms 142 qnodes 263425
+FoulBroodScore v1;depth=7;score=164;move=wM
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=164;move=wM;evalmove=wM
+wM
+ok
+TR_BOOK=none TR_POLICY=none $b  1.12s user 0.01s system 755% cpu 0.150 total

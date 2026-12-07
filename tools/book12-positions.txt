@@ -1,0 +1,154 @@
+nk1|1|2|wG1;bL -wG1|60
+nk2|1|4|wG1;bL -wG1;wA1 wG1-;bA1 \bL|60
+nk3|1|6|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1|60
+nk4|1|8|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1|60
+nk5|1|10|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP|60
+nk6|1|12|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\|60
+nk7|1|14|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-|60
+nk8|1|16|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2|60
+nk9|1|18|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ|60
+nk10|1|20|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ;wB2 -wB1;bG1 bB1/|60
+nk11|1|22|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ;wB2 -wB1;bG1 bB1/;wA2 /wB1;bA1 wA1/|60
+nk12|1|24|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ;wB2 -wB1;bG1 bB1/;wA2 /wB1;bA1 wA1/;wM /wA2;bG2 bG1\|60
+nk13|1|26|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ;wB2 -wB1;bG1 bB1/;wA2 /wB1;bA1 wA1/;wM /wA2;bG2 bG1\;wM bA1-;bG3 bG2/|60
+nk14|1|28|wG1;bL -wG1;wA1 wG1-;bA1 \bL;wQ wA1/;bP /bA1;wP -wQ;bQ -bA1;wA1 \bQ;bA2 /bP;wA2 wG1\;bA2 wQ\;wB1 wA1/;bB1 bA2-;wB1 wA1;bB1 bA2;wB1 bQ;bB1 wQ;wB2 -wB1;bG1 bB1/;wA2 /wB1;bA1 wA1/;wM /wA2;bG2 bG1\;wM bA1-;bG3 bG2/;wM wB1/;wA2 bP\|60
+nk15|1|3|wA1;bP \wA1;wQ /wA1|60
+nk16|1|5|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-|60
+nk17|1|7|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP|60
+nk18|1|9|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM|60
+nk19|1|11|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\|60
+nk20|1|13|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\|60
+nk21|1|15|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ|60
+nk22|1|17|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1|60
+nk23|1|19|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\|60
+nk24|1|21|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\;bA2 bQ-;wB1 bQ|60
+nk25|1|23|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\;bA2 bQ-;wB1 bQ;bL \bB2;wL /wS1|60
+nk26|1|25|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\;bA2 bQ-;wB1 bQ;bL \bB2;wL /wS1;bA2 wS1/;wA2 -wS1|60
+nk27|1|27|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\;bA2 bQ-;wB1 bQ;bL \bB2;wL /wS1;bA2 wS1/;wA2 -wS1;bM wP;wA2 bA2\|60
+nk28|1|29|wA1;bP \wA1;wQ /wA1;bA1 bP/;wM wA1-;bQ -bA1;wM /bP;bA1 wQ\;wS1 -wM;bB1 /bA1;wA1 bB1\;bM bA1-;wP wS1\;bM wQ-;wS1 \bQ;bB2 bA1-;wB1 -wS1;bM wQ;wB1 wB1\;bA2 bQ-;wB1 bQ;bL \bB2;wL /wS1;bA2 wS1/;wA2 -wS1;bM wP;wA2 bA2\;bA2 wA1-;wA3 \wA2|60
+nk29|1|3|wM;bB1 -wM;wA1 wM-|60
+nk30|1|5|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\|60
+nk31|1|7|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1|60
+nk32|1|9|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/|60
+nk33|1|11|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1|60
+nk34|1|13|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1|60
+nk35|1|15|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ|60
+nk36|1|17|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\|60
+nk37|1|19|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM|60
+nk38|1|21|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM;bB2 wM;wB2 /wP|60
+nk39|1|23|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM;bB2 wM;wB2 /wP;bA2 bB2\;wB2 wP|60
+nk40|1|25|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM;bB2 wM;wB2 /wP;bA2 bB2\;wB2 wP;bB2 wB2;wA2 wA1/|60
+nk41|1|27|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM;bB2 wM;wB2 /wP;bA2 bB2\;wB2 wP;bB2 wB2;wA2 wA1/;bA3 -bB1;wA2 \bA1|60
+nk42|1|29|wM;bB1 -wM;wA1 wM-;bA1 /bB1;wQ wM\;bP \bB1;wP \wA1;bQ \bP;wA1 bQ/;bM -bB1;wB1 \wA1;bM -wQ;wB1 /wB1;bM wQ;wB1 bQ;bB2 /bM;wP bB1\;bA1 \wB1;wM bM;bB2 wM;wB2 /wP;bA2 bB2\;wB2 wP;bB2 wB2;wA2 wA1/;bA3 -bB1;wA2 \bA1;bA3 wM/;wA3 wA1/|60
+nk43|1|3|wS1;bS1 wS1-;wP -wS1|60
+nk44|1|5|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\|60
+nk45|1|7|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP|60
+nk46|1|9|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1|60
+nk47|1|11|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM|60
+nk48|1|13|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1|60
+nk49|1|15|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\|60
+nk50|1|17|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\|60
+nk51|1|19|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ|60
+nk52|1|21|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ;bA2 bS1\;wA1 /bA2|60
+nk53|1|23|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ;bA2 bS1\;wA1 /bA2;bA3 bB1/;wA2 \bA3|60
+nk54|1|25|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ;bA2 bS1\;wA1 /bA2;bA3 bB1/;wA2 \bA3;bB2 -bB1;wA3 -wA2|60
+nk55|1|27|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ;bA2 bS1\;wA1 /bA2;bA3 bB1/;wA2 \bA3;bB2 -bB1;wA3 -wA2;bP /wM;bQ bM\|60
+nk56|1|29|wS1;bS1 wS1-;wP -wS1;bP bS1-;wA1 wP\;bQ bP/;wQ \wP;bM -bQ;wA2 \wS1;bA1 bS1\;wA1 \bM;bA1 \wQ;wM \wA1;bB1 -bA1;wM bQ\;wA1 wS1/;bP wM\;bB1 bA1;wB1 /wQ;bA2 bS1\;wA1 /bA2;bA3 bB1/;wA2 \bA3;bB2 -bB1;wA3 -wA2;bP /wM;bQ bM\;bM wQ/;bP wM-|60
+nk57|1|3|wA1;bG1 wA1/;wP /wA1|60
+nk58|1|5|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\|60
+nk59|1|7|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\|60
+nk60|1|9|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP|60
+nk61|1|11|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-|60
+nk62|1|13|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2|60
+nk63|1|15|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/|60
+nk64|1|17|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1|60
+nk65|1|19|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\|60
+nk66|1|21|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\;bP /bQ;wA3 -bA3|60
+nk67|1|23|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\;bP /bQ;wA3 -bA3;bB1 bG1;wG1 /wP|60
+nk68|1|25|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\;bP /bQ;wA3 -bA3;bB1 bG1;wG1 /wP;bB1 wA1;wG1 bQ\|60
+nk69|1|27|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\;bP /bQ;wA3 -bA3;bB1 bG1;wG1 /wP;bB1 wA1;wG1 bQ\;bS1 bB1-;wB1 wG1-|60
+nk70|1|29|wA1;bG1 wA1/;wP /wA1;bB1 bG1/;wQ wP\;bQ \bB1;wM wA1\;bM /bQ;wA2 -wP;bA1 bB1\;wA2 bA1-;bA2 -bQ;wM \bA2;bA3 /bA2;wA2 bQ/;bM wA2/;wA3 -wA1;bA1 \wM;wA3 wA2\;bP /bQ;wA3 -bA3;bB1 bG1;wG1 /wP;bB1 wA1;wG1 bQ\;bS1 bB1-;wB1 wG1-;bS1 wB1-;wB2 -wP|60
+nk71|1|2|wL;bG1 wL-|60
+nk72|1|4|wL;bG1 wL-;wQ -wL;bP bG1-|60
+nk73|1|6|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP|60
+nk74|1|8|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\|60
+nk75|1|10|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ|60
+nk76|1|12|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM|60
+nk77|1|14|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\|60
+nk78|1|16|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-|60
+nk79|1|18|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ|60
+nk80|1|20|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ;wM bP;bB1 -bA3|60
+nk81|1|22|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ;wM bP;bB1 -bA3;wP /wQ;bB1 bA3|60
+nk82|1|24|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ;wM bP;bB1 -bA3;wP /wQ;bB1 bA3;wB1 bQ;bB1 wQ|60
+nk83|1|26|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ;wM bP;bB1 -bA3;wP /wQ;bB1 bA3;wB1 bQ;bB1 wQ;wA3 wB1/;bG2 -bA3|60
+nk84|1|28|wL;bG1 wL-;wQ -wL;bP bG1-;wA1 wQ\;bA1 \bP;wM /wA1;bQ bP\;wM bQ/;bA2 /bQ;wA1 bA2\;wM \wM;wA2 wQ\;bA1 wA2\;wB1 wM-;bA3 bQ-;wB1 wM\;bA3 \wQ;wM bP;bB1 -bA3;wP /wQ;bB1 bA3;wB1 bQ;bB1 wQ;wA3 wB1/;bG2 -bA3;wA3 wA2-;bG2 \wL|60
+nk85|1|3|wM;bB1 wM/;wP -wM|60
+nk86|1|5|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\|60
+nk87|1|7|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP|60
+nk88|1|9|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM|60
+nk89|1|11|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\|60
+nk90|1|13|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1|60
+nk91|1|15|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/|60
+nk92|1|17|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-|60
+nk93|1|19|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3|60
+nk94|1|21|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3;bB2 /bA1;wB1 wS1\|60
+nk95|1|23|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3;bB2 /bA1;wB1 wS1\;bB2 bA1;wB1 wS1|60
+nk96|1|25|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3;bB2 /bA1;wB1 wS1\;bB2 bA1;wB1 wS1;bA2 wQ/;wM bB1|60
+nk97|1|27|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3;bB2 /bA1;wB1 wS1\;bB2 bA1;wB1 wS1;bA2 wQ/;wM bB1;bB2 wQ;wB1 bQ|60
+nk98|1|29|wM;bB1 wM/;wP -wM;bM bB1/;wA1 wP\;bP bB1-;wQ \wP;bQ bM-;wA1 \bM;bA1 bQ\;wA2 wM\;bA1 -wQ;wA3 -wA1;bA2 /bA1;wS1 wA1/;bA3 \bA1;wS1 bQ-;bA2 -wA3;wA2 -bA3;bB2 /bA1;wB1 wS1\;bB2 bA1;wB1 wS1;bA2 wQ/;wM bB1;bB2 wQ;wB1 bQ;bP /wS1;wG1 \wS1|60
+nk99|1|3|wP;bP \wP;wQ wP\|60
+nk100|1|5|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP|60
+nk101|1|7|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/|60
+nk102|1|9|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP|60
+nk103|1|11|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\|60
+nk104|1|13|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ|60
+nk105|1|15|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\|60
+nk106|1|17|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1|60
+nk107|1|19|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\|60
+nk108|1|21|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\;bA2 bQ-;wA2 bA2/|60
+nk109|1|23|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\;bA2 bQ-;wA2 bA2/;bL wQ-;wA3 wG1/|60
+nk110|1|25|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\;bA2 bQ-;wA2 bA2/;bL wQ-;wA3 wG1/;bA3 bL-;wA3 bA3/|60
+nk111|1|27|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\;bA2 bQ-;wA2 bA2/;bL wQ-;wA3 wG1/;bA3 bL-;wA3 bA3/;bB2 bA3\;wG2 wG1/|60
+nk112|1|29|wP;bP \wP;wQ wP\;bM \bP;wB1 /wP;bQ \bM;wB1 wP/;bB1 /bM;wB1 bP;bB1 wB1;wG1 wQ\;bA1 -bB1;wG1 \bQ;bB1 wP;wA1 wQ\;bA1 /wA1;wA2 \wG1;bL /bA1;wA2 bL\;bA2 bQ-;wA2 bA2/;bL wQ-;wA3 wG1/;bA3 bL-;wA3 bA3/;bB2 bA3\;wG2 wG1/;bB1 wB1;wG2 /wG1|60
+nk113|1|3|wB1;bM wB1\;wP wB1/|60
+nk114|1|5|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP|60
+nk115|1|7|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ|60
+nk116|1|9|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1|60
+nk117|1|11|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1|60
+nk118|1|13|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\|60
+nk119|1|15|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/|60
+nk120|1|17|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2|60
+nk121|1|19|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-|60
+nk122|1|21|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-;bA3 bB1-;wS1 wA2/|60
+nk123|1|23|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-;bA3 bB1-;wS1 wA2/;bA3 /wA1;wS1 bQ\|60
+nk124|1|25|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-;bA3 bB1-;wS1 wA2/;bA3 /wA1;wS1 bQ\;bB1 bA1;wB2 wS1\|60
+nk125|1|27|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-;bA3 bB1-;wS1 wA2/;bA3 /wA1;wS1 bQ\;bB1 bA1;wB2 wS1\;bB1 wQ;wB2 wS1|60
+nk126|1|29|wB1;bM wB1\;wP wB1/;bQ bM\;wQ \wP;bA1 bQ/;wA1 /wQ;bA1 \wQ;wA2 /wA1;bB1 \bA1;wA1 \bB1;bA2 bB1-;wA2 wP\;bA2 -wB1;wA3 wA2/;bB2 /bB1;wA3 -bB2;bP -bQ;wA2 bQ-;bA3 bB1-;wS1 wA2/;bA3 /wA1;wS1 bQ\;bB1 bA1;wB2 wS1\;bB1 wQ;wB2 wS1;bA2 /wB1;wB2 bQ|60
+nk127|1|3|wP;bS1 wP\;wQ -wP|60
+nk128|1|5|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/|60
+nk129|1|7|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\|60
+nk130|1|9|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ|60
+nk131|1|11|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ|60
+nk132|1|13|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2|60
+nk133|1|15|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\|60
+nk134|1|17|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ|60
+nk135|1|19|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2|60
+nk136|1|21|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2;bM bS1/;wB1 /wM|60
+nk137|1|23|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2;bM bS1/;wB1 /wM;bA3 bS1-;wB1 wM|60
+nk138|1|25|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2;bM bS1/;wB1 /wM;bA3 bS1-;wB1 wM;bM wQ/;wA2 bA3/|60
+nk139|1|27|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2;bM bS1/;wB1 /wM;bA3 bS1-;wB1 wM;bM wQ/;wA2 bA3/;bM wQ;wB1 bQ|60
+nk140|1|29|wP;bS1 wP\;wQ -wP;bB1 bS1\;wA1 wP/;bQ /bS1;wA1 bB1\;bB2 bS1-;wA2 /wQ;bB2 bS1;wA2 /bQ;bB2 wP;wA3 -wA2;bA1 bS1-;wM wA3\;bA1 -wQ;wM -bQ;bA2 /bA1;wA3 -bA2;bM bS1/;wB1 /wM;bA3 bS1-;wB1 wM;bM wQ/;wA2 bA3/;bM wQ;wB1 bQ;bP \bB2;wG1 wM\|60
+nk141|1|2|wG1;bB1 wG1/|60
+nk142|1|4|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1|60
+nk143|1|6|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-|60
+nk144|1|8|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ|60
+nk145|1|10|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1|60
+nk146|1|12|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP|60
+nk147|1|14|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-|60
+nk148|1|16|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1|60
+nk149|1|18|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\|60
+nk150|1|20|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\;wB2 bQ;bL bA3\|60
+nk151|1|22|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\;wB2 bQ;bL bA3\;wA2 /bL;bA1 -wA1|60
+nk152|1|24|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\;wB2 bQ;bL bA3\;wA2 /bL;bA1 -wA1;wA3 wM-;bG1 bL/|60
+nk153|1|26|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\;wB2 bQ;bL bA3\;wA2 /bL;bA1 -wA1;wA3 wM-;bG1 bL/;wA3 bG1-;bG2 \bA1|60
+nk154|1|28|wG1;bB1 wG1/;wA1 /wG1;bA1 \bB1;wQ wA1\;bQ bB1-;wB1 wQ/;bP \bQ;wA2 -wG1;bA1 /wA1;wM \wA2;bA2 -bP;wM bQ-;bA2 wB1-;wB2 wM/;bA3 -bA1;wB2 wM;bA3 wQ\;wB2 bQ;bL bA3\;wA2 /bL;bA1 -wA1;wA3 wM-;bG1 bL/;wA3 bG1-;bG2 \bA1;wM wB2;bG2 bA1\|60

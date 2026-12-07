@@ -1,0 +1,26 @@
+# Policy v4 in the search: root prior 50 (cap 200), and policy for move ordering only. Each 200 games v v218 at 1 s.
+# Runs after ZZf2-policy4 has trained tools/policy_v4.txt. Nothing is installed automatically.
+# Each variant plays the installed engine (v218, no policy): 200 games at 1 s. Nothing is installed automatically.
+export PATH="$HOME/.cargo/bin:$PATH"
+[ -x h2h/v218/thoraxrex ] && [ -s tools/policy_v4.txt ] || exit 1
+cargo build --release > results/build-zzg.log 2>&1 || { echo BUILD FAILED > results/zzg-error.txt; exit 1; }
+mkdir -p h2h/v219 results/err
+cp target/release/thoraxrex h2h/v219/thoraxrex; cp h2h/v218/thoraxrex-net.txt h2h/v219/thoraxrex-net.txt
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP
+export TR_BOOK=none
+run() { # name, root, cap
+  TAG=$(date +%m%d-%H%M)
+  PIDS=()
+  for s in 1 2 3 4; do
+    ( TR_POLICY=$PWD/tools/policy_v4.txt TR_POLROOT=$2 TR_POLROOTCAP=$3 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=none,TR_POLROOT=0" MATCH_GAMES=results/games-$1-v218-$TAG-$s.txt \
+      python3 -u tools/match.py h2h/v219/thoraxrex "$PWD/h2h/v218/thoraxrex" 50 1 Base+MLP $((s*433+400000)) > results/par-$1-v218-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait $PIDS
+  python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+  sleep 61
+}
+run v4root50 50 200
+
+run v4polonly 0 200
+exit 0

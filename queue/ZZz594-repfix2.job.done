@@ -1,0 +1,35 @@
+# RERUN 05:35: the first run (ZZz592) had no policy net beside the test binary, so it was crippled. 7 Dec 04:35 (user: "yes fix it"): count repeated positions the way hivegame.com does (its threefold-repetition
+# draw drew a won game v Hammerhead, r_AZnKqa_hVk): no last-moved piece in the repetition key, and cells relative to
+# the White Queen (else the Black one) so a shifted hive is the same position. Build, check, no-harm match v the
+# installed engine at a real 1+2 clock (6 games at a time: the bot is online), install if it holds its own.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; OLD=$E/ThoraxRex-NoBook/thoraxrex
+cp -p src/board.rs results/board.rs.pre-repfix
+cp tools/board_rep.rs src/board.rs && touch src/board.rs
+cargo build --release --target-dir target-rep 2>&1 | tail -1 > results/repfix-build.txt
+cp -p results/board.rs.pre-repfix src/board.rs
+mkdir -p test/rep && cp target-rep/release/thoraxrex test/rep/ && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt test/rep/
+# check: the Hammerhead game ends in a draw for the new build, and is still in progress for the old one
+G='wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 bP\;wA1 bA1\;bQ \bM;wA2 \wQ;bM wA2/;wB1 wQ\;bA2 \bQ;wP /wQ;bA2 wB1\;wA3 /wP;bB1 \bM;wM -wA2;bB1 bM;wA3 \bQ;bA3 bB1/;wM \bA3;bB1 wA2;wB2 wA3/;bB2 -bB1;wB2 bQ/;bL bQ\;wB2 bQ;bB1 wQ;wA3 bL-;bB1 wP;wG1 wB2/;bB2 \bB1;wS1 \wB2;bG1 /bB1;wA1 bG1\;bA1 wG1/;wS2 wA3\;bG2 bA2-;wB2 \bP;bQ bP\;wL -bB2;bA1 \bB2;wS2 bG2\;bB2 wQ;wG2 /wS2;bG3 \bA1;wL bG3/;bS1 \bG1;wG2 bQ\;bS1 /wA1;wG3 wG1/;bB2 wB1;wS2 wA1\;bS1 wS2-;wM bA3/;bS2 /bG3;wM \bA3;bS2 \wL;wM bA3/;bB1 wQ;wM \bA3;bS2 wM/;wG3 wS1\;wB2 bB2/;wA3 bA2\;bB1 wP;wB2 bP;bL bB2/;wA1 /bG1;bG2 bB1\;wB2 bL;bG2 /bQ;wS1 wG1-;bS2 \wL;wM bA3/;bG2 wG3\;wS1 \wG3;bG2 /bQ;wS1 wG1-;bQ wG2/;wB2 bB2;bQ bP\;wB2 bL'
+chk(){ { echo 'newgame Base+MLP'; printf '%s\n' "$G" | tr ';' '\n' | sed 's/^/play /'; echo exit; } | TR_BOOK=none $1 2>/dev/null | grep '^Base+MLP' | tail -1 | cut -d';' -f2; }
+NEWS=$(chk test/rep/thoraxrex); OLDS=$(chk $OLD)
+echo "$(date +%H:%M) repfix build: $(cat results/repfix-build.txt | tr -d '\n'); Hammerhead draw game: new $NEWS, installed $OLDS" | tee -a $LOG
+[ "$NEWS" = "Draw" ] || { echo "repfix: the new build does not see the repetition, nothing tested" | tee -a $LOG; exit 0; }
+TAG=repfix-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6; do
+  ( MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-$TAG-$s.txt \
+    TR_BOOK=none python3 -u tools/match.py test/rep/thoraxrex "$OLD" 24 2 Base+MLP $((s*1103+2195000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+SC=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d %d %d %d", n,w,d,l}')
+read N W D L <<< "$SC"
+echo "$(date +%H:%M) repfix v installed engine (1+2 clock): $N games, $W won, $D drawn, $L lost" | tee -a $LOG
+if [ "$N" -ge 100 ] && [ $((2*W+D)) -ge $((N*92/100)) ]; then
+  BK=$E/backup-pre-repfix; mkdir -p $BK && cp -p $E/ThoraxRex/thoraxrex $BK/thoraxrex
+  for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp test/rep/thoraxrex $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+  cp tools/board_rep.rs src/board.rs
+  echo "$(date +%H:%M) repfix installed (old engine in Engines/backup-pre-repfix)" | tee -a $LOG
+else
+  echo "$(date +%H:%M) repfix NOT installed" | tee -a $LOG
+fi
+exit 0

@@ -1,0 +1,30 @@
+# Root prior from the move-policy net (policy_v3b, trained 18 Nov on Antsy/Formi/SixfoldOptera moves).
+# Why: at depth 6 the engine picks the move Antsy/Formi played in 22-27% of 160 test positions. The policy net alone picks
+# it 38% of the time. New option TR_POLROOT=c: at the root, each move is handicapped by c * (its policy logit - best logit),
+# capped at TR_POLROOTCAP, so the search needs a real reason to overrule the policy. Agreement at depth 6 (cloud):
+#   no policy 22%, policy for ordering only 31%, root 50 (cap 200) 47%, root 100 (cap 1000) 53%.
+# (Those test positions may overlap the policy's training games, so the match is what counts.)
+# Each variant plays the installed engine (v218, no policy): 200 games at 1 s. Nothing is installed automatically.
+export PATH="$HOME/.cargo/bin:$PATH"
+[ -x h2h/v218/thoraxrex ] && [ -s tools/policy_v3b.txt ] || exit 1
+cargo build --release > results/build-zzg.log 2>&1 || { echo BUILD FAILED > results/zzg-error.txt; exit 1; }
+mkdir -p h2h/v219 results/err
+cp target/release/thoraxrex h2h/v219/thoraxrex; cp h2h/v218/thoraxrex-net.txt h2h/v219/thoraxrex-net.txt
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP
+export TR_BOOK=none
+run() { # name, root, cap
+  TAG=$(date +%m%d-%H%M)
+  PIDS=()
+  for s in 1 2 3 4; do
+    ( TR_POLICY=$PWD/tools/policy_v3b.txt TR_POLROOT=$2 TR_POLROOTCAP=$3 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=none,TR_POLROOT=0" MATCH_GAMES=results/games-$1-v218-$TAG-$s.txt \
+      python3 -u tools/match.py h2h/v219/thoraxrex "$PWD/h2h/v218/thoraxrex" 50 1 Base+MLP $((s*433+400000)) > results/par-$1-v218-$TAG-$s.log 2>&1 ) &
+    PIDS+=($!)
+  done
+  wait $PIDS
+  python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+  sleep 61
+}
+run root50 50 200
+run root100 100 1000
+run polonly 0 200
+exit 0

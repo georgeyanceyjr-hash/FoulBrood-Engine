@@ -1,0 +1,32 @@
+# Book v11 (28 Nov, user: "we need a bigger expert book for the Antsy dance. it's hard to play, so more lines around
+# this one common opening"; "download the most recent expert games from hivegame.com"). The engine's own move for
+# 7,436 more positions (tools/book11-positions.txt) from 990 dance games (Black's G, B, Q in a straight line), incl. all
+# dance games in Antsy's 6,813 hivegame games: every position in the first 20 plies, plus plies 20-23 seen twice, beyond
+# v9 and v10. 20 s if seen twice or more, else 6 s; 6 workers x 2 threads (~3 h). Laid over v10 (or v9, v8).
+# Then v11 v the installed book, 200 games at 1 s; installed if >= 100/200.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220; P4=$PWD/tools/policy_v4.txt; E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
+BASE=tools/thoraxrex-book-v10.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v9.txt; [ -s $BASE ] || BASE=tools/thoraxrex-book-v8.txt
+[ -x $B/thoraxrex ] && [ -s tools/book11-positions.txt ] && [ -s $BASE ] && [ -s $E/thoraxrex-book.txt ] || exit 1
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT
+cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v11.txt
+TR_BOOK=none TR_POLICY=$P4 python3 -u tools/makebook10.py $B/thoraxrex tools/book11-positions.txt $BASE tools/thoraxrex-book-v11.txt 6 6 > results/book11.log 2>&1
+[ -s tools/thoraxrex-book-v11.txt ] || exit 1
+TAG=$(date +%m%d-%H%M)
+PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v11.txt TR_POLICY=$P4 MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v11.txt,TR_POLICY=$P4" MATCH_GAMES=results/games-book11-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*463+540000)) > results/par-book11-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+SC=$(grep -o "book11-inst: [0-9.]*" results/summary-$TAG.txt | awk '{print $2}')
+echo "book11 v installed: ${SC:-none}" | tee results/book11-decision.txt
+if [ -n "$SC" ] && awk "BEGIN{exit !($SC>=100)}"; then
+  [ -s $E/thoraxrex-book-v8.txt ] || cp $E/thoraxrex-book.txt $E/thoraxrex-book-v8.txt
+  cp $E/thoraxrex-book.txt $E/thoraxrex-book-before-v11.txt
+  cp tools/thoraxrex-book-v11.txt $E/thoraxrex-book.txt && echo "installed book v11" | tee -a results/book11-decision.txt
+fi
+exit 0

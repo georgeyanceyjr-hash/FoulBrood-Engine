@@ -1,0 +1,17 @@
+# Nokamute check for the newly installed net (q23s), before HotFrass goes online: 200 games at 2 s, new openings,
+# same setup as the installed-engine baseline (23 non-wins in 796 = 2.9 %). Runs only if ZZz13 installed the net.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+grep -q "installed net" results/q23-install.log 2>/dev/null || { echo "no new net installed, Nokamute check skipped" >> results/q23-install.log; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NK=$E/Nokamute/nokamute; B=$E/ThoraxRex/thoraxrex
+mkdir -p results/err
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_SOFT TR_TM TR_CAUTION TR_QDEF TR_DANGER TR_BOOK
+TAG=nkQ23-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $B "$NK" 25 2 Base+MLP $((s*1019+690000)) > results/par-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results ${TAG#nkQ23-} | tee -a results/q23-install.log
+exit 0

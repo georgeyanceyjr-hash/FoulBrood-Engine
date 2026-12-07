@@ -1,0 +1,506 @@
+FoulBroodScore v1;depth=1;score=54;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=1;score=54;move=wA1 /bA1
+FoulBroodScore v1;depth=2;score=56;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=2;score=56;move=wA1 /bA1
+FoulBroodScore v1;depth=3;score=82;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=3;score=82;move=wA1 /bA1
+FoulBroodScore v1;depth=4;score=11;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=4;score=11;move=wA1 /bA1
+FoulBroodScore v1;depth=5;score=25;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=5;score=25;move=wA1 /bA1
+FoulBroodScore v1;depth=6;score=-1;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=6;score=-1;move=wA1 /bA1
+FoulBroodScore v1;depth=7;score=54;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=7;score=54;move=wA1 /bA1
+FoulBroodScore v1;depth=8;score=24;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=8;score=24;move=wA1 /bA1
+FoulBroodScore v1;depth=9;score=16;move=wA1 /bA1
+FoulBroodScore v2;kind=iteration;depth=9;score=16;move=wA1 /bA1
+info depth 9 score 16 nodes 2080768 time_ms 1666 qnodes 697475
+FoulBroodScore v1;depth=9;score=16;move=wA1 /bA1
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=16;move=wA1 /bA1;evalmove=wA1 /bA1
+FoulBroodScore v1;depth=1;score=180;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=1;score=180;move=wB2 /wB1
+FoulBroodScore v1;depth=2;score=72;move=wS1 bA2\
+FoulBroodScore v2;kind=iteration;depth=2;score=72;move=wS1 bA2\
+FoulBroodScore v1;depth=3;score=204;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=3;score=204;move=wB2 /wB1
+FoulBroodScore v1;depth=4;score=180;move=wS1 bA2\
+FoulBroodScore v2;kind=iteration;depth=4;score=180;move=wS1 bA2\
+FoulBroodScore v1;depth=5;score=286;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=5;score=286;move=wB2 /wB1
+FoulBroodScore v1;depth=6;score=227;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=6;score=227;move=wB2 /wB1
+FoulBroodScore v1;depth=7;score=408;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=7;score=408;move=wB2 /wB1
+FoulBroodScore v1;depth=8;score=169;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=8;score=169;move=wB2 /wB1
+FoulBroodScore v1;depth=9;score=441;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=9;score=441;move=wB2 /wB1
+FoulBroodScore v1;depth=10;score=182;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=10;score=182;move=wB2 /wB1
+info depth 10 score 182 nodes 1285120 time_ms 1372 qnodes 374325
+FoulBroodScore v1;depth=10;score=182;move=wB2 /wB1
+FoulBroodScore v2;kind=final;status=complete;depth=10;score=182;move=wB2 /wB1;evalmove=wB2 /wB1
+FoulBroodScore v1;depth=1;score=1427;move=wB1 wB2/
+FoulBroodScore v2;kind=iteration;depth=1;score=1427;move=wB1 wB2/
+FoulBroodScore v1;depth=2;score=1737;move=wB1 wB2/
+FoulBroodScore v2;kind=iteration;depth=2;score=1737;move=wB1 wB2/
+FoulBroodScore v1;depth=3;score=1272;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=3;score=1272;move=wB2 bP
+FoulBroodScore v1;depth=4;score=1648;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=4;score=1648;move=wB2 bP
+FoulBroodScore v1;depth=5;score=1539;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=5;score=1539;move=wB2 bP
+FoulBroodScore v1;depth=6;score=1547;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=6;score=1547;move=wB2 bP
+FoulBroodScore v1;depth=7;score=1564;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=7;score=1564;move=wB2 bP
+FoulBroodScore v1;depth=8;score=1479;move=wB2 bP
+FoulBroodScore v2;kind=iteration;depth=8;score=1479;move=wB2 bP
+info depth 8 score 1479 nodes 1213440 time_ms 996 qnodes 458080
+FoulBroodScore v1;depth=8;score=1479;move=wB2 bP
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=1479;move=wB2 bP;evalmove=wB2 bP
+FoulBroodScore v1;depth=1;score=2359;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=1;score=2359;move=wA3 /wP
+FoulBroodScore v1;depth=2;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=2;score=99997;move=wA3 /wP
+FoulBroodScore v1;depth=3;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=3;score=99997;move=wA3 /wP
+FoulBroodScore v1;depth=4;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=4;score=99997;move=wA3 /wP
+FoulBroodScore v1;depth=5;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=5;score=99997;move=wA3 /wP
+FoulBroodScore v1;depth=6;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=iteration;depth=6;score=99997;move=wA3 /wP
+info depth 7 score 29997 nodes 2048 time_ms 21 qnodes 484
+FoulBroodScore v1;depth=7;score=99997;move=wA3 /wP
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=99997;move=wA3 /wP;evalmove=wA3 /wP
+FoulBroodScore v1;depth=1;score=-51;move=wB1 wQ/
+FoulBroodScore v2;kind=iteration;depth=1;score=-51;move=wB1 wQ/
+FoulBroodScore v1;depth=2;score=-8;move=wB1 wQ/
+FoulBroodScore v2;kind=iteration;depth=2;score=-8;move=wB1 wQ/
+FoulBroodScore v1;depth=3;score=-81;move=wB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=3;score=-81;move=wB1 /wQ
+FoulBroodScore v1;depth=4;score=-45;move=wA1 /wQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-45;move=wA1 /wQ
+FoulBroodScore v1;depth=5;score=3;move=wM /wQ
+FoulBroodScore v2;kind=iteration;depth=5;score=3;move=wM /wQ
+FoulBroodScore v1;depth=6;score=-56;move=wA1 -wS1
+FoulBroodScore v2;kind=iteration;depth=6;score=-56;move=wA1 -wS1
+FoulBroodScore v1;depth=7;score=-56;move=wA1 -wS1
+FoulBroodScore v2;kind=iteration;depth=7;score=-56;move=wA1 -wS1
+FoulBroodScore v1;depth=8;score=-82;move=wA1 /wS1
+FoulBroodScore v2;kind=iteration;depth=8;score=-82;move=wA1 /wS1
+info depth 8 score -82 nodes 1500160 time_ms 1004 qnodes 578303
+FoulBroodScore v1;depth=8;score=-82;move=wA1 /wS1
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=-82;move=wA1 /wS1;evalmove=wA1 /wS1
+FoulBroodScore v1;depth=1;score=-252;move=bB1 /wP
+FoulBroodScore v2;kind=iteration;depth=1;score=-252;move=bB1 /wP
+FoulBroodScore v1;depth=2;score=-217;move=bB1 /wP
+FoulBroodScore v2;kind=iteration;depth=2;score=-217;move=bB1 /wP
+FoulBroodScore v1;depth=3;score=-228;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=3;score=-228;move=bB1 /wQ
+FoulBroodScore v1;depth=4;score=-270;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-270;move=bB1 /wQ
+FoulBroodScore v1;depth=5;score=-224;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=5;score=-224;move=bB1 /wQ
+FoulBroodScore v1;depth=6;score=-280;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=6;score=-280;move=bB1 /wQ
+FoulBroodScore v1;depth=7;score=-249;move=wB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=7;score=-249;move=wB1 /wQ
+FoulBroodScore v1;depth=8;score=-284;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=8;score=-284;move=bB1 /wQ
+FoulBroodScore v1;depth=9;score=-266;move=bB1 /wQ
+FoulBroodScore v2;kind=iteration;depth=9;score=-266;move=bB1 /wQ
+info depth 9 score -266 nodes 2085888 time_ms 1624 qnodes 721338
+FoulBroodScore v1;depth=9;score=-266;move=bB1 /wQ
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=-266;move=bB1 /wQ;evalmove=bB1 /wQ
+FoulBroodScore v1;depth=1;score=-693;move=wA2 -wS1
+FoulBroodScore v2;kind=iteration;depth=1;score=-693;move=wA2 -wS1
+FoulBroodScore v1;depth=2;score=-828;move=wL \wS2
+FoulBroodScore v2;kind=iteration;depth=2;score=-828;move=wL \wS2
+FoulBroodScore v1;depth=3;score=-586;move=wL -wS2
+FoulBroodScore v2;kind=iteration;depth=3;score=-586;move=wL -wS2
+FoulBroodScore v1;depth=4;score=-783;move=wL -wS2
+FoulBroodScore v2;kind=iteration;depth=4;score=-783;move=wL -wS2
+FoulBroodScore v1;depth=5;score=-788;move=wL -wS2
+FoulBroodScore v2;kind=iteration;depth=5;score=-788;move=wL -wS2
+FoulBroodScore v1;depth=6;score=-688;move=wL -wS2
+FoulBroodScore v2;kind=iteration;depth=6;score=-688;move=wL -wS2
+FoulBroodScore v1;depth=7;score=-597;move=wL -wS2
+FoulBroodScore v2;kind=iteration;depth=7;score=-597;move=wL -wS2
+info depth 7 score -597 nodes 1155072 time_ms 925 qnodes 427396
+FoulBroodScore v1;depth=7;score=-597;move=wL -wS2
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=-597;move=wL -wS2;evalmove=wL -wS2
+FoulBroodScore v1;depth=1;score=-435;move=wA3 wS1\
+FoulBroodScore v2;kind=iteration;depth=1;score=-435;move=wA3 wS1\
+FoulBroodScore v1;depth=2;score=-744;move=wB2 \wA2
+FoulBroodScore v2;kind=iteration;depth=2;score=-744;move=wB2 \wA2
+FoulBroodScore v1;depth=3;score=-393;move=wB2 \wA2
+FoulBroodScore v2;kind=iteration;depth=3;score=-393;move=wB2 \wA2
+FoulBroodScore v1;depth=4;score=-626;move=wA3 wA1\
+FoulBroodScore v2;kind=iteration;depth=4;score=-626;move=wA3 wA1\
+FoulBroodScore v1;depth=5;score=-773;move=wA3 wS1\
+FoulBroodScore v2;kind=iteration;depth=5;score=-773;move=wA3 wS1\
+FoulBroodScore v1;depth=6;score=-736;move=wA3 wS1\
+FoulBroodScore v2;kind=iteration;depth=6;score=-736;move=wA3 wS1\
+FoulBroodScore v1;depth=7;score=-776;move=wA3 wS1\
+FoulBroodScore v2;kind=iteration;depth=7;score=-776;move=wA3 wS1\
+FoulBroodScore v1;depth=8;score=-836;move=wB2 \wA2
+FoulBroodScore v2;kind=iteration;depth=8;score=-836;move=wB2 \wA2
+info depth 8 score -836 nodes 1116160 time_ms 914 qnodes 384718
+FoulBroodScore v1;depth=8;score=-836;move=wB2 \wA2
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=-836;move=wB2 \wA2;evalmove=wB2 \wA2
+FoulBroodScore v1;depth=1;score=129;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=1;score=129;move=wA1 wQ\
+FoulBroodScore v1;depth=2;score=129;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=2;score=129;move=wA1 wQ\
+FoulBroodScore v1;depth=3;score=228;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=3;score=228;move=wA1 wQ\
+FoulBroodScore v1;depth=4;score=187;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=4;score=187;move=wA1 wQ\
+FoulBroodScore v1;depth=5;score=224;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=5;score=224;move=wA1 wQ\
+FoulBroodScore v1;depth=6;score=145;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=6;score=145;move=wA1 wQ\
+FoulBroodScore v1;depth=7;score=220;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=7;score=220;move=wA1 wQ\
+FoulBroodScore v1;depth=8;score=164;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=8;score=164;move=wA1 wQ\
+FoulBroodScore v1;depth=9;score=232;move=wA1 wQ\
+FoulBroodScore v2;kind=iteration;depth=9;score=232;move=wA1 wQ\
+info depth 9 score 232 nodes 2169856 time_ms 1498 qnodes 802536
+FoulBroodScore v1;depth=9;score=232;move=wA1 wQ\
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=232;move=wA1 wQ\;evalmove=wA1 wQ\
+FoulBroodScore v1;depth=1;score=440;move=wA2 wQ\
+FoulBroodScore v2;kind=iteration;depth=1;score=440;move=wA2 wQ\
+FoulBroodScore v1;depth=2;score=433;move=wB2 wM-
+FoulBroodScore v2;kind=iteration;depth=2;score=433;move=wB2 wM-
+FoulBroodScore v1;depth=3;score=404;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=3;score=404;move=wB2 wM
+FoulBroodScore v1;depth=4;score=389;move=wB2 wM-
+FoulBroodScore v2;kind=iteration;depth=4;score=389;move=wB2 wM-
+FoulBroodScore v1;depth=5;score=314;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=5;score=314;move=wB2 wM
+FoulBroodScore v1;depth=6;score=303;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=6;score=303;move=wB2 wM
+FoulBroodScore v1;depth=7;score=477;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=7;score=477;move=wB2 wM
+FoulBroodScore v1;depth=8;score=354;move=wB2 wM-
+FoulBroodScore v2;kind=iteration;depth=8;score=354;move=wB2 wM-
+info depth 8 score 354 nodes 1763328 time_ms 1339 qnodes 654684
+FoulBroodScore v1;depth=8;score=354;move=wB2 wM-
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=354;move=wB2 wM-;evalmove=wB2 wM-
+FoulBroodScore v1;depth=1;score=613;move=wB1 wS1
+FoulBroodScore v2;kind=iteration;depth=1;score=613;move=wB1 wS1
+FoulBroodScore v1;depth=2;score=493;move=wB1 wS1
+FoulBroodScore v2;kind=iteration;depth=2;score=493;move=wB1 wS1
+FoulBroodScore v1;depth=3;score=496;move=wB1 wS1
+FoulBroodScore v2;kind=iteration;depth=3;score=496;move=wB1 wS1
+FoulBroodScore v1;depth=4;score=495;move=wB1 wS1
+FoulBroodScore v2;kind=iteration;depth=4;score=495;move=wB1 wS1
+FoulBroodScore v1;depth=5;score=447;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=5;score=447;move=wB2 wM
+FoulBroodScore v1;depth=6;score=445;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=6;score=445;move=wB2 wM
+FoulBroodScore v1;depth=7;score=456;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=7;score=456;move=wB2 wM
+FoulBroodScore v1;depth=8;score=411;move=wB2 wM
+FoulBroodScore v2;kind=iteration;depth=8;score=411;move=wB2 wM
+FoulBroodScore v1;depth=9;score=481;move=wB1 wS1
+FoulBroodScore v2;kind=iteration;depth=9;score=481;move=wB1 wS1
+info depth 9 score 481 nodes 1798144 time_ms 1214 qnodes 632711
+FoulBroodScore v1;depth=9;score=481;move=wB1 wS1
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=481;move=wB1 wS1;evalmove=wB1 wS1
+FoulBroodScore v1;depth=1;score=1380;move=wA2 bS1\
+FoulBroodScore v2;kind=iteration;depth=1;score=1380;move=wA2 bS1\
+FoulBroodScore v1;depth=2;score=1294;move=wA2 bQ/
+FoulBroodScore v2;kind=iteration;depth=2;score=1294;move=wA2 bQ/
+FoulBroodScore v1;depth=3;score=1237;move=wA2 bQ/
+FoulBroodScore v2;kind=iteration;depth=3;score=1237;move=wA2 bQ/
+FoulBroodScore v1;depth=4;score=1161;move=wA2 bQ/
+FoulBroodScore v2;kind=iteration;depth=4;score=1161;move=wA2 bQ/
+FoulBroodScore v1;depth=5;score=1185;move=wA2 bQ/
+FoulBroodScore v2;kind=iteration;depth=5;score=1185;move=wA2 bQ/
+FoulBroodScore v1;depth=6;score=1078;move=wA2 bQ/
+FoulBroodScore v2;kind=iteration;depth=6;score=1078;move=wA2 bQ/
+info depth 6 score 1078 nodes 1445888 time_ms 1130 qnodes 492198
+FoulBroodScore v1;depth=6;score=1078;move=wA2 bQ/
+FoulBroodScore v2;kind=final;status=complete;depth=6;score=1078;move=wA2 bQ/;evalmove=wA2 bQ/
+FoulBroodScore v1;depth=1;score=177;move=wA2 /wQ
+FoulBroodScore v2;kind=iteration;depth=1;score=177;move=wA2 /wQ
+FoulBroodScore v1;depth=2;score=190;move=wA2 /wQ
+FoulBroodScore v2;kind=iteration;depth=2;score=190;move=wA2 /wQ
+FoulBroodScore v1;depth=3;score=266;move=wA1 \bQ
+FoulBroodScore v2;kind=iteration;depth=3;score=266;move=wA1 \bQ
+FoulBroodScore v1;depth=4;score=212;move=wA2 /wP
+FoulBroodScore v2;kind=iteration;depth=4;score=212;move=wA2 /wP
+FoulBroodScore v1;depth=5;score=224;move=wA2 /wP
+FoulBroodScore v2;kind=iteration;depth=5;score=224;move=wA2 /wP
+FoulBroodScore v1;depth=6;score=208;move=wA2 /wP
+FoulBroodScore v2;kind=iteration;depth=6;score=208;move=wA2 /wP
+FoulBroodScore v1;depth=7;score=221;move=wA1 \bQ
+FoulBroodScore v2;kind=iteration;depth=7;score=221;move=wA1 \bQ
+FoulBroodScore v1;depth=8;score=221;move=wA2 /wP
+FoulBroodScore v2;kind=iteration;depth=8;score=221;move=wA2 /wP
+info depth 8 score 221 nodes 2917376 time_ms 1972 qnodes 1164814
+FoulBroodScore v1;depth=8;score=221;move=wA2 /wP
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=221;move=wA2 /wP;evalmove=wA2 /wP
+FoulBroodScore v1;depth=1;score=1260;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=1;score=1260;move=wB1 bQ
+FoulBroodScore v1;depth=2;score=964;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=2;score=964;move=wB1 bQ
+FoulBroodScore v1;depth=3;score=1070;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=3;score=1070;move=wB1 bQ
+FoulBroodScore v1;depth=4;score=753;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=4;score=753;move=wB1 bQ
+FoulBroodScore v1;depth=5;score=1019;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=5;score=1019;move=wB1 bQ
+FoulBroodScore v1;depth=6;score=827;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=6;score=827;move=wB1 bQ
+FoulBroodScore v1;depth=7;score=1082;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=7;score=1082;move=wB1 bQ
+FoulBroodScore v1;depth=8;score=1173;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=8;score=1173;move=wB1 bQ
+FoulBroodScore v1;depth=9;score=1264;move=wB1 bQ
+FoulBroodScore v2;kind=iteration;depth=9;score=1264;move=wB1 bQ
+info depth 9 score 1264 nodes 2483200 time_ms 1971 qnodes 928559
+FoulBroodScore v1;depth=9;score=1264;move=wB1 bQ
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=1264;move=wB1 bQ;evalmove=wB1 bQ
+FoulBroodScore v1;depth=1;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=1;score=99997;move=wL wS1-
+FoulBroodScore v1;depth=2;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=2;score=99997;move=wL wS1-
+FoulBroodScore v1;depth=3;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=3;score=99997;move=wL wS1-
+FoulBroodScore v1;depth=4;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=4;score=99997;move=wL wS1-
+FoulBroodScore v1;depth=5;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=5;score=99997;move=wL wS1-
+FoulBroodScore v1;depth=6;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=iteration;depth=6;score=99997;move=wL wS1-
+info depth 7 score 29997 nodes 4096 time_ms 27 qnodes 256
+FoulBroodScore v1;depth=7;score=99997;move=wL wS1-
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=99997;move=wL wS1-;evalmove=wL wS1-
+FoulBroodScore v1;depth=1;score=202;move=wA1 bQ-
+FoulBroodScore v2;kind=iteration;depth=1;score=202;move=wA1 bQ-
+FoulBroodScore v1;depth=2;score=188;move=wA2 wQ-
+FoulBroodScore v2;kind=iteration;depth=2;score=188;move=wA2 wQ-
+FoulBroodScore v1;depth=3;score=228;move=wA1 bQ-
+FoulBroodScore v2;kind=iteration;depth=3;score=228;move=wA1 bQ-
+FoulBroodScore v1;depth=4;score=220;move=wA1 bA1-
+FoulBroodScore v2;kind=iteration;depth=4;score=220;move=wA1 bA1-
+FoulBroodScore v1;depth=5;score=175;move=wM -wA1
+FoulBroodScore v2;kind=iteration;depth=5;score=175;move=wM -wA1
+FoulBroodScore v1;depth=6;score=197;move=wM -wA1
+FoulBroodScore v2;kind=iteration;depth=6;score=197;move=wM -wA1
+FoulBroodScore v1;depth=7;score=224;move=wM -wA1
+FoulBroodScore v2;kind=iteration;depth=7;score=224;move=wM -wA1
+FoulBroodScore v1;depth=8;score=195;move=wM -wA1
+FoulBroodScore v2;kind=iteration;depth=8;score=195;move=wM -wA1
+info depth 8 score 195 nodes 2655232 time_ms 1640 qnodes 1032506
+FoulBroodScore v1;depth=8;score=195;move=wM -wA1
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=195;move=wM -wA1;evalmove=wM -wA1
+FoulBroodScore v1;depth=1;score=-67;move=wA2 bB1\
+FoulBroodScore v2;kind=iteration;depth=1;score=-67;move=wA2 bB1\
+FoulBroodScore v1;depth=2;score=-69;move=wA2 bB1\
+FoulBroodScore v2;kind=iteration;depth=2;score=-69;move=wA2 bB1\
+FoulBroodScore v1;depth=3;score=-40;move=wL bQ-
+FoulBroodScore v2;kind=iteration;depth=3;score=-40;move=wL bQ-
+FoulBroodScore v1;depth=4;score=-22;move=wA2 -bB1
+FoulBroodScore v2;kind=iteration;depth=4;score=-22;move=wA2 -bB1
+FoulBroodScore v1;depth=5;score=-44;move=wA2 -bB1
+FoulBroodScore v2;kind=iteration;depth=5;score=-44;move=wA2 -bB1
+FoulBroodScore v1;depth=6;score=-62;move=wM wQ-
+FoulBroodScore v2;kind=iteration;depth=6;score=-62;move=wM wQ-
+FoulBroodScore v1;depth=7;score=-29;move=wM wQ-
+FoulBroodScore v2;kind=iteration;depth=7;score=-29;move=wM wQ-
+FoulBroodScore v1;depth=8;score=116;move=wB2 -wA1
+FoulBroodScore v2;kind=iteration;depth=8;score=116;move=wB2 -wA1
+info depth 8 score 116 nodes 1476608 time_ms 1193 qnodes 501879
+FoulBroodScore v1;depth=8;score=116;move=wB2 -wA1
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=116;move=wB2 -wA1;evalmove=wB2 -wA1
+FoulBroodScore v1;depth=1;score=-72;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=1;score=-72;move=wB2 bQ
+FoulBroodScore v1;depth=2;score=-376;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=2;score=-376;move=wB2 bQ
+FoulBroodScore v1;depth=3;score=261;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=3;score=261;move=wB2 bQ
+FoulBroodScore v1;depth=4;score=-500;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-500;move=wB2 bQ
+FoulBroodScore v1;depth=5;score=412;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=5;score=412;move=wB2 bQ
+FoulBroodScore v1;depth=6;score=-242;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=6;score=-242;move=wB2 bQ
+FoulBroodScore v1;depth=7;score=312;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=7;score=312;move=wB2 bQ
+FoulBroodScore v1;depth=8;score=-167;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=8;score=-167;move=wB2 bQ
+FoulBroodScore v1;depth=9;score=514;move=wB2 bQ
+FoulBroodScore v2;kind=iteration;depth=9;score=514;move=wB2 bQ
+info depth 9 score 514 nodes 1435648 time_ms 1180 qnodes 457811
+FoulBroodScore v1;depth=9;score=514;move=wB2 bQ
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=514;move=wB2 bQ;evalmove=wB2 bQ
+FoulBroodScore v1;depth=1;score=991;move=wM -wB1
+FoulBroodScore v2;kind=iteration;depth=1;score=991;move=wM -wB1
+FoulBroodScore v1;depth=2;score=615;move=wM -wB1
+FoulBroodScore v2;kind=iteration;depth=2;score=615;move=wM -wB1
+FoulBroodScore v1;depth=3;score=1265;move=wG3 wG2-
+FoulBroodScore v2;kind=iteration;depth=3;score=1265;move=wG3 wG2-
+FoulBroodScore v1;depth=4;score=841;move=wG3 wG2-
+FoulBroodScore v2;kind=iteration;depth=4;score=841;move=wG3 wG2-
+FoulBroodScore v1;depth=5;score=913;move=wG3 wG2-
+FoulBroodScore v2;kind=iteration;depth=5;score=913;move=wG3 wG2-
+FoulBroodScore v1;depth=6;score=1282;move=wG3 wG2-
+FoulBroodScore v2;kind=iteration;depth=6;score=1282;move=wG3 wG2-
+FoulBroodScore v1;depth=7;score=1338;move=wG3 wG2-
+FoulBroodScore v2;kind=iteration;depth=7;score=1338;move=wG3 wG2-
+FoulBroodScore v1;depth=8;score=1435;move=wG3 -wB1
+FoulBroodScore v2;kind=iteration;depth=8;score=1435;move=wG3 -wB1
+info depth 8 score 1435 nodes 1549312 time_ms 1313 qnodes 523608
+FoulBroodScore v1;depth=8;score=1435;move=wG3 -wB1
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=1435;move=wG3 -wB1;evalmove=wG3 -wB1
+FoulBroodScore v1;depth=1;score=-9;move=wA1 wP-
+FoulBroodScore v2;kind=iteration;depth=1;score=-9;move=wA1 wP-
+FoulBroodScore v1;depth=2;score=-8;move=wA1 wP-
+FoulBroodScore v2;kind=iteration;depth=2;score=-8;move=wA1 wP-
+FoulBroodScore v1;depth=3;score=63;move=wB2 wB1
+FoulBroodScore v2;kind=iteration;depth=3;score=63;move=wB2 wB1
+FoulBroodScore v1;depth=4;score=-25;move=wA1 /wQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-25;move=wA1 /wQ
+FoulBroodScore v1;depth=5;score=35;move=wB2 wB1
+FoulBroodScore v2;kind=iteration;depth=5;score=35;move=wB2 wB1
+FoulBroodScore v1;depth=6;score=-19;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=6;score=-19;move=wB2 /wB1
+FoulBroodScore v1;depth=7;score=24;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=7;score=24;move=wB2 /wB1
+FoulBroodScore v1;depth=8;score=4;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=8;score=4;move=wB2 /wB1
+FoulBroodScore v1;depth=9;score=42;move=wB2 /wB1
+FoulBroodScore v2;kind=iteration;depth=9;score=42;move=wB2 /wB1
+info depth 9 score 42 nodes 1580032 time_ms 1129 qnodes 603303
+FoulBroodScore v1;depth=9;score=42;move=wB2 /wB1
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=42;move=wB2 /wB1;evalmove=wB2 /wB1
+FoulBroodScore v1;depth=1;score=-43;move=wQ wM\
+FoulBroodScore v2;kind=iteration;depth=1;score=-43;move=wQ wM\
+FoulBroodScore v1;depth=2;score=-123;move=wQ wM\
+FoulBroodScore v2;kind=iteration;depth=2;score=-123;move=wQ wM\
+FoulBroodScore v1;depth=3;score=-42;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=3;score=-42;move=wQ /bB1
+FoulBroodScore v1;depth=4;score=-80;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=4;score=-80;move=wQ /bB1
+FoulBroodScore v1;depth=5;score=2;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=5;score=2;move=wQ /bB1
+FoulBroodScore v1;depth=6;score=-234;move=wQ \wB1
+FoulBroodScore v2;kind=iteration;depth=6;score=-234;move=wQ \wB1
+FoulBroodScore v1;depth=7;score=-124;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=7;score=-124;move=wQ /bB1
+FoulBroodScore v1;depth=8;score=-186;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=8;score=-186;move=wQ /bB1
+FoulBroodScore v1;depth=9;score=-149;move=wQ /bB1
+FoulBroodScore v2;kind=iteration;depth=9;score=-149;move=wQ /bB1
+FoulBroodScore v1;depth=10;score=-137;move=wQ \wB1
+FoulBroodScore v2;kind=iteration;depth=10;score=-137;move=wQ \wB1
+info depth 10 score -137 nodes 1210368 time_ms 1013 qnodes 372244
+FoulBroodScore v1;depth=10;score=-137;move=wQ \wB1
+FoulBroodScore v2;kind=final;status=complete;depth=10;score=-137;move=wQ \wB1;evalmove=wQ \wB1
+FoulBroodScore v1;depth=1;score=-430;move=wA2 /wB1
+FoulBroodScore v2;kind=iteration;depth=1;score=-430;move=wA2 /wB1
+FoulBroodScore v1;depth=2;score=-743;move=wA2 /wB2
+FoulBroodScore v2;kind=iteration;depth=2;score=-743;move=wA2 /wB2
+FoulBroodScore v1;depth=3;score=-693;move=wA2 /wB2
+FoulBroodScore v2;kind=iteration;depth=3;score=-693;move=wA2 /wB2
+FoulBroodScore v1;depth=4;score=-736;move=wA2 /wB2
+FoulBroodScore v2;kind=iteration;depth=4;score=-736;move=wA2 /wB2
+FoulBroodScore v1;depth=5;score=-661;move=wA2 /wB2
+FoulBroodScore v2;kind=iteration;depth=5;score=-661;move=wA2 /wB2
+FoulBroodScore v1;depth=6;score=-676;move=wS1 /wB2
+FoulBroodScore v2;kind=iteration;depth=6;score=-676;move=wS1 /wB2
+FoulBroodScore v1;depth=7;score=-952;move=wA2 /wB1
+FoulBroodScore v2;kind=iteration;depth=7;score=-952;move=wA2 /wB1
+info depth 7 score -952 nodes 2716672 time_ms 1973 qnodes 954388
+FoulBroodScore v1;depth=7;score=-952;move=wA2 /wB1
+FoulBroodScore v2;kind=final;status=complete;depth=7;score=-952;move=wA2 /wB1;evalmove=wA2 /wB1
+FoulBroodScore v1;depth=1;score=354;move=wB1 wA1/
+FoulBroodScore v2;kind=iteration;depth=1;score=354;move=wB1 wA1/
+FoulBroodScore v1;depth=2;score=146;move=wB1 wA1/
+FoulBroodScore v2;kind=iteration;depth=2;score=146;move=wB1 wA1/
+FoulBroodScore v1;depth=3;score=308;move=wM wA1/
+FoulBroodScore v2;kind=iteration;depth=3;score=308;move=wM wA1/
+FoulBroodScore v1;depth=4;score=282;move=wM wA1/
+FoulBroodScore v2;kind=iteration;depth=4;score=282;move=wM wA1/
+FoulBroodScore v1;depth=5;score=261;move=wM wA1-
+FoulBroodScore v2;kind=iteration;depth=5;score=261;move=wM wA1-
+FoulBroodScore v1;depth=6;score=227;move=wB1 wA1\
+FoulBroodScore v2;kind=iteration;depth=6;score=227;move=wB1 wA1\
+FoulBroodScore v1;depth=7;score=245;move=wB1 wA1/
+FoulBroodScore v2;kind=iteration;depth=7;score=245;move=wB1 wA1/
+FoulBroodScore v1;depth=8;score=199;move=wB1 wA1/
+FoulBroodScore v2;kind=iteration;depth=8;score=199;move=wB1 wA1/
+FoulBroodScore v1;depth=9;score=276;move=wB1 wA1/
+FoulBroodScore v2;kind=iteration;depth=9;score=276;move=wB1 wA1/
+info depth 9 score 276 nodes 1859584 time_ms 1415 qnodes 648522
+FoulBroodScore v1;depth=9;score=276;move=wB1 wA1/
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=276;move=wB1 wA1/;evalmove=wB1 wA1/
+FoulBroodScore v1;depth=1;score=853;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=1;score=853;move=wB1 bB1
+FoulBroodScore v1;depth=2;score=761;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=2;score=761;move=wB1 bB1
+FoulBroodScore v1;depth=3;score=817;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=3;score=817;move=wB1 bB1
+FoulBroodScore v1;depth=4;score=789;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=4;score=789;move=wB1 bB1
+FoulBroodScore v1;depth=5;score=736;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=5;score=736;move=wB1 bB1
+FoulBroodScore v1;depth=6;score=729;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=6;score=729;move=wB1 bB1
+FoulBroodScore v1;depth=7;score=666;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=7;score=666;move=wB1 bB1
+FoulBroodScore v1;depth=8;score=593;move=wB1 bB1
+FoulBroodScore v2;kind=iteration;depth=8;score=593;move=wB1 bB1
+FoulBroodScore v1;depth=9;score=649;move=wB2 wA1\
+FoulBroodScore v2;kind=iteration;depth=9;score=649;move=wB2 wA1\
+info depth 9 score 649 nodes 1432576 time_ms 1189 qnodes 448097
+FoulBroodScore v1;depth=9;score=649;move=wB2 wA1\
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=649;move=wB2 wA1\;evalmove=wB2 wA1\
+FoulBroodScore v1;depth=1;score=1008;move=wA3 wA1\
+FoulBroodScore v2;kind=iteration;depth=1;score=1008;move=wA3 wA1\
+FoulBroodScore v1;depth=2;score=499;move=wP /wQ
+FoulBroodScore v2;kind=iteration;depth=2;score=499;move=wP /wQ
+FoulBroodScore v1;depth=3;score=845;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=3;score=845;move=wA3 wA1-
+FoulBroodScore v1;depth=4;score=739;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=4;score=739;move=wA3 wA1-
+FoulBroodScore v1;depth=5;score=889;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=5;score=889;move=wA3 wA1-
+FoulBroodScore v1;depth=6;score=611;move=wP wA1\
+FoulBroodScore v2;kind=iteration;depth=6;score=611;move=wP wA1\
+FoulBroodScore v1;depth=7;score=798;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=7;score=798;move=wA3 wA1-
+FoulBroodScore v1;depth=8;score=836;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=8;score=836;move=wA3 wA1-
+FoulBroodScore v1;depth=9;score=741;move=wA3 wA1-
+FoulBroodScore v2;kind=iteration;depth=9;score=741;move=wA3 wA1-
+info depth 10 score 703 nodes 2003968 time_ms 1576 qnodes 650324
+FoulBroodScore v1;depth=10;score=703;move=wA3 wA1-
+FoulBroodScore v2;kind=final;status=complete;depth=10;score=703;move=wA3 wA1-;evalmove=wA3 wA1-
+FoulBroodScore v1;depth=1;score=1013;move=wG1 wP\
+FoulBroodScore v2;kind=iteration;depth=1;score=1013;move=wG1 wP\
+FoulBroodScore v1;depth=2;score=881;move=wG1 wP\
+FoulBroodScore v2;kind=iteration;depth=2;score=881;move=wG1 wP\
+FoulBroodScore v1;depth=3;score=934;move=wG1 \wB2
+FoulBroodScore v2;kind=iteration;depth=3;score=934;move=wG1 \wB2
+FoulBroodScore v1;depth=4;score=891;move=wG1 \wB2
+FoulBroodScore v2;kind=iteration;depth=4;score=891;move=wG1 \wB2
+FoulBroodScore v1;depth=5;score=1000;move=wG1 \wB2
+FoulBroodScore v2;kind=iteration;depth=5;score=1000;move=wG1 \wB2
+FoulBroodScore v1;depth=6;score=1020;move=wG1 \wB2
+FoulBroodScore v2;kind=iteration;depth=6;score=1020;move=wG1 \wB2
+FoulBroodScore v1;depth=7;score=1011;move=wG1 wP\
+FoulBroodScore v2;kind=iteration;depth=7;score=1011;move=wG1 wP\
+FoulBroodScore v1;depth=8;score=981;move=wG1 wA1-
+FoulBroodScore v2;kind=iteration;depth=8;score=981;move=wG1 wA1-
+info depth 8 score 981 nodes 2899968 time_ms 1695 qnodes 1226150
+FoulBroodScore v1;depth=8;score=981;move=wG1 wA1-
+FoulBroodScore v2;kind=final;status=complete;depth=8;score=981;move=wG1 wA1-;evalmove=wG1 wA1-

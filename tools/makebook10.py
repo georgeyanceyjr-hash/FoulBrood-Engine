@@ -24,11 +24,6 @@ class UHP:
         s.p.stdin.write(c + '\n'); s.p.stdin.flush(); return s.read()
 
 rows = [l.rstrip('\n').split('|') for l in open(posf) if l.strip() and not l.startswith('#')]
-import os
-# BOOK_KEEP=1: keep the base book's own move wherever it already covers a position (only fill its holes).
-KEEP = os.environ.get('BOOK_KEEP') == '1'
-basekeys = {l.split(' ', 1)[0] for l in open(v8) if l.strip() and not l.startswith('#')} if KEEP else set()
-kept_base = [0]
 todo = queue.Queue()
 for r in rows: todo.put(r)
 result = {}; lock = threading.Lock(); t0 = time.time()
@@ -42,9 +37,6 @@ def work():
             e.cmd('newgame Base+MLP')
             for m in [m for m in pre.split(';') if m]: e.cmd('play ' + m)
             k = e.cmd('key')[-1]; ks = [e.cmd('symkey %d' % t)[-1] for t in range(12)]
-            if KEEP and basekeys.intersection(ks):
-                with lock: kept_base[0] += 1
-                continue
             mv = e.cmd('bestmove time 00:%02d:%02d' % (sec // 60, sec % 60))[-1]
             if mv and not mv.lower().startswith('err'):
                 with lock:
@@ -66,4 +58,4 @@ for l in open(v8):
     lines.append(l.rstrip('\n')); kept += 1
 for k, ks, mv in result.values(): lines.append('%s 1000 %s' % (k, mv))
 open(out, 'w').write('\n'.join(lines) + '\n')
-print('kept the base move at %d positions' % kept_base[0]); print('book v10: %d new engine positions, %d base lines kept, %d replaced, %d lines' % (len(result), kept, replaced, len(lines) - 1))
+print('book v10: %d new engine positions, %d base lines kept, %d replaced, %d lines' % (len(result), kept, replaced, len(lines) - 1))

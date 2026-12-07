@@ -1,0 +1,15 @@
+# 3+3 run, 128 games (user 17:23: longer game conditions); rerun 16:33 after the whole-seconds fix; 6 Dec 12:10 (user: "a nokamute test with 1+2 timing and no random openings ... a real game condition test"): the installed
+# FoulBrood (book on) v Nokamute, both on a real 1+2 clock (each move from the clock: left/20 + 80 % of the increment;
+# running out of time loses), no forced or random opening moves; Nokamute varies its own openings (its RandomOpening
+# option). 128 games (user 16:26: run this before the finish line), both colours, 1 thread each.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+TAG=real33-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_CLOCK=180+3 MATCH_NOOPEN=1 MATCH_RANDOMOPEN_B=1 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt \
+    python3 -u tools/match.py $IB "$NK" 16 2 Base+MLP $((s*1049+1790000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+OPEN=$(cat results/games-$TAG-*.txt 2>/dev/null | awk '{split($0,a,";"); print a[2]" "a[3]}' | sort -u | wc -l | tr -d ' ')
+echo "$(date +%H:%M) REAL GAME (3+3 clock, no forced openings) v Nokamute: $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; c=($0~/as White/)?"W":"B"; if($0~/Draw/){d++;dd[c]++} else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)){w++;ww[c]++} else {l++;ll[c]++}} END{printf "%d games: %d won, %d drawn, %d lost (as White %d-%d-%d, as Black %d-%d-%d)", n,w,d,l,ww["W"],dd["W"],ll["W"],ww["B"],dd["B"],ll["B"]}'); $OPEN different first two moves" | tee -a $LOG
+exit 0

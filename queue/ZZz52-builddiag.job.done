@@ -1,0 +1,9 @@
+# 6 Dec 10:15: why the extension build keeps coming out without the new code: build verbosely and record.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+O=results/builddiag.txt; : > $O
+cp -p src/search.rs results/search.rs.diag-orig; cp tools/search_ext.rs src/search.rs; touch src/search.rs
+{ echo "src has TR_EXTT: $(grep -c TR_EXTT src/search.rs)"; which cargo rustc; cargo --version; rustc --version; pwd; ls -la src; } >> $O 2>&1
+cargo build --release -v >> $O 2>&1
+{ echo "binary has TR_EXTT: $(grep -c TR_EXTT target/release/thoraxrex)"; ls -la target/release/thoraxrex; } >> $O 2>&1
+cp -p results/search.rs.diag-orig src/search.rs
+exit 0

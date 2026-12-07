@@ -1,0 +1,32 @@
+# 4 Dec 00:10: next round of depth-7 self-play with the newly installed q29 net (the learning curve showed more data
+# still helps: val 0.0466 / 0.0434 / 0.0406 at 25/50/100 %). Same non-stop workers and guards; 16,000 more games (sp19c).
+[ -f queue/NO-TESTS ] && mv queue/NO-TESTS queue/NO-TESTS.lifted6
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+X=test/ac/thoraxrex; D=data/pp; G=results/datagen; LOG=results/bignet.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $X ] && [ -s $NET ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_ACCEL TR_STARTS
+total(){ cat $G/sp19c-*.jsonl 2>/dev/null | wc -l | tr -d ' '; }
+worker(){ local w=$1 kind=$2 m=0 bad=0 F S
+  while [ "$(total)" -lt 16000 ] && [ ! -f queue/NO-TESTS ]; do
+    m=$((m+1)); F=$G/sp19c-$(date +%m%d-%H%M%S)h-$kind$w-$m.jsonl; S=$(( w*310049 + m*8111 + $(date +%s) % 1000000007 ))
+    if [ $kind = l ]; then TR_STARTS=$PWD/tools/loss-games.jsonl TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $S $F > /dev/null 2>&1
+    else TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $S $F > /dev/null 2>&1; fi
+    if [ -s $F ]; then bad=0; else bad=$((bad+1)); [ $bad -ge 2 ] && { echo "$(date +%H:%M) sp19c worker $kind$w made no games twice, stopping it" | tee -a $LOG; return; }; fi
+  done; }
+P=(); for w in 1 2 3 4; do worker $w r & P+=($!); worker $w l & P+=($!); done
+( while kill -0 ${P[1]} 2>/dev/null || kill -0 ${P[-1]} 2>/dev/null; do sleep 900; echo "$(date +%H:%M) sp19c nonstop: $(total) games" | tee -a $LOG; done ) & MON=$!
+wait "${P[@]}"; kill $MON 2>/dev/null
+N=$(total); echo "$(date +%H:%M) sp19c nonstop done: $N games" | tee -a $LOG
+if [ "$N" -lt 16000 ] && [ ! -f queue/NO-TESTS ]; then
+  for j in queue/ZZz41-none.job; do [ -f $j ] && mv $j $j.held; done
+  echo "$(date +%H:%M) sp19c ended short at $N games: ZZz38/39 held back" | tee -a $LOG; exit 1
+fi
+cat $G/sp19c-*.jsonl > $G/sp19c_train.jsonl
+P2=$(( (N + 7) / 8 )); rm -f $G/sp19c_part_*; split -l $P2 $G/sp19c_train.jsonl $G/sp19c_part_; PIDS=()
+for f in $G/sp19c_part_*; do ./$X dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat $G/sp19c_part_*.csv > $D/sp19c_train.csv.new && rm -f $G/sp19c_part_*
+[ -s $D/sp19c_train.csv.new ] && mv $D/sp19c_train.csv.new $D/sp19c_train.csv
+echo "$(date +%H:%M) rows: sp19c $(wc -l < $D/sp19c_train.csv 2>/dev/null || echo 0) from $N games (depth 7)" | tee -a $LOG
+exit 0

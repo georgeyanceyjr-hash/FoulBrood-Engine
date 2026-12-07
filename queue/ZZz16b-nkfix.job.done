@@ -1,0 +1,14 @@
+# Nokamute 1.0.3 test fix (user asked): its search sometimes returns no move in long repetition loops and it panicked
+# (player.rs:168 unwrap). The patched copy plays a legal move instead. Build, check it survives the crash position,
+# then replace the installed Nokamute (old one kept as nokamute.orig).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/tonight.log; W=build/nokamute-fix; NK=$HOME/Documents/Codex/FoulBroodData/Engines/Nokamute
+mkdir -p build && rm -rf $W && mkdir -p $W && tar xzf tools/nokamute-1.0.3-fix.tgz -C $W || { echo "nokamute fix: unpack failed" | tee -a $LOG; exit 0; }
+( cd $W/nokamute && cargo build --release -q ) > results/nk-build.log 2>&1 || { echo "nokamute fix: build failed (results/nk-build.log), old Nokamute kept" | tee -a $LOG; exit 0; }
+OUT=$($W/nokamute/target/release/nokamute < tools/nk-crash-test.txt 2>&1 | tail -3)
+echo "$OUT" | grep -q panicked && { echo "nokamute fix: still panics, old Nokamute kept" | tee -a $LOG; exit 0; }
+echo "$OUT" | grep -q '^ok' || { echo "nokamute fix: no answer, old Nokamute kept" | tee -a $LOG; exit 0; }
+[ -f $NK/nokamute.orig ] || cp -p $NK/nokamute $NK/nokamute.orig
+cp $W/nokamute/target/release/nokamute $NK/nokamute.new && chmod 755 $NK/nokamute.new && mv -f $NK/nokamute.new $NK/nokamute
+echo "$(date +%H:%M) nokamute fix installed (crash position now answered: $(echo "$OUT" | head -1))" | tee -a $LOG
+exit 0

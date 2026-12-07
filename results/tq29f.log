@@ -1,0 +1,4 @@
+loaded 1700925 rows, 408 inputs in 36s, device mps
+val loss init 0.05039
+epoch 0 train 0.04009 val 0.05293 37s
+stopped after the first epoch: not learning (val 0.05293480786380437 from 0.05038776263269297); no net written

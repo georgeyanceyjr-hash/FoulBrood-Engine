@@ -1,0 +1,37 @@
+# Confirmation for the better of q23L / q23s (the usual rule): if its first 200 games against the installed net
+# scored 52.5 % or more, play 200 more with new openings; install the net only if the 400 combined reach 55 %.
+# Install = the net file only (engine program and policy unchanged), old net backed up first.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+B=h2h/v220
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt
+[ -x $B/thoraxrex ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER
+export TR_BOOK=none
+P4=$PWD/tools/policy_v4.txt
+LOG=results/q23-install.log
+score() { # newest 8-run tag for net $1 -> "points games"
+  T=$(ls -t results/par-$1-inst-1129-*-1.log 2>/dev/null | head -1 | sed -E "s|.*-inst-(1129-[0-9]+)-1.log|\1|")
+  [ -n "$T" ] || { echo "0 0"; return; }
+  cat results/par-$1-inst-$T-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'
+}
+read PL NL <<< "$(score q23L)"; read PS NS <<< "$(score q23s)"
+echo "$(date) first runs: q23L $PL/$NL, q23s $PS/$NS" | tee -a $LOG
+N=q23L; P=$PL; G=$NL
+awk -v a=$PS -v b=$NS -v c=$PL -v d=$NL 'BEGIN{exit !(b>=150 && a/b > c/(d?d:1))}' && { N=q23s; P=$PS; G=$NS; }
+awk -v p=$P -v g=$G 'BEGIN{exit !(g>=150 && p/g>=0.525)}' || { echo "$N: first run below 52.5 % (or too few games), not confirmed, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && { echo "tests on hold, nothing installed" | tee -a $LOG; exit 0; }
+TAG=$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_NET=$PWD/tools/net_$N.txt TR_POLICY=$P4 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLICY=$P4,TR_NET=$NET" MATCH_GAMES=results/games-${N}c-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$PWD/$B/thoraxrex" 25 1 Base+MLP $((s*457+510000)) > results/par-${N}c-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+read P2 G2 <<< "$(cat results/par-${N}c-inst-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}')"
+echo "$(date) $N confirmation: $P2/$G2; combined $(awk -v a=$P -v b=$P2 'BEGIN{print a+b}')/$(($G+$G2))" | tee -a $LOG
+awk -v a=$P -v b=$P2 -v g=$(($G+$G2)) 'BEGIN{exit !(g>=300 && (a+b)/g>=0.55)}' || { echo "$N: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+mkdir -p $E/backup-net-q22 && cp -p $NET $E/backup-net-q22/thoraxrex-net.txt
+for D in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$D ] || continue; cp tools/net_$N.txt $E/$D/thoraxrex-net.txt.new && mv -f $E/$D/thoraxrex-net.txt.new $E/$D/thoraxrex-net.txt; done
+echo "$(date) installed net $N (old net in $E/backup-net-q22)" | tee -a $LOG
+md5sum tools/net_$N.txt $E/*/thoraxrex-net.txt | tee -a $LOG
+exit 0

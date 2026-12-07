@@ -1,0 +1,12 @@
+16:40 nkopen-1130-1519: 11 of 588 not won (installed engine with book, every opening, 2 s)
+18:05 book12:        0 positions from the 11 games
+book v10: 0 new engine positions, 2613 base lines kept, 0 replaced, 2613 lines
+18:39 book12 v installed book: 91.5/188
+book12: below 50 %, not installed
+18:40 book12:      154 positions from the 11 games
+book v10: 154 new engine positions, 2602 base lines kept, 11 replaced, 2756 lines
+19:28 book12 v installed book: 101.5/192
+19:28 installed book12 (old book: thoraxrex-book-before-v12.txt)
+20:54 nkopen-1130-1928: 13 of 588 not won (book12 installed, every opening, 2 s)
+01:39 nkreal: 8 performance cores, 2 games at once, 4 threads each side
+06:30 nkreal-1201-0139: 13 of 588 not won (4 threads each side, every opening, book on, 2 s)

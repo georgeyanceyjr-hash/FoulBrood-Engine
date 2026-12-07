@@ -1,0 +1,40 @@
+09:52 q26a: val loss init 0.14503 best epoch 7 val 0.08197  written
+09:52 q26b: val loss init 0.17732 best epoch 9 val 0.11395  written
+10:19 q26a v installed q23s: 97.5/192
+10:50 q26b v installed q23s: 107.5/192
+11:22 q26b confirmation: 97/192; combined 204.5/384
+q26b: below 55 % combined, nothing installed
+11:37 deep:       36 points
+11:53 tsuite base:       36
+11:53 tsuite base2:       36
+11:53 tsuite ext4:       36
+11:53 tsuite ext4pv:       36
+11:53 tsuite qlmr4:       36
+11:53 tsuite qlmr3:       36
+11:53 tsuite dang4:       36
+11:54 tsuite dang3:       36
+11:54 tsuite qdef:       36
+11:54 tsuite contact:       36
+11:54 tsuite lmrb25:       36
+11:54 tsuite lmrb12:       36
+11:54 tsuite lmp8:       36
+11:54 tsuite lmp16:       36
+11:54 tsuite nonull:       36
+11:55 tsuite norfp:       36
+11:57 tsuite base3:       36
+11:57 tsuite cord3:       36
+11:57 tsuite cord4:       36
+11:57 tsuite cord6:       36
+11:57 tsuite cordoff:       36
+11:57 tsuite pold6:       36
+11:58 tsuite cord4pold6:       36
+11:58 tsuite cordoffpold6:       36
+12:00 tsuite cord3:       36
+12:00 tsuite cord4:       36
+12:00 tsuite cordoff:       36
+12:00 tsuite pold5:       36
+12:01 tsuite pold6b:       36
+12:01 tsuite pold8:       36
+12:01 tsuite pold99:       36
+12:01 tsuite cord4pold6:       36
+12:01 tsuite cordoffpold6:       36

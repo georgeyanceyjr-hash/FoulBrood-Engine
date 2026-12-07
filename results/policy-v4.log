@@ -1,0 +1,31 @@
+14096 games, 15590 sides kept
+policydump: 14096 games, 431788 positions
+  431788 data/pol_dump4.txt
+Traceback (most recent call last):
+  File "/Users/georgeyancey/Documents/Codex/ThoraxRex/tools/policy_train.py", line 10, in <module>
+    import torch, torch.nn as nn, torch.nn.functional as F
+ModuleNotFoundError: No module named 'torch'
+
+thread 'main' (18041726) panicked at src/policy.rs:525:30:
+load weights
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+loaded 431788 positions in 45s, device mps
+params 323185, train 397245, val 34543
+epoch 1: train loss 1772530.495  val loss 2.573  top1 0.272  top3 0.528  (87s)
+epoch 2: train loss 1776710.790  val loss 2.390  top1 0.312  top3 0.579  (66s)
+epoch 3: train loss 1779701.596  val loss 2.318  top1 0.326  top3 0.594  (65s)
+epoch 4: train loss 1762438.924  val loss 2.278  top1 0.334  top3 0.601  (65s)
+epoch 5: train loss 1773087.237  val loss 2.252  top1 0.339  top3 0.611  (65s)
+epoch 6: train loss 1778065.736  val loss 2.212  top1 0.347  top3 0.623  (65s)
+epoch 7: train loss 1766969.445  val loss 2.197  top1 0.348  top3 0.623  (64s)
+epoch 8: train loss 1765693.146  val loss 2.168  top1 0.355  top3 0.629  (64s)
+epoch 9: train loss 1782190.008  val loss 2.151  top1 0.359  top3 0.636  (65s)
+epoch 10: train loss 1772883.151  val loss 2.142  top1 0.361  top3 0.636  (64s)
+epoch 11: train loss 1764615.976  val loss 2.127  top1 0.365  top3 0.640  (64s)
+epoch 12: train loss 1767465.690  val loss 2.123  top1 0.366  top3 0.642  (64s)
+epoch 13: train loss 1786328.644  val loss 2.117  top1 0.367  top3 0.644  (64s)
+epoch 14: train loss 1774712.810  val loss 2.117  top1 0.367  top3 0.643  (64s)
+keeping epoch 13 val loss 2.117
+REF -46.7109 -46.2343 -45.2457 -46.7662 -45.8979 -42.9193 -42.8630
+saved tools/policy_v4.txt
+RUST -46.7109 -46.2342 -45.2456 -46.7662 -45.8979 -42.9192 -42.8629

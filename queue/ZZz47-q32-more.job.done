@@ -1,0 +1,15 @@
+# 5 Dec 21:25: q32 (distilled from q31) scored 210/384 (54.7 %) v the installed net, just under the 55 % bar. 600 more
+# games (3 rounds of 200, new seeds) so the user can decide on ~984 games in the morning. Nothing is installed here.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/bignet.log
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NB=$E/ThoraxRex-NoBook; NET=$E/ThoraxRex/thoraxrex-net.txt; X=test/ac/thoraxrex
+export TR_BOOK=none
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( TR_NET=$PWD/tools/net_$1.txt MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_NET=$NET" MATCH_GAMES=results/games-$1-inst-$2-$s.txt \
+      python3 -u tools/match.py $X "$NB/thoraxrex" 25 1 Base+MLP $((s*479+$3)) > results/par-$1-inst-$2-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+[ -s tools/net_q32.txt ] || { echo "q32 more: net missing" | tee -a $LOG; exit 1; }
+TP=210; TG=384
+for k in 1 2 3; do [ -f queue/NO-TESTS ] && exit 0; T=m$k-$(date +%m%d-%H%M); run q32 $T $((1600000+k*7000)); read P G <<< "$(pts results/par-q32-inst-$T-*.log)"
+  TP=$(awk -v a=$TP -v b=$P "BEGIN{print a+b}"); TG=$((TG+G)); echo "$(date +%H:%M) q32 more round $k: $P/$G; all q32 v installed: $TP/$TG ($(awk -v a=$TP -v b=$TG "BEGIN{printf \"%.1f\", 100*a/b}") %)" | tee -a $LOG; done
+exit 0

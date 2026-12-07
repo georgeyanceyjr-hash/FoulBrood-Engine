@@ -1,0 +1,10 @@
+id FoulBrood
+Mosquito;Ladybug;Pillbug;FoulBroodSetup
+ok
+id FoulBrood
+Mosquito;Ladybug;Pillbug;FoulBroodSetup
+ok
+Base+MLP~0~2~wS1:0:0:0,bG1:-1:0:0~;InProgress;White[2]
+ok
+wQ wS1-;wS2 wS1-;wB1 wS1-;wG1 wS1-;wA1 wS1-;wM wS1-;wL wS1-;wP wS1-;wQ wS1/;wS2 wS1/;wB1 wS1/;wG1 wS1/;wA1 wS1/;wM wS1/;wL wS1/;wP wS1/;wQ wS1\;wS2 wS1\;wB1 wS1\;wG1 wS1\;wA1 wS1\;wM wS1\;wL wS1\;wP wS1\
+ok

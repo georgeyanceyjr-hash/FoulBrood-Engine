@@ -1,0 +1,20 @@
+loaded 3768371 rows, 408 inputs in 73s, device mps (2 blocks)
+val loss init 0.11094
+epoch 0 train 0.05686 val 0.06357 77s
+epoch 1 train 0.0509 val 0.05713 81s
+epoch 2 train 0.0494 val 0.0558 84s
+epoch 3 train 0.04832 val 0.05485 87s
+epoch 4 train 0.04812 val 0.05433 90s
+epoch 5 train 0.04761 val 0.05648 93s
+epoch 6 train 0.04744 val 0.05496 97s
+epoch 7 train 0.047 val 0.05384 100s
+epoch 8 train 0.04689 val 0.05494 103s
+epoch 9 train 0.04689 val 0.05545 106s
+epoch 10 train 0.04646 val 0.05538 109s
+epoch 11 train 0.04646 val 0.05621 113s
+epoch 12 train 0.04639 val 0.05555 116s
+epoch 13 train 0.04632 val 0.05581 119s
+epoch 14 train 0.04626 val 0.05595 122s
+epoch 15 train 0.04626 val 0.05588 126s
+best epoch 7 val 0.05384
+wrote tools/net_q25f.txt

@@ -1,0 +1,33 @@
+# 6 Dec 12:05 (user: "let's do 2 and then 3"): blunder-focused self-play. 1,500 depth-7 games with the installed net (q32),
+# each starting on the way into one of the 59 collapses from the blunder hunt (cut 4 moves after the collapse; the 46
+# clear missed-move games x5). Same workers and guards as ZZz45; rows to data/pp/sp21_train.csv.
+[ -f queue/NO-TESTS ] && mv queue/NO-TESTS queue/NO-TESTS.lifted10
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+X=test/ac/thoraxrex; D=data/pp; G=results/datagen; LOG=results/bignet.log; GOAL=1500
+E=$HOME/Documents/Codex/FoulBroodData/Engines; NET=$E/ThoraxRex/thoraxrex-net.txt; ST=$PWD/tools/blunder-starts.jsonl
+[ -x $X ] && [ -s $NET ] || exit 1
+python3 tools/make_blunder_starts.py results/blunders.json $ST | tee -a $LOG; [ -s $ST ] || { echo "sp21: no start positions" | tee -a $LOG; exit 1; }
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD TR_PCACHE TR_ACCEL TR_STARTS
+total(){ cat $G/sp21-*.jsonl 2>/dev/null | wc -l | tr -d ' '; }
+worker(){ local w=$1 m=0 bad=0 F S
+  while [ "$(total)" -lt $GOAL ] && [ ! -f queue/NO-TESTS ]; do
+    m=$((m+1)); F=$G/sp21-$(date +%m%d-%H%M%S)h-o$w-$m.jsonl; S=$(( w*310049 + m*8111 + $(date +%s) % 1000000007 ))
+    TR_STARTS=$ST TR_BOOK=none TR_POLICY=none TR_NET=$NET ./$X datagen 10 7 $S $F > /dev/null 2>&1
+    if [ -s $F ]; then bad=0; else bad=$((bad+1)); [ $bad -ge 2 ] && { echo "$(date +%H:%M) sp21 worker o$w made no games twice, stopping it" | tee -a $LOG; return; }; fi
+  done; }
+P=(); for w in 1 2 3 4 5 6 7 8; do worker $w & P+=($!); done
+( while kill -0 ${P[1]} 2>/dev/null || kill -0 ${P[-1]} 2>/dev/null; do sleep 900; echo "$(date +%H:%M) sp21 odd: $(total) games" | tee -a $LOG; done ) & MON=$!
+wait "${P[@]}"; kill $MON 2>/dev/null
+N=$(total); echo "$(date +%H:%M) sp21 odd done: $N games" | tee -a $LOG
+if [ "$N" -lt $GOAL ] && [ ! -f queue/NO-TESTS ]; then
+  [ -f queue/ZZz58-q34.job ] && mv queue/ZZz58-q34.job queue/ZZz58-q34.job.held
+  echo "$(date +%H:%M) sp21 ended short at $N games: ZZz58 held back" | tee -a $LOG; exit 1
+fi
+cat $G/sp21-*.jsonl > $G/sp21_train.jsonl
+P2=$(( (N + 7) / 8 )); rm -f $G/sp21_part_*; split -l $P2 $G/sp21_train.jsonl $G/sp21_part_; PIDS=()
+for f in $G/sp21_part_*; do ./$X dumpfeat $f $f.csv extra > /dev/null 2>&1 & PIDS+=($!); done
+wait "${PIDS[@]}"
+cat $G/sp21_part_*.csv > $D/sp21_train.csv.new && rm -f $G/sp21_part_*
+[ -s $D/sp21_train.csv.new ] && mv $D/sp21_train.csv.new $D/sp21_train.csv
+echo "$(date +%H:%M) rows: sp21 $(wc -l < $D/sp21_train.csv 2>/dev/null || echo 0) from $N games (depth 7, blunder starts)" | tee -a $LOG
+exit 0

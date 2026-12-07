@@ -1,0 +1,40 @@
+# 7 Dec 04:45 (user: "ok start this"): draw score that follows the position. When clearly ahead a repetition is worth
+# less (so it plays on instead of shuffling, as in the won Hammerhead games), when clearly behind it is worth more.
+# Built on the repetition fix (board_rep.rs). Tests, same binary, TR_DYNC=0 turns it off for the opponent:
+#  1) conversion: 87 positions from HotFrass's hivegame.com games where it was clearly winning, each played both ways;
+#  2) no-harm: 96 ordinary games. Both at a real 1+2 clock, 6 at a time (the bot is online).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+grep -q "repfix installed" $LOG || { echo "$(date +%H:%M) dyn: the repetition fix is not installed, nothing tested" | tee -a $LOG; exit 0; }
+cp -p src/search.rs results/search.rs.pre-dyn
+cp tools/search_dyn.rs src/search.rs && touch src/search.rs
+cargo build --release --target-dir target-dyn 2>&1 | tail -1 > results/dyn-build.txt
+cp -p results/search.rs.pre-dyn src/search.rs
+mkdir -p test/dyn && cp target-dyn/release/thoraxrex test/dyn/ && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt test/dyn/
+echo "$(date +%H:%M) dyn build: $(tr -d '\n' < results/dyn-build.txt)" | tee -a $LOG
+X=test/dyn/thoraxrex
+score(){ cat results/par-$1-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d %d %d %d", n,w,d,l}'; }
+TAG=dynconv-$(date +%m%d-%H%M); PIDS=()
+for s in 0 1 2 3 4 5; do
+  ( MATCH_CLOCK=60+2 MATCH_STARTS=tools/conv_starts.txt MATCH_STARTOFF=$((s*15)) MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_DYNC=0" MATCH_GAMES=results/games-$TAG-$s.txt \
+    TR_BOOK=none python3 -u tools/match.py $X $X $([ $s = 5 ] && echo 24 || echo 30) 2 Base+MLP $((s*1201+2290000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+set -- $(score $TAG); CN=$1; CW=$2; CD=$3; CL=$4
+echo "$(date +%H:%M) dyn conversion (won positions, both ways, 1+2): $CN games, $CW won, $CD drawn, $CL lost" | tee -a $LOG
+TAG=dyngen-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6; do
+  ( MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_DYNC=0" MATCH_GAMES=results/games-$TAG-$s.txt \
+    TR_BOOK=none python3 -u tools/match.py $X $X 16 2 Base+MLP $((s*1301+2390000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+set -- $(score $TAG); GN=$1; GW=$2; GD=$3; GL=$4
+echo "$(date +%H:%M) dyn v without (ordinary games, 1+2): $GN games, $GW won, $GD drawn, $GL lost" | tee -a $LOG
+if [ "$CN" -ge 120 ] && [ "$GN" -ge 80 ] && [ $((2*CW+CD)) -ge $((CN*104/100)) ] && [ $((2*GW+GD)) -ge $((GN*94/100)) ]; then
+  BK=$E/backup-pre-dyn; mkdir -p $BK && cp -p $E/ThoraxRex/thoraxrex $BK/thoraxrex
+  for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $X $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+  cp tools/search_dyn.rs src/search.rs
+  echo "$(date +%H:%M) dyn installed (old engine in Engines/backup-pre-dyn)" | tee -a $LOG
+else
+  echo "$(date +%H:%M) dyn NOT installed (needs 52 % on the won positions and 47 % in ordinary games)" | tee -a $LOG
+fi
+exit 0

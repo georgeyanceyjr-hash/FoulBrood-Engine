@@ -1,0 +1,14 @@
+rows 1430758 inputs 114 val loss init 0.16771939396858215
+epoch 0 train 0.05762 val 0.05929
+epoch 1 train 0.05715 val 0.05893
+epoch 2 train 0.05771 val 0.05908
+epoch 3 train 0.05597 val 0.05858
+epoch 4 train 0.05604 val 0.05859
+epoch 5 train 0.05547 val 0.05825
+epoch 6 train 0.05532 val 0.0582
+epoch 7 train 0.05625 val 0.05901
+epoch 8 train 0.05513 val 0.05811
+epoch 9 train 0.05493 val 0.0582
+epoch 10 train 0.05488 val 0.05816
+epoch 11 train 0.05539 val 0.05845
+wrote tools/net22.txt

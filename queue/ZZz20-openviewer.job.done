@@ -1,0 +1,3 @@
+# Morning: start the FoulBrood viewer so HotFrass can go online.
+open /Applications/FoulBrood.app && echo "$(date +%H:%M) viewer opened" >> results/tonight.log
+exit 0

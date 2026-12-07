@@ -1,0 +1,21 @@
+teacher tools/net_q31.txt (128/64) scored 9355018 rows, weight 0.5, 190s
+loaded 9355018 rows, 408 inputs in 223s, device mps (4 blocks)
+val loss init 0.08176
+epoch 0 train 0.01613 val 0.01857 647s
+epoch 1 train 0.01311 val 0.01534 1081s
+epoch 2 train 0.01237 val 0.01475 1515s
+epoch 3 train 0.01228 val 0.01469 1948s
+epoch 4 train 0.01199 val 0.01441 2382s
+epoch 5 train 0.01183 val 0.01421 2816s
+epoch 6 train 0.01182 val 0.01458 3250s
+epoch 7 train 0.01171 val 0.01449 3684s
+epoch 8 train 0.01171 val 0.01454 4117s
+epoch 9 train 0.01164 val 0.01431 4549s
+epoch 10 train 0.01156 val 0.01436 4983s
+epoch 11 train 0.01153 val 0.0142 5416s
+epoch 12 train 0.01148 val 0.01436 5849s
+epoch 13 train 0.01142 val 0.01423 6283s
+epoch 14 train 0.01144 val 0.01425 6716s
+epoch 15 train 0.01142 val 0.01425 7149s
+best epoch 11 val 0.0142
+wrote tools/net_q34.txt

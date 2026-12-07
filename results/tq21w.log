@@ -1,0 +1,20 @@
+loaded 4049110 rows, 408 inputs in 82s, device mps
+val loss init 0.11279
+epoch 0 train 0.05591 val 0.05582 84s
+epoch 1 train 0.05185 val 0.05196 85s
+epoch 2 train 0.05051 val 0.05115 86s
+epoch 3 train 0.04971 val 0.05062 87s
+epoch 4 train 0.04917 val 0.05065 87s
+epoch 5 train 0.04881 val 0.05156 88s
+epoch 6 train 0.04874 val 0.05145 89s
+epoch 7 train 0.04805 val 0.05134 90s
+epoch 8 train 0.04776 val 0.05101 91s
+epoch 9 train 0.04747 val 0.05095 92s
+epoch 10 train 0.04741 val 0.05116 92s
+epoch 11 train 0.04722 val 0.05172 93s
+epoch 12 train 0.047 val 0.05154 94s
+epoch 13 train 0.04686 val 0.05153 95s
+epoch 14 train 0.04689 val 0.05156 96s
+epoch 15 train 0.04688 val 0.05153 97s
+best epoch 3 val 0.05062
+wrote tools/net_q21w.txt

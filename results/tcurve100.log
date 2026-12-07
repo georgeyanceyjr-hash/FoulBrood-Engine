@@ -1,0 +1,20 @@
+loaded 1390621 rows, 408 inputs in 28s, device mps
+val loss init 0.11523
+epoch 0 train 0.05545 val 0.05631 29s
+epoch 1 train 0.04452 val 0.04567 29s
+epoch 2 train 0.04022 val 0.04219 29s
+epoch 3 train 0.0384 val 0.04149 30s
+epoch 4 train 0.03724 val 0.04129 30s
+epoch 5 train 0.03624 val 0.04078 30s
+epoch 6 train 0.03567 val 0.0408 31s
+epoch 7 train 0.03516 val 0.04057 31s
+epoch 8 train 0.03494 val 0.04091 31s
+epoch 9 train 0.03436 val 0.0408 31s
+epoch 10 train 0.03424 val 0.04074 32s
+epoch 11 train 0.03395 val 0.04071 32s
+epoch 12 train 0.03378 val 0.04068 32s
+epoch 13 train 0.03367 val 0.04065 33s
+epoch 14 train 0.03361 val 0.0406 33s
+epoch 15 train 0.0336 val 0.04061 33s
+best epoch 7 val 0.04057
+wrote tools/net_curve100.txt

@@ -1,0 +1,10 @@
+rows 774680 inputs 114 val loss init 0.17326559126377106
+epoch 0 train 0.05439 val 0.05538
+epoch 1 train 0.05285 val 0.05391
+epoch 2 train 0.05209 val 0.0535
+epoch 3 train 0.05173 val 0.05308
+epoch 4 train 0.05134 val 0.0532
+epoch 5 train 0.05095 val 0.0529
+epoch 6 train 0.05058 val 0.05284
+epoch 7 train 0.05044 val 0.05268
+wrote tools/net_r14.txt

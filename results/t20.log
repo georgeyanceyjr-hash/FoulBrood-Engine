@@ -1,0 +1,14 @@
+rows 1058521 inputs 114 val loss init 0.16869661211967468
+epoch 0 train 0.05861 val 0.06118
+epoch 1 train 0.05762 val 0.06056
+epoch 2 train 0.05632 val 0.0596
+epoch 3 train 0.05612 val 0.05947
+epoch 4 train 0.05612 val 0.05963
+epoch 5 train 0.05588 val 0.0594
+epoch 6 train 0.05551 val 0.05911
+epoch 7 train 0.05571 val 0.0593
+epoch 8 train 0.05553 val 0.06002
+epoch 9 train 0.05518 val 0.05961
+epoch 10 train 0.0552 val 0.05955
+epoch 11 train 0.05484 val 0.05959
+wrote tools/net20.txt

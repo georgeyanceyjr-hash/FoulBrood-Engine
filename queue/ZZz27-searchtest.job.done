@@ -1,0 +1,42 @@
+# 30 Nov, path A step 1: the turning-point suite (ZZz24-26) showed the policy net at depth 4 and the
+# one-ply child evals at depth 2-3 cost the search depth. A = policy from depth 6 + child evals from depth 4,
+# B = policy from depth 6 only. Same binary both sides (test/sx, built by ZZz24-26; off = installed behaviour).
+# Rules: 200 games at 1 s v installed settings; best >= 52.5 % -> 200 more; >= 55 % over 400 -> install
+# (new binary with the new defaults, old one backed up), then 200 games v Nokamute at 2 s; > 12 not won -> put back.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOG=results/search.log; E=$HOME/Documents/Codex/FoulBroodData/Engines; X=$PWD/test/sx/thoraxrex
+[ -x $X ] || exit 1
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_SOFT TR_TM TR_CAUTION TR_EXT4 TR_QDEF TR_DANGER TR_CORD
+mkdir -p results/err; export TR_BOOK=none
+pts() { cat "$@" 2>/dev/null | awk '/^game [0-9]+:/{n++; if($0~/Draw/)p+=0.5; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))p++} END{print p+0, n+0}'; }
+envof() { case $1 in A) echo "TR_POLD=6 TR_CORD=4";; B) echo "TR_POLD=6";; esac; }
+run() { local PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+    ( env $(envof $1) MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-s$1-$2-$s.txt \
+      python3 -u tools/match.py $X "$X" 25 1 Base+MLP $((s*479+$3)) > results/par-s$1-$2-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"; }
+BEST=; BP=0; BG=0
+for N in A B; do
+  [ -f queue/NO-TESTS ] && exit 0
+  T=$(date +%m%d-%H%M); run $N $T 810000; read P G <<< "$(pts results/par-s$N-$T-*.log)"
+  echo "$(date +%H:%M) search $N ($(envof $N)) v installed settings: $P/$G" | tee -a $LOG
+  if [ "$G" -ge 150 ] && awk -v p=$P -v g=$G -v bp=$BP -v bg=$BG 'BEGIN{exit !(bg==0 || p/g > bp/bg)}'; then BEST=$N; BP=$P; BG=$G; fi
+  sleep 20
+done
+[ -n "$BEST" ] && awk -v p=$BP -v g=$BG 'BEGIN{exit !(p/g>=0.525)}' || { echo "no search setting reached 52.5 %, nothing installed" | tee -a $LOG; exit 0; }
+[ -f queue/NO-TESTS ] && exit 0
+T=$(date +%m%d-%H%M); run $BEST c$T 840000; read P2 G2 <<< "$(pts results/par-s$BEST-c$T-*.log)"
+TOT=$(awk -v a=$BP -v b=$P2 'BEGIN{print a+b}'); GT=$((BG+G2))
+echo "$(date +%H:%M) search $BEST confirmation: $P2/$G2; combined $TOT/$GT" | tee -a $LOG
+awk -v t=$TOT -v g=$GT 'BEGIN{exit !(g>=300 && t/g>=0.55)}' || { echo "search $BEST: below 55 % combined, nothing installed" | tee -a $LOG; exit 0; }
+# install: build with the new defaults
+cp src/search.rs test/search-before.rs && cp test/search-$BEST.rs src/search.rs && cargo build --release 2>&1 | tail -1
+[ -x target/release/thoraxrex ] || { cp test/search-before.rs src/search.rs; exit 1; }
+mkdir -p $E/backup-bin-1130 && cp -p $E/ThoraxRex/thoraxrex $E/backup-bin-1130/thoraxrex
+for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp target/release/thoraxrex $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+echo "$(date +%H:%M) installed search $BEST (old binary in backup-bin-1130)" | tee -a $LOG
+NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex; unset TR_BOOK
+TAG=nkS$BEST-$(date +%m%d-%H%M); PIDS=(); for s in 1 2 3 4 5 6 7 8; do
+  ( MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_GAMES=results/games-$TAG-$s.txt python3 -u tools/match.py $IB "$NK" 25 2 Base+MLP $((s*1049+860000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!); done; wait "${PIDS[@]}"
+NW=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if(!(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)))k++} END{print k+0" of "n+0}')
+echo "$(date +%H:%M) search $BEST v Nokamute: $NW not won" | tee -a $LOG
+if [ "${NW%% *}" -gt 12 ]; then for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $E/backup-bin-1130/thoraxrex $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done; cp test/search-before.rs src/search.rs; echo "worse v Nokamute: old binary put back" | tee -a $LOG; fi
+exit 0
