@@ -1,0 +1,36 @@
+# 8 Dec 07:30 (user: continue speed; bot off): the helper skip-blocks on by default (71 % at 8 threads overnight).
+#  1) 8-thread time to depth 10: skip-blocks; + helpers without policy; + shared policy cache; all
+#  2) install check: new default v installed, 8 threads each, 1+2, one game at a time, 32 games; install if >= 52 %
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; OLD=$E/ThoraxRex-NoBook/thoraxrex
+cp -p src/search.rs results/speed/search.rs.pre-hskip; cp tools/speed/search_hskip.rs src/search.rs; touch src/search.rs
+cargo build --release --target-dir target-hskip 2>&1 | tail -1 > results/speed/build-hskip.txt
+cp -p results/speed/search.rs.pre-hskip src/search.rs
+mkdir -p test/hsk && cp target-hskip/release/thoraxrex test/hsk/ && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt test/hsk/
+B=test/hsk/thoraxrex; O=results/speed/hsk.txt; : > $O
+for cfg in "skip:" "skip+nopol:TR_HPOL=0" "skip+pshare:TR_PSHARE=1" "all3:TR_HPOL=0 TR_PSHARE=1" "noskip:TR_HSKIP=0"; do
+  name=${cfg%%:*}; envs=${cfg#*:}; TOT=0
+  for n in 20 40 60; do
+    S=$(python3 -c 'import time;print(time.time())')
+    sed -e "s/options set Threads 1/options set Threads 8/" -e 's/bestmove depth 9/bestmove depth 10/' tools/speed/d$n.txt | env TR_BOOK=none $envs $B > results/speed/hsk-$name-$n.txt 2>&1
+    T=$(python3 -c "import time;print(round(time.time()-$S,2))"); TOT=$(python3 -c "print(round($TOT+$T,2))")
+  done
+  echo "$name: 8 threads depth 10 x3 in $TOT s" | tee -a $O
+done
+echo "$(date +%H:%M) hskip timings: $(tr '\n' ';' < $O)" >> $LOG
+TAG=hskdef-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=8 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=none python3 -u tools/match.py $B "$OLD" 32 2 Base+MLP 3190001 > results/par-$TAG-1.log 2>&1
+SC=$(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d %d %d %d", n,w,d,l}')
+read N W D L <<< "$SC"
+echo "$(date +%H:%M) hskip default v installed (8 threads, 1+2): $N games, $W won, $D drawn, $L lost" | tee -a $LOG
+if [ "$N" -ge 28 ] && [ $((2*W+D)) -ge $((N*104/100)) ]; then
+  BK=$E/backup-pre-hskip; mkdir -p $BK && cp -p $E/ThoraxRex/thoraxrex $BK/thoraxrex
+  for Dd in ThoraxRex ThoraxRex-NoBook ThoraxRex-Formi; do [ -d $E/$Dd ] || continue; cp $B $E/$Dd/thoraxrex.new && mv -f $E/$Dd/thoraxrex.new $E/$Dd/thoraxrex; done
+  cp tools/speed/search_hskip.rs src/search.rs
+  echo "$(date +%H:%M) hskip installed (old engine in Engines/backup-pre-hskip)" | tee -a $LOG
+else
+  echo "$(date +%H:%M) hskip NOT installed" | tee -a $LOG
+fi
+exit 0

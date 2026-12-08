@@ -1,0 +1,10 @@
+# 8 Dec 09:25: 8-thread time to depth 10 (x3) with skip-blocks: 9.87 s; + TR_HPOL=0: 7.54 s.
+# Does it play better? Installed engine with TR_HPOL=0 v without, 8 threads each, 1+2, one game at a time, 64 games. Report only.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; X=$E/ThoraxRex-NoBook/thoraxrex
+TAG=nopol-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=8 MATCH_OPPENV="TR_BOOK=none,TR_HPOL=1" MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=none TR_HPOL=0 python3 -u tools/match.py $X $X 64 2 Base+MLP 3490001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) smp: 8 threads, TR_HPOL=0 v without (1+2): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}') (for TR_HPOL=0)" | tee -a $LOG
+exit 0

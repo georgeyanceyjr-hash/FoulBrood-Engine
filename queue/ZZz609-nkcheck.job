@@ -1,0 +1,11 @@
+# 8 Dec (user: more Nokamute testing before release): the installed engine (all of yesterday's changes) v Nokamute,
+# real 1+2 clock for both, no forced openings, Nokamute varies its own; FoulBrood with its default threads (8),
+# one game at a time. 128 games.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex
+TAG=nk8-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_NOOPEN=1 MATCH_RANDOMOPEN_B=1 MATCH_ERRDIR=results/err MATCH_THREADS_A=8 MATCH_THREADS_B=1 MATCH_GAMES=results/games-$TAG-1.txt \
+  python3 -u tools/match.py $IB "$NK" 128 2 Base+MLP 3390001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) REAL GAME (1+2, FoulBrood 8 threads, book on) v Nokamute: $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; c=($0~/as White/)?"W":"B"; if($0~/Draw/){d++;dd[c]++} else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/)){w++;ww[c]++} else {l++;ll[c]++}} END{printf "%d games: %d won, %d drawn, %d lost (as White %d-%d-%d, as Black %d-%d-%d)", n,w,d,l,ww["W"],dd["W"],ll["W"],ww["B"],dd["B"],ll["B"]}')" | tee -a $LOG
+exit 0

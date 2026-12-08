@@ -1,0 +1,11 @@
+# 7 Dec 23:10: 8-thread time to depth 10 (3 positions): base 20.7 s, TR_TT2 17.8, TR_HPOL=0 12.3, TR_HSKIP=1 9.3,
+# all three 16.1. Does helper skip-blocks make 8 threads play better? test/smp with TR_HSKIP=1 v without, both 8
+# threads, 1+2, one game at a time, 64 games. Report only.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+LOG=results/bignet.log; X=test/smp/thoraxrex; [ -x $X ] || exit 0
+TAG=hskip8-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=8 MATCH_OPPENV="TR_BOOK=none,TR_HSKIP=0" MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=none TR_HSKIP=1 python3 -u tools/match.py $X $X 64 2 Base+MLP 3090001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) smp: 8 threads with helper skip-blocks v without (1+2): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}') (for skip-blocks)" | tee -a $LOG
+exit 0

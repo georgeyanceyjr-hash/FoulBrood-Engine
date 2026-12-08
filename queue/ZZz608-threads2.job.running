@@ -1,0 +1,10 @@
+# 8 Dec: with skip-blocks installed, does 8 threads now beat 4? Installed engine, 1+2, one game at a time, 64 games.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; X=$E/ThoraxRex-NoBook/thoraxrex
+grep -q "hskip installed" $LOG || { echo "$(date +%H:%M) threads2: skip-blocks not installed, not run" | tee -a $LOG; exit 0; }
+TAG=t8v4b-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS_A=8 MATCH_THREADS_B=4 MATCH_OPPENV="TR_BOOK=none" MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=none python3 -u tools/match.py $X $X 64 2 Base+MLP 3290001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) threads (skip-blocks): 8 v 4 (1+2): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}') (for 8)" | tee -a $LOG
+exit 0

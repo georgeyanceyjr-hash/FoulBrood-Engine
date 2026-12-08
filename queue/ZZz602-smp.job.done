@@ -1,0 +1,28 @@
+# 7 Dec 16:50 (user: keep going): Lazy SMP options in the search (all off by default = the installed engine):
+#   TR_TT2=1   two entries per position-table slot (helpers evict less of the main thread's work)
+#   TR_HPOL=0  helpers order moves without the policy net (cheaper helpers)
+#   TR_HSKIP=1 helpers spread over depths (Stockfish skip blocks)
+# Time to depth 11 (and nodes) with 8 threads from the three test positions, each option alone and all together.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+cp -p src/search.rs results/speed/search.rs.pre-smp; cp tools/speed/search_smp.rs src/search.rs; touch src/search.rs
+cargo build --release --target-dir target-smp 2>&1 | tail -1 > results/speed/build-smp.txt
+cp -p results/speed/search.rs.pre-smp src/search.rs
+mkdir -p test/smp && cp target-smp/release/thoraxrex test/smp/ && cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt test/smp/
+B=test/smp/thoraxrex; O=results/speed/smp.txt; : > $O
+for cfg in "base:" "tt2:TR_TT2=1" "hpol0:TR_HPOL=0" "hskip:TR_HSKIP=1" "all:TR_TT2=1 TR_HPOL=0 TR_HSKIP=1"; do
+  name=${cfg%%:*}; envs=${cfg#*:}
+  for th in 1 8; do
+    TOT=0
+    for n in 20 40 60; do
+      S=$(python3 -c 'import time;print(time.time())')
+      sed -e "s/options set Threads 1/options set Threads $th/" -e 's/bestmove depth 9/bestmove depth 10/' tools/speed/d$n.txt | env TR_BOOK=none $envs $B > results/speed/smp-$name-$th-$n.txt 2>&1
+      T=$(python3 -c "import time;print(round(time.time()-$S,2))")
+      TOT=$(python3 -c "print(round($TOT+$T,2))")
+    done
+    echo "$name threads $th: depth 10 x3 in $TOT s" | tee -a $O
+  done
+done
+echo "$(date +%H:%M) smp time-to-depth: $(tr '\n' ';' < $O)" >> $LOG
+exit 0

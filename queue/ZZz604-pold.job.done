@@ -1,0 +1,12 @@
+# 7 Dec 18:55 (user: speed): the policy net orders moves at depth >= 4 (TR_POLD=4). Asking it only at depth >= 5
+# saves its time at the most numerous nodes. Same engine, TR_POLD=5 v 4, 96 games at 1+2, 6 at a time. Report only.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; X=$E/ThoraxRex-NoBook/thoraxrex
+TAG=pold5-$(date +%m%d-%H%M); PIDS=()
+for s in 1 2 3 4 5 6; do
+  ( MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=none,TR_POLD=4" MATCH_GAMES=results/games-$TAG-$s.txt \
+    TR_BOOK=none TR_POLD=5 python3 -u tools/match.py $X $X 16 2 Base+MLP $((s*1543+2990000)) > results/par-$TAG-$s.log 2>&1 ) & PIDS+=($!)
+done; wait "${PIDS[@]}"
+echo "$(date +%H:%M) policy at depth >= 5 v >= 4 (1+2): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}') (for depth 5)" | tee -a $LOG
+exit 0

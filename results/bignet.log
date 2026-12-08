@@ -914062,3 +914062,21 @@ no depth-7 net reached 52.5 %, nothing installed
 14:16 speed v installed engine (1+2 clock): 96 games, 50 won, 12 drawn, 34 lost
 14:16 speed installed (old engine in Engines/backup-pre-speed)
 14:18 profile2 done (results/profile2)
+20:12 threads: 8 v 4 (1+2): 64 games, 27 won, 12 drawn, 25 lost (for 8)
+22:59 threads: 4 v 1 (1+2): 64 games, 40 won, 5 drawn, 19 lost (for 4)
+23:02 smp time-to-depth: base threads 1: depth 10 x3 in 17.5 s;base threads 8: depth 10 x3 in 20.67 s;tt2 threads 1: depth 10 x3 in 17.82 s;tt2 threads 8: depth 10 x3 in 17.78 s;hpol0 threads 1: depth 10 x3 in 17.61 s;hpol0 threads 8: depth 10 x3 in 12.26 s;hskip threads 1: depth 10 x3 in 17.61 s;hskip threads 8: depth 10 x3 in 9.31 s;all threads 1: depth 10 x3 in 17.67 s;all threads 8: depth 10 x3 in 16.09 s;
+23:02 speed2 build:     Finished `release` profile [optimized + debuginfo] target(s) in 6.46s
+23:02 speed2: 3/3 depth-9 searches identical; times:
+20 old 2.81 s info depth 9 score -59 nodes 1226752 time_ms 2752 qnodes 465 best wA2 A3
+20 new 2.69 s info depth 9 score -59 nodes 1226752 time_ms 2637 qnodes 465 best wA2 A3
+40 old 2.21 s info depth 9 score -585 nodes 898048 time_ms 2149 qnodes 332 best wM -bQ
+40 new 2.13 s info depth 9 score -585 nodes 898048 time_ms 2068 qnodes 332 best wM -bQ
+60 old 2.82 s info depth 9 score -1070 nodes 866304 time_ms 2765 qnodes 32 best wG1 bG1-
+60 new 2.79 s info depth 9 score -1070 nodes 866304 time_ms 2726 qnodes 32 best wG1 bG1-
+23:47 speed2 v installed engine (1+2 clock): 48 games, 26 won, 8 drawn, 14 lost
+23:47 speed2 installed (old engine in Engines/backup-pre-speed2)
+01:25 policy at depth >= 5 v >= 4 (1+2): 96 games, 35 won, 17 drawn, 44 lost (for depth 5)
+05:34 smp: 8 threads with helper skip-blocks v without (1+2): 64 games, 40 won, 11 drawn, 13 lost (for skip-blocks)
+07:19 hskip timings: skip: 8 threads depth 10 x3 in 9.87 s;skip+nopol: 8 threads depth 10 x3 in 7.54 s;skip+pshare: 8 threads depth 10 x3 in 7.7 s;all3: 8 threads depth 10 x3 in 8.72 s;noskip: 8 threads depth 10 x3 in 13.92 s;
+09:10 hskip default v installed (8 threads, 1+2): 32 games, 24 won, 4 drawn, 4 lost
+09:10 hskip installed (old engine in Engines/backup-pre-hskip)

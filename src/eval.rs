@@ -125,7 +125,7 @@ pub fn evaluate(b: &mut Board) -> i32 {
     v
 }
 
-const EC_SIZE: usize = 1 << 18;
+const EC_SIZE: usize = 1 << 21; // 16 MB a thread (speed, 7 Dec: about a tenth more evaluations found again in long searches)
 thread_local! {
     static EVAL_CACHE: std::cell::RefCell<Vec<u64>> = std::cell::RefCell::new(vec![0u64; EC_SIZE]);
 }

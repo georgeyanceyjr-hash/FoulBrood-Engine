@@ -107,6 +107,9 @@ impl TT {
     }
     #[inline(always)]
     pub fn probe(&self, key: u64) -> Option<(Move, i32, u32, u64)> {
+        if tt2() {
+            return self.probe2(key);
+        }
         let i = (key as usize & self.mask) * 2;
         let k = self.data[i].load(Ordering::Relaxed);
         let v = self.data[i + 1].load(Ordering::Relaxed);
@@ -122,6 +125,9 @@ impl TT {
     }
     #[inline(always)]
     pub fn store(&self, key: u64, mv: Move, score: i32, depth: u32, bound: u64) {
+        if tt2() {
+            return self.store2(key, mv, score, depth, bound);
+        }
         let i = (key as usize & self.mask) * 2;
         let old_v = self.data[i + 1].load(Ordering::Relaxed);
         let old_k = self.data[i].load(Ordering::Relaxed) ^ old_v;
@@ -141,6 +147,51 @@ impl TT {
     }
 }
 
+impl TT {
+    #[inline(always)]
+    fn slot2(&self, key: u64) -> usize {
+        (key as usize & self.mask & !1) * 2
+    }
+    #[inline(always)]
+    fn read(&self, i: usize, key: u64) -> Option<u64> {
+        let k = self.data[i].load(Ordering::Relaxed);
+        let v = self.data[i + 1].load(Ordering::Relaxed);
+        if k ^ v == key && v != 0 { Some(v) } else { None }
+    }
+    fn probe2(&self, key: u64) -> Option<(Move, i32, u32, u64)> {
+        let b = self.slot2(key);
+        let v = self.read(b, key).or_else(|| self.read(b + 2, key))?;
+        Some((Move(v as u32), ((v >> 32) as u16 as i16) as i32, ((v >> 48) & 255) as u32, (v >> 56) & 3))
+    }
+    fn store2(&self, key: u64, mv: Move, score: i32, depth: u32, bound: u64) {
+        let b = self.slot2(key);
+        let mut mv = mv;
+        // same position already in the bucket: same rule as the one-entry table
+        for i in [b, b + 2] {
+            if let Some(old_v) = self.read(i, key) {
+                let old_depth = ((old_v >> 48) & 255) as u32;
+                if depth + 2 < old_depth && bound != EXACT {
+                    return;
+                }
+                if mv == Move::NULL {
+                    mv = Move(old_v as u32);
+                }
+                let v = Self::pack(mv, score, depth, bound);
+                self.data[i].store(key ^ v, Ordering::Relaxed);
+                self.data[i + 1].store(v, Ordering::Relaxed);
+                return;
+            }
+        }
+        // otherwise replace the shallower of the two
+        let d0 = (self.data[b + 1].load(Ordering::Relaxed) >> 48) & 255;
+        let d1 = (self.data[b + 3].load(Ordering::Relaxed) >> 48) & 255;
+        let i = if d1 < d0 { b + 2 } else { b };
+        let v = Self::pack(mv, score, depth, bound);
+        self.data[i].store(key ^ v, Ordering::Relaxed);
+        self.data[i + 1].store(v, Ordering::Relaxed);
+    }
+}
+
 // ---------------------------------------------------------------- Searcher
 pub struct Searcher {
     pub tt: Arc<TT>,
@@ -154,6 +205,8 @@ struct Shared {
     helper_best: AtomicU64, // depth<<48 | (score as u16)<<32 | move
     start: Instant,
     hard: Option<Duration>,
+    /// TR_PSHARE=1: policy results shared by all threads of this search (64 locked shards)
+    pshare: Vec<std::sync::Mutex<Vec<(u64, u64, Vec<f32>)>>>,
 }
 
 struct Worker<'a> {
@@ -171,6 +224,8 @@ struct Worker<'a> {
     root_best: Move,
     qn: u64,
     salt: u64,
+    /// a Lazy SMP helper (not the main thread)
+    helper: bool,
     stopped: bool,
     null_ok: bool,
     pcache: Vec<(u64, u64, Vec<f32>)>,
@@ -242,6 +297,7 @@ impl Searcher {
             helper_best: AtomicU64::new(0),
             start,
             hard,
+            pshare: if pshare() && threads > 1 { (0..64).map(|_| std::sync::Mutex::new(vec![(0, 0, Vec::new()); (pcache_size() / 64).max(16)])).collect() } else { Vec::new() },
         };
         let mut best = SearchResult { best: legal[0], score: 0, depth: 0, nodes: 0, ms: 0 };
         // the main thread's policy cache lives on between moves
@@ -252,11 +308,21 @@ impl Searcher {
                 let rb = root.clone();
                 scope.spawn(move || {
                     let mut w = Worker::new(rb, shr);
+                    w.helper = true;
                     if diverse() {
                         w.salt = (id as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
                     }
                     let mut d = 1 + (id as u32 % 2);
                     while d <= max_depth && !shr.stop.load(Ordering::Relaxed) {
+                        // TR_HSKIP: Stockfish-style skip blocks, so the helpers spread over several depths
+                        if skip_blocks() {
+                            let i = (id - 1) % 20;
+                            let (size, phase) = (SKIP_SIZE[i], SKIP_PHASE[i]);
+                            if ((d + phase) / size) % 2 != 0 {
+                                d += 1;
+                                continue;
+                            }
+                        }
                         let sc = w.root(d, -INF, INF);
                         if !w.stopped && w.pv_root != Move::NULL {
                             let packed = ((d as u64) << 48) | (((sc.clamp(-32000, 32000) + 32768) as u16 as u64) << 32) | w.pv_root.0 as u64;
@@ -377,6 +443,7 @@ impl<'a> Worker<'a> {
             root_best: Move::NULL,
             qn: 0,
             salt: 0,
+            helper: false,
             stopped: false,
             null_ok: true,
             pcache: Vec::new(),
@@ -402,8 +469,34 @@ impl<'a> Worker<'a> {
         if e.0 == key && e.1 == mh && e.2.len() == self.moves[ply].len() {
             return e.2.clone();
         }
+        // other threads may have ranked this position already
+        let shared = !self.sh.pshare.is_empty();
+        let (shard, sslot) = if shared {
+            let h = key ^ mh.rotate_left(17);
+            let sh = &self.sh.pshare[(h >> 58) as usize];
+            let n = sh.lock().map(|v| v.len()).unwrap_or(1);
+            ((h >> 58) as usize, h as usize & (n - 1))
+        } else {
+            (0, 0)
+        };
+        if shared {
+            if let Ok(v) = self.sh.pshare[shard].lock() {
+                let e = &v[sslot];
+                if e.0 == key && e.1 == mh && e.2.len() == self.moves[ply].len() {
+                    let lg = e.2.clone();
+                    drop(v);
+                    self.pcache[slot] = (key, mh, lg.clone());
+                    return lg;
+                }
+            }
+        }
         let lg = pn.logits(&self.b, &self.moves[ply]);
         self.pcache[slot] = (key, mh, lg.clone());
+        if shared {
+            if let Ok(mut v) = self.sh.pshare[shard].lock() {
+                v[sslot] = (key, mh, lg.clone());
+            }
+        }
         lg
     }
 
@@ -650,7 +743,7 @@ impl<'a> Worker<'a> {
 
         // move-policy network: order moves and protect its favourites from pruning/reduction
         self.pol[ply].clear();
-        if (ply == 0 || depth >= pol_depth()) && self.moves[ply].len() > 2 {
+        if (ply == 0 || depth >= pol_depth()) && self.moves[ply].len() > 2 && !(self.helper && no_helper_policy()) {
             if let Some(pn) = crate::policy::net() {
                 self.pol[ply].resize(self.moves[ply].len(), -1.0);
                 let lg = self.policy_logits(pn, ply, key);
@@ -1143,6 +1236,26 @@ fn contact_on() -> bool {
 }
 fn partial_ok() -> bool {
     std::env::var("TR_PARTIAL").map(|v| v != "0").unwrap_or(false)
+}
+const SKIP_SIZE: [u32; 20] = [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4];
+const SKIP_PHASE: [u32; 20] = [0, 1, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 6, 7];
+fn skip_blocks() -> bool {
+    static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_HSKIP").map(|v| v != "0").unwrap_or(true)) // on by default from 8 Dec: 71 % at 8 threads
+}
+/// TR_HPOL=0: helper threads order moves without the policy net (cheaper; they search to fill the table)
+fn no_helper_policy() -> bool {
+    static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_HPOL").map(|v| v == "0").unwrap_or(false))
+}
+/// TR_TT2: two entries per table slot (keep the deeper one, replace the other)
+fn tt2() -> bool {
+    static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_TT2").map(|v| v != "0").unwrap_or(false))
+}
+fn pshare() -> bool {
+    static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("TR_PSHARE").map(|v| v != "0").unwrap_or(false))
 }
 fn use_helpers() -> bool {
     std::env::var("TR_HELPERS").map(|v| v != "0").unwrap_or(true)
