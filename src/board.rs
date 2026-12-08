@@ -26,6 +26,11 @@ pub fn mix64(x: u64) -> u64 {
     z ^ (z >> 31)
 }
 
+const PIN_TAB_SIZE: usize = 1 << 16;
+thread_local! {
+    static PIN_TAB: std::cell::RefCell<Vec<(u64, u32)>> = std::cell::RefCell::new(vec![(u64::MAX, 0); PIN_TAB_SIZE]);
+}
+
 #[inline(always)]
 pub fn cell(q: i32, r: i32) -> u16 {
     ((q & 31) as u16) | (((r & 31) as u16) << 5)
@@ -327,6 +332,8 @@ pub struct Board {
     /// For each `history` entry: the cell of the piece moved last there, NONE if none; a repetition counts only if the stun matches too (see `repetitions`).
     pub hlast: Vec<u16>,
     pub hash: u64,
+    /// Zobrist of the ground pieces only (piece, cell): all the pin check depends on
+    pub ghash: u64,
     pub rhash: u64,
     pub placed: [u8; 2], // number of pieces placed per color
     pub occupied: u32,   // number of occupied cells
@@ -351,6 +358,7 @@ impl Board {
             chist: Vec::new(),
             hlast: Vec::with_capacity(512),
             hash: 0,
+            ghash: 0,
             rhash: 0,
             placed: [0; 2],
             occupied: 0,
@@ -616,6 +624,7 @@ impl Board {
         self.top[ci] = p;
         if h == 0 {
             self.occupied += 1;
+            self.ghash ^= t.zob[p as usize][ci];
         }
         self.hgt[ci] = h + 1;
         self.pos[p as usize] = c;
@@ -636,6 +645,7 @@ impl Board {
         self.top[ci] = self.under[p as usize];
         if h == 0 {
             self.occupied -= 1;
+            self.ghash ^= t.zob[p as usize][ci];
         }
         self.under[p as usize] = NOP;
         self.pos[p as usize] = NONE;
@@ -777,24 +787,53 @@ impl Board {
     /// Returns a bitset over piece ids: pieces that are pinned by the One Hive rule
     /// (ground pieces whose cell is a cut vertex of the occupied-cell graph).
     pub fn pinned_mask(&self) -> u32 {
-        let h = self.hash;
+        // keyed by the ground pieces only (speed, 8 Dec): stacked pieces and the side to move do not change
+        // which pieces are pinned, so many more positions share an answer; a table per thread keeps them
+        let fh = self.hash;
         let (ch, cm) = self.pin_cache.get();
-        if ch == h {
+        if ch == fh {
             return cm;
         }
-        let m = self.pinned_mask_raw();
-        self.pin_cache.set((h, m));
+        let h = self.ghash;
+        let i = (h as usize) & (PIN_TAB_SIZE - 1);
+        let hit = PIN_TAB.with(|t| {
+            let e = t.borrow()[i];
+            if e.0 == h { Some(e.1) } else { None }
+        });
+        let art = match hit {
+            Some(a) => a,
+            None => {
+                let a = self.cut_pieces();
+                PIN_TAB.with(|t| t.borrow_mut()[i] = (h, a));
+                a
+            }
+        };
+        // pinned: a cut-vertex ground piece with nothing on top of it
+        let mut m = 0u32;
+        let mut a = art;
+        while a != 0 {
+            let p = a.trailing_zeros() as usize;
+            a &= a - 1;
+            if self.hgt[self.pos[p] as usize] == 1 {
+                m |= 1 << p;
+            }
+        }
+        self.pin_cache.set((fh, m));
         m
     }
 
-    fn pinned_mask_raw(&self) -> u32 {
+    /// Ground pieces (by id) whose cell is a cut vertex of the occupied cells: depends on the ground
+    /// pieces only, so `pinned_mask` keeps it in a table keyed by `ghash`.
+    fn cut_pieces(&self) -> u32 {
         let t = tables();
         let mut cells = [0u16; 28];
+        let mut ids = [0u8; 28];
         let mut n = 0usize;
         for p in 0..28u8 {
             let c = self.pos[p as usize];
             if c != NONE && self.lvl[p as usize] == 0 {
                 cells[n] = c;
+                ids[n] = p;
                 n += 1;
             }
         }
@@ -880,10 +919,7 @@ impl Board {
         while a != 0 {
             let i = a.trailing_zeros() as usize;
             a &= a - 1;
-            let c = cells[i] as usize;
-            if self.hgt[c] == 1 {
-                mask |= 1 << self.top[c];
-            }
+            mask |= 1 << ids[i];
         }
         mask
     }

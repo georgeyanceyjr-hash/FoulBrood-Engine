@@ -914080,3 +914080,14 @@ no depth-7 net reached 52.5 %, nothing installed
 07:19 hskip timings: skip: 8 threads depth 10 x3 in 9.87 s;skip+nopol: 8 threads depth 10 x3 in 7.54 s;skip+pshare: 8 threads depth 10 x3 in 7.7 s;all3: 8 threads depth 10 x3 in 8.72 s;noskip: 8 threads depth 10 x3 in 13.92 s;
 09:10 hskip default v installed (8 threads, 1+2): 32 games, 24 won, 4 drawn, 4 lost
 09:10 hskip installed (old engine in Engines/backup-pre-hskip)
+12:31 threads (skip-blocks): 8 v 4 (1+2): 64 games, 38 won, 5 drawn, 21 lost (for 8)
+12:31 speed3 build:     Finished `release` profile [optimized + debuginfo] target(s) in 6.95s
+12:31 speed3: 3/3 depth-9 searches identical; times:
+20 old 2.7 s info depth 9 score -59 nodes 1226752 time_ms 2638 qnodes 465 best wA2 A3
+20 new 2.67 s info depth 9 score -59 nodes 1226752 time_ms 2612 qnodes 465 best wA2 A3
+40 old 2.08 s info depth 9 score -585 nodes 898048 time_ms 2023 qnodes 332 best wM -bQ
+40 new 2.03 s info depth 9 score -585 nodes 898048 time_ms 1972 qnodes 332 best wM -bQ
+60 old 2.76 s info depth 9 score -1070 nodes 866304 time_ms 2698 qnodes 32 best wG1 bG1-
+60 new 2.69 s info depth 9 score -1070 nodes 866304 time_ms 2630 qnodes 32 best wG1 bG1-
+13:04 speed3 v installed engine (1+2 clock): 48 games, 28 won, 7 drawn, 13 lost
+13:04 speed3 installed (old engine in Engines/backup-pre-speed3)

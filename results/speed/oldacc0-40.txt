@@ -1,0 +1,110 @@
+id FoulBrood Engine
+Mosquito;Ladybug;Pillbug;FoulBroodSetup
+ok
+Threads;int;1;1;1;64
+ok
+Base+MLP;NotStarted;White[1]
+ok
+Base+MLP;InProgress;Black[1];wL
+ok
+Base+MLP;InProgress;White[2];wL;bP wL-
+ok
+Base+MLP;InProgress;Black[2];wL;bP wL-;wQ -wL
+ok
+Base+MLP;InProgress;White[3];wL;bP wL-;wQ -wL;bM bP-
+ok
+Base+MLP;InProgress;Black[3];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ
+ok
+Base+MLP;InProgress;White[4];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM
+ok
+Base+MLP;InProgress;Black[4];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\
+ok
+Base+MLP;InProgress;White[5];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM
+ok
+Base+MLP;InProgress;Black[5];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\
+ok
+Base+MLP;InProgress;White[6];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ
+ok
+Base+MLP;InProgress;Black[6];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-
+ok
+Base+MLP;InProgress;White[7];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM
+ok
+Base+MLP;InProgress;Black[7];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1
+ok
+Base+MLP;InProgress;White[8];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1
+ok
+Base+MLP;InProgress;Black[8];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2
+ok
+Base+MLP;InProgress;White[9];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/
+ok
+Base+MLP;InProgress;Black[9];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ
+ok
+Base+MLP;InProgress;White[10];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM
+ok
+Base+MLP;InProgress;Black[10];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\
+ok
+Base+MLP;InProgress;White[11];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/
+ok
+Base+MLP;InProgress;Black[11];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3
+ok
+Base+MLP;InProgress;White[12];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1
+ok
+Base+MLP;InProgress;Black[12];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2
+ok
+Base+MLP;InProgress;White[13];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\
+ok
+Base+MLP;InProgress;Black[13];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/
+ok
+Base+MLP;InProgress;White[14];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ
+ok
+Base+MLP;InProgress;Black[14];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2
+ok
+Base+MLP;InProgress;White[15];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1
+ok
+Base+MLP;InProgress;Black[15];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/
+ok
+Base+MLP;InProgress;White[16];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1
+ok
+Base+MLP;InProgress;Black[16];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-
+ok
+Base+MLP;InProgress;White[17];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1
+ok
+Base+MLP;InProgress;Black[17];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/
+ok
+Base+MLP;InProgress;White[18];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-
+ok
+Base+MLP;InProgress;Black[18];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM
+ok
+Base+MLP;InProgress;White[19];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM;bS1 bA2-
+ok
+Base+MLP;InProgress;Black[19];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM;bS1 bA2-;wB2 -wA2
+ok
+Base+MLP;InProgress;White[20];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM;bS1 bA2-;wB2 -wA2;bG1 wA3/
+ok
+Base+MLP;InProgress;Black[20];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM;bS1 bA2-;wB2 -wA2;bG1 wA3/;wB2 /wA2
+ok
+Base+MLP;InProgress;White[21];wL;bP wL-;wQ -wL;bM bP-;wA1 /wQ;bA1 /bM;wA1 bA1\;bQ \bM;wA2 wA1\;bM \wQ;wA3 wA1-;bB1 -bM;wA2 \bB1;bA2 /bB1;wA3 /bA2;bB2 bM/;wP /wQ;bB2 bM;wB1 wQ\;bA3 bB2/;wA2 \bA3;bL -bB1;wM -wA2;bG1 bQ\;wM wL/;bB2 wQ;wB1 bB2;bL -wB1;bQ wB1/;wM \bG1;wP wA3-;bM wB1;wA3 bQ/;bA2 wA2-;wA3 -wM;bS1 bA2-;wB2 -wA2;bG1 wA3/;wB2 /wA2;bB1 wB2
+ok
+FoulBroodScore v1;depth=1;score=-669;move=bG1 wM\
+FoulBroodScore v2;kind=iteration;depth=1;score=-669;move=bG1 wM\
+FoulBroodScore v1;depth=2;score=-345;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=2;score=-345;move=wM -bQ
+FoulBroodScore v1;depth=3;score=-621;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=3;score=-621;move=wM -bQ
+FoulBroodScore v1;depth=4;score=-490;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=4;score=-490;move=wM -bQ
+FoulBroodScore v1;depth=5;score=-626;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=5;score=-626;move=wM -bQ
+FoulBroodScore v1;depth=6;score=-623;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=6;score=-623;move=wM -bQ
+FoulBroodScore v1;depth=7;score=-571;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=7;score=-571;move=wM -bQ
+FoulBroodScore v1;depth=8;score=-577;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=8;score=-577;move=wM -bQ
+FoulBroodScore v1;depth=9;score=-585;move=wM -bQ
+FoulBroodScore v2;kind=iteration;depth=9;score=-585;move=wM -bQ
+info depth 9 score -585 nodes 898048 time_ms 2855 qnodes 332826
+FoulBroodScore v1;depth=9;score=-585;move=wM -bQ
+FoulBroodScore v2;kind=final;status=complete;depth=9;score=-585;move=wM -bQ;evalmove=wM -bQ
+wM -bQ
+ok

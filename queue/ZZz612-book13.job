@@ -1,0 +1,31 @@
+# Book v13 (8 Dec, George: "when the speed tests end please start on 3" = rebuild the opening book with the new engine,
+# with the latest high-level and HotFrass games downloaded today). Every book move is the installed engine's own search
+# (6 workers x 2 threads, 15-45 s; this engine is about twice as fast as the one that built v11/v12).
+# Then 200 games, new book v installed book (same engine, 1 s/move, 8 at a time); installs at >= 100/200 (the book rule).
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+E=$HOME/Documents/Codex/FoulBroodData/Engines/ThoraxRex
+[ -x $E/thoraxrex ] && [ -s $E/thoraxrex-policy.txt ] && [ -s tools/book13-positions.txt ] && [ -s $E/thoraxrex-book.txt ] || exit 1
+mkdir -p results/err h2h/book13
+cp $E/thoraxrex $E/thoraxrex-net.txt $E/thoraxrex-policy.txt h2h/book13/
+B=$PWD/h2h/book13
+unset TR_POLICY TR_CLIMB TR_NET TR_POLROOT TR_POLROOTCAP TR_POLD TR_POLK TR_POLMODE TR_HASHMB TR_MAXTHREADS TR_CONTEMPT TR_BOOK
+cp $E/thoraxrex-book.txt tools/thoraxrex-book-installed-before-v13.txt
+TR_BOOK=none python3 -u tools/makebook11.py $B/thoraxrex tools/book13-positions.txt tools/thoraxrex-book-v13.txt 6 > results/book13.log 2>&1
+[ -s tools/thoraxrex-book-v13.txt ] || exit 1
+tail -1 results/book13.log
+TAG=$(date +%m%d-%H%M)
+PIDS=()
+for s in 1 2 3 4 5 6 7 8; do
+  ( TR_BOOK=$PWD/tools/thoraxrex-book-v13.txt MATCH_RANDPLIES=0 MATCH_ERRDIR=results/err MATCH_THREADS=1 MATCH_OPPENV="TR_BOOK=$PWD/tools/thoraxrex-book-installed-before-v13.txt" MATCH_GAMES=results/games-book13-inst-$TAG-$s.txt \
+    python3 -u tools/match.py $B/thoraxrex "$B/thoraxrex" 25 1 Base+MLP $((s*463+650000)) > results/par-book13-inst-$TAG-$s.log 2>&1 ) &
+  PIDS+=($!)
+done
+wait "${PIDS[@]}"
+python3 tools/sumpar.py results "$TAG" | tee results/summary-$TAG.txt
+SC=$(grep -o "book13-inst: [0-9.]*" results/summary-$TAG.txt | awk '{print $2}')
+echo "book13 v installed: ${SC:-none}" | tee results/book13-decision.txt
+if [ -n "$SC" ] && awk "BEGIN{exit !($SC>=100)}"; then
+  cp $E/thoraxrex-book.txt $E/thoraxrex-book-before-v13.txt
+  cp tools/thoraxrex-book-v13.txt $E/thoraxrex-book.txt && echo "installed book v13" | tee -a results/book13-decision.txt
+fi
+exit 0

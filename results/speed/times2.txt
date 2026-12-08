@@ -1,0 +1,6 @@
+20 old 2.81 s info depth 9 score -59 nodes 1226752 time_ms 2752 qnodes 465 best wA2 A3
+20 new 2.69 s info depth 9 score -59 nodes 1226752 time_ms 2637 qnodes 465 best wA2 A3
+40 old 2.21 s info depth 9 score -585 nodes 898048 time_ms 2149 qnodes 332 best wM -bQ
+40 new 2.13 s info depth 9 score -585 nodes 898048 time_ms 2068 qnodes 332 best wM -bQ
+60 old 2.82 s info depth 9 score -1070 nodes 866304 time_ms 2765 qnodes 32 best wG1 bG1-
+60 new 2.79 s info depth 9 score -1070 nodes 866304 time_ms 2726 qnodes 32 best wG1 bG1-

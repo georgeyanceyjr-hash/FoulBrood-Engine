@@ -1,0 +1,5 @@
+skip: 8 threads depth 10 x3 in 9.87 s
+skip+nopol: 8 threads depth 10 x3 in 7.54 s
+skip+pshare: 8 threads depth 10 x3 in 7.7 s
+all3: 8 threads depth 10 x3 in 8.72 s
+noskip: 8 threads depth 10 x3 in 13.92 s

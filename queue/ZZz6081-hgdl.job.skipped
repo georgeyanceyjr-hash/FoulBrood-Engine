@@ -1,0 +1,5 @@
+# Download hivegame.com games since 21 Nov (both players 1900+, or HotFrass) for the book rebuild (George, 8 Dec: "download all the recent high level bot games"). About a minute.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+python3 -u tools/hgdl.py data/hivegame-recent-1208.jsonl 2026-11-21 > results/hgdl-1208.log 2>&1
+tail -3 results/hgdl-1208.log
+exit 0

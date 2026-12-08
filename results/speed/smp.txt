@@ -1,0 +1,10 @@
+base threads 1: depth 10 x3 in 17.5 s
+base threads 8: depth 10 x3 in 20.67 s
+tt2 threads 1: depth 10 x3 in 17.82 s
+tt2 threads 8: depth 10 x3 in 17.78 s
+hpol0 threads 1: depth 10 x3 in 17.61 s
+hpol0 threads 8: depth 10 x3 in 12.26 s
+hskip threads 1: depth 10 x3 in 17.61 s
+hskip threads 8: depth 10 x3 in 9.31 s
+all threads 1: depth 10 x3 in 17.67 s
+all threads 8: depth 10 x3 in 16.09 s
