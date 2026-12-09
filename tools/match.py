@@ -11,14 +11,20 @@ DEPTH_B = int(os.environ.get('MATCH_DEPTH_B', '0'))  # engine B (the opponent) s
 OPPB = [None]  # engine B (the opponent) may get its own time: MATCH_SECS_B
 _sb = float(os.environ.get('MATCH_SECS_B', '0') or 0)
 TB = (time.strftime('%H:%M:%S', time.gmtime(int(_sb))) + ('.%03d' % round((_sb % 1) * 1000) if _sb % 1 else '')) if _sb else ''
-# MATCH_CLOCK="60+2": a real game clock (base seconds + increment) for both sides instead of a fixed time a move; each move
-# gets left/20 + 80 % of the increment (never more than the clock holds), and running out of time loses the game.
+# MATCH_CLOCK="60+2": a real game clock (base seconds + increment) for both sides instead of a fixed time a move, and running
+# out of time loses the game. Each move gets exactly what the HotFrass bot gives its engine on hivegame.com (hive-hydra's
+# bestmove_time_args, and the viewer's match_budget_ms): the increment plus a tenth of the clock, less 0.4 s, never more than
+# a quarter of the clock or 2 minutes, never less than 1 s, whole seconds; each side's first move within 8 s.
+# (Until 9 Dec tests gave left/20 + 80 % of the increment, about half the bot's time; George: one allocator, the bot's.)
 _clk = os.environ.get('MATCH_CLOCK', '')
 CLOCK = tuple(float(x) for x in _clk.split('+')) if _clk else None
 TIMEOUTS = [0]
 def tstr(s):
     # whole seconds: Nokamute rejects fractions ("time 00:00:04.600" -> UnrecognizedCommand), 6 Dec
     return time.strftime('%H:%M:%S', time.gmtime(max(1, int(s))))
+def bot_budget(left, inc, ply):
+    cap = 8 if ply <= 1 else 120
+    return min(max(1, int(min(inc + left / 10 - 0.4, left / 4))), cap)
 def play_game(white, black, gt, opening, secs, maxply=400):
     for e in (white, black):
         e.cmd('newgame ' + gt)
@@ -37,7 +43,7 @@ def play_game(white, black, gt, opening, secs, maxply=400):
         e = white if side == 0 else black
         t0 = time.time()
         try:
-            if CLOCK: r = e.cmd('bestmove time ' + tstr(min(left[side] - 0.3, left[side] / 20 + CLOCK[1] * 0.8)))
+            if CLOCK: r = e.cmd('bestmove time ' + tstr(bot_budget(left[side], CLOCK[1], len(moves))))
             elif DEPTH_B and e is OPPB[0]: r = e.cmd('bestmove depth %d' % DEPTH_B)
             elif DEPTH: r = e.cmd('bestmove depth %d' % DEPTH)
             elif t: r = e.cmd('bestmove time ' + (TB if (TB and e is OPPB[0]) else t))
@@ -141,7 +147,7 @@ def main():
                 opening.append(mv0)
         if os.environ.get('MATCH_NOOPEN'):
             opening = []
-        for swap in (0, 1):
+        for swap in ((1,) if os.environ.get("MATCH_ASBLACK") else (0, 1)):  # MATCH_ASBLACK=1: engine A plays Black only
             white, black = (A, B) if swap == 0 else (B, A)
             try:
                 res, moves = play_game(white, black, gt, opening, secs)

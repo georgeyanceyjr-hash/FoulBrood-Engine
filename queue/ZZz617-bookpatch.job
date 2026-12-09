@@ -1,0 +1,13 @@
+# 9 Dec (George: "do it"). The two 1+2 losses to Nokamute both came after 1.wP bP (book v13's new reply; v12 played bG1):
+# 2 lost of 18 there, 0 of 46 in the other Black openings. Book v13a = v13 with v12's reply to 1.wP (bG1 wP\).
+# 9 Dec 11:25: rerun with the bot's time allocator (match.py now gives each move what the HotFrass bot gives). Installed engine as Black only, from 1.wP, v Nokamute (varies its own play), 1+2, 8 threads, 64 games. Report only.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+unset TR_BOOK TR_POLICY TR_NET
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log; NK=$E/Nokamute/nokamute; IB=$E/ThoraxRex/thoraxrex
+[ -s tools/thoraxrex-book-v13a.txt ] || exit 1
+TAG=bk13b-$(date +%m%d-%H%M)
+MATCH_ASBLACK=1 MATCH_STARTS=$PWD/tools/starts-wP.txt MATCH_CLOCK=60+2 MATCH_RANDOMOPEN_B=1 MATCH_ERRDIR=results/err MATCH_THREADS_A=8 MATCH_THREADS_B=1 MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=$PWD/tools/thoraxrex-book-v13a.txt python3 -u tools/match.py $IB "$NK" 128 2 Base+MLP 3630001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) BOOK v13a (1.wP bG1) as Black v Nokamute from 1.wP (1+2 bot time, 8 threads): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}')" | tee -a $LOG
+exit 0

@@ -1,0 +1,20 @@
+# 9 Dec (George: "do it"). Both 1+2 losses were tactics found one or two plies deeper than the engine reached in its
+# 2-4 s. TR_EXT=1: when the score falls (>= 30) or the best move changes at depth >= 6, keep searching past the soft
+# limit, up to 90 % of the move's time. Built from tools/speed/search_ext.rs (off unless TR_EXT=1, so same as installed otherwise).
+# Time per move: the bot's allocator (match.py, 9 Dec). TR_EXT=1 v TR_EXT=0, same binary, 8 threads each, 1+2, 64 games. Report only.
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f queue/NO-TESTS ] && exit 0
+unset TR_BOOK TR_POLICY TR_NET
+E=$HOME/Documents/Codex/FoulBroodData/Engines; LOG=results/bignet.log
+mkdir -p results/speed
+cp -p src/search.rs results/speed/search.rs.pre-ext; cp tools/speed/search_ext.rs src/search.rs; touch src/search.rs
+cargo build --release --target-dir target-ext 2>&1 | tail -1 > results/speed/build-ext.txt
+cp -p results/speed/search.rs.pre-ext src/search.rs
+[ -x target-ext/release/thoraxrex ] || exit 1
+mkdir -p h2h/ext; cp target-ext/release/thoraxrex h2h/ext/; cp $E/ThoraxRex/thoraxrex-net.txt $E/ThoraxRex/thoraxrex-policy.txt h2h/ext/
+X=$PWD/h2h/ext/thoraxrex
+TAG=ext-$(date +%m%d-%H%M)
+MATCH_CLOCK=60+2 MATCH_RANDPLIES=2 MATCH_ERRDIR=results/err MATCH_THREADS=8 MATCH_OPPENV="TR_BOOK=none,TR_EXT=0" MATCH_GAMES=results/games-$TAG-1.txt \
+  TR_BOOK=none TR_EXT=1 python3 -u tools/match.py $X $X 64 2 Base+MLP 3620001 > results/par-$TAG-1.log 2>&1
+echo "$(date +%H:%M) ext: TR_EXT=1 v TR_EXT=0 (8 threads each, 1+2 bot time): $(cat results/par-$TAG-*.log | awk '/^game [0-9]+:/{n++; if($0~/Draw/)d++; else if(($0~/as White: WhiteWins/)||($0~/as Black: BlackWins/))w++; else l++} END{printf "%d games, %d won, %d drawn, %d lost", n,w,d,l}') (for TR_EXT=1)" | tee -a $LOG
+exit 0
