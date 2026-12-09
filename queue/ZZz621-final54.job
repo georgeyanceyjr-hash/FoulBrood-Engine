@@ -1,0 +1,3 @@
+# Final check (9 Dec): release engine v Nokamute at 300+4, 32 games. See tools/finalnk.sh.
+zsh tools/finalnk.sh 300+4 32 3660001
+exit 0

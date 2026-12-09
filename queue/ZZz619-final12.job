@@ -1,0 +1,3 @@
+# Final check (9 Dec): release engine v Nokamute at 60+2, 128 games. See tools/finalnk.sh.
+zsh tools/finalnk.sh 60+2 128 3640001
+exit 0
