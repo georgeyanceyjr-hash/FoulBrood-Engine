@@ -14,7 +14,7 @@ TB = (time.strftime('%H:%M:%S', time.gmtime(int(_sb))) + ('.%03d' % round((_sb %
 # MATCH_CLOCK="60+2": a real game clock (base seconds + increment) for both sides instead of a fixed time a move, and running
 # out of time loses the game. Each move gets exactly what the HotFrass bot gives its engine on hivegame.com (hive-hydra's
 # bestmove_time_args, and the viewer's match_budget_ms): the increment plus a tenth of the clock, less 0.4 s, never more than
-# a quarter of the clock or 2 minutes, never less than 1 s, whole seconds; each side's first move within 8 s.
+# a quarter of the clock or 2 minutes, never less than 1 s, whole seconds; the first move gets the same as any other (10 Dec).
 # (Until 9 Dec tests gave left/20 + 80 % of the increment, about half the bot's time; George: one allocator, the bot's.)
 _clk = os.environ.get('MATCH_CLOCK', '')
 CLOCK = tuple(float(x) for x in _clk.split('+')) if _clk else None
@@ -23,7 +23,7 @@ def tstr(s):
     # whole seconds: Nokamute rejects fractions ("time 00:00:04.600" -> UnrecognizedCommand), 6 Dec
     return time.strftime('%H:%M:%S', time.gmtime(max(1, int(s))))
 def bot_budget(left, inc, ply):
-    cap = 8 if ply <= 1 else 120
+    cap = 120
     return min(max(1, int(min(inc + left / 10 - 0.4, left / 4))), cap)
 def play_game(white, black, gt, opening, secs, maxply=400):
     for e in (white, black):
