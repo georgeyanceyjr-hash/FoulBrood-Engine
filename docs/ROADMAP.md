@@ -15,6 +15,6 @@ Agreed 27 Nov 2026.
 
 ## Names and versions (27 Nov 2026)
 
-- The first published engine is **FoulBrood Engine v1.0** (Cargo version 1.0.0). With an opening book it shows as
-  "FoulBrood Engine v1.0 Book". Builds before it are pre-releases, 0.<build> (0.221 = build v221), and show no number.
+- The first published engine is **FoulBrood Engine v1.0** (Cargo version 1.0.0), released with its opening book (one
+  engine, shown simply as "FoulBrood Engine v1.0"). Builds before it are pre-releases, 0.<build> (0.221 = build v221), and show no number.
 - The viewer released with it is **FoulBrood v1.0**.
