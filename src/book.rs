@@ -1,5 +1,5 @@
 //! Opening book: position key -> weighted candidate moves (stored as UHP strings).
-//! Loaded from `thoraxrex-book.txt` next to the executable (or $TR_BOOK).
+//! Loaded from `foulbrood-book.txt` (or the older name `thoraxrex-book.txt`) next to the executable, or $TR_BOOK.
 //! Line format: `<key hex> <weight> <move string>`.
 
 use crate::board::*;
@@ -20,7 +20,7 @@ fn book() -> &'static Book {
     static B: OnceLock<Book> = OnceLock::new();
     B.get_or_init(|| {
         let path = std::env::var("TR_BOOK").ok().map(std::path::PathBuf::from).or_else(|| {
-            std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.join("thoraxrex-book.txt")))
+            crate::eval::beside_exe("book")
         });
         let mut m: Book = HashMap::new();
         if let Some(p) = path {

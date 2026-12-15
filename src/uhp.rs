@@ -41,10 +41,16 @@ impl Engine {
     }
 
     pub fn info() -> Vec<String> {
-        // Shown in the viewer's engine list: "FoulBrood Book" with an opening book, "FoulBrood" without.
-        // Published versions (1.0 and up) carry their number ("FoulBrood Engine v1.0", "FoulBrood Engine v1.0 Book");
-        // pre-release builds are 0.<build> and show no number.
-        let tag = if crate::book::has_book() { format!(" {}", crate::book::book_name()) } else { String::new() };
+        // "FoulBrood Engine v1.0": the engine comes with its opening book, so the name does not say so. Without a
+        // book (a developer's test copy) it says "No Book"; another book with a #name line ("Formi Book") is named.
+        // Pre-release builds are 0.<build> and show no number.
+        let tag = if !crate::book::has_book() {
+            " No Book".to_string()
+        } else if crate::book::book_name() != "Book" {
+            format!(" {}", crate::book::book_name())
+        } else {
+            String::new()
+        };
         let mut v = VERSION.split('.');
         let (major, minor) = (v.next().unwrap_or("0"), v.next().unwrap_or("0"));
         let shown = if major != "0" { format!(" v{}.{}", major, minor) } else { String::new() };

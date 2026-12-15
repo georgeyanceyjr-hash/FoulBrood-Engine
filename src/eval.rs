@@ -748,13 +748,20 @@ impl Net {
     }
 }
 
+/// A data file next to the program: `foulbrood-<what>.txt`, or the older name `thoraxrex-<what>.txt`
+/// (the development folders still use it). None if neither is there.
+pub fn beside_exe(what: &str) -> Option<std::path::PathBuf> {
+    let dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    ["foulbrood", "thoraxrex"].iter().map(|n| dir.join(format!("{}-{}.txt", n, what))).find(|p| p.exists())
+}
+
 pub fn net() -> Option<&'static Net> {
     use std::sync::OnceLock;
     static N: OnceLock<Option<Net>> = OnceLock::new();
     N.get_or_init(|| {
         let path = match std::env::var("TR_NET") {
             Ok(p) => p,
-            Err(_) => std::env::current_exe().ok()?.parent()?.join("thoraxrex-net.txt").to_string_lossy().into_owned(),
+            Err(_) => beside_exe("net")?.to_string_lossy().into_owned(),
         };
         if path.is_empty() || !std::path::Path::new(&path).exists() {
             return None;

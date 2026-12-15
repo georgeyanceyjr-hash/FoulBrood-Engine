@@ -343,10 +343,7 @@ pub fn net() -> Option<&'static Net> {
     static N: std::sync::OnceLock<Option<Net>> = std::sync::OnceLock::new();
     N.get_or_init(|| {
         let p = std::env::var("TR_POLICY").ok().or_else(|| {
-            std::env::current_exe().ok().and_then(|p| {
-                let f = p.parent()?.join("thoraxrex-policy.txt");
-                if f.exists() { Some(f.to_string_lossy().to_string()) } else { None }
-            })
+            crate::eval::beside_exe("policy").map(|f| f.to_string_lossy().to_string())
         })?;
         if p == "none" {
             return None;
