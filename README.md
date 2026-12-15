@@ -1,23 +1,39 @@
 <p align="center"><img src="docs/foulbrood-bee.png" alt="FoulBrood bee" width="140"></p>
 
-# FoulBrood Engine
+# FoulBrood Engine: a free Hive AI
 
 **Swarm Global. Hive Local.**
 
-A Hive engine (base game plus Mosquito, Ladybug and Pillbug) written from scratch in Rust. It speaks the
-Universal Hive Protocol, so it works in the [FoulBrood viewer](https://github.com/georgeyanceyjr-hash/Foulbrood)
-and other UHP programs. It plays on hivegame.com as the bot **HotFrass**.
+FoulBrood Engine is a free, open-source AI for the board game **Hive** (base game plus the Mosquito, Ladybug and
+Pillbug expansions), with its own opening book. It speaks the **Universal Hive Protocol (UHP)**, so it plugs into any
+UHP viewer: the [FoulBrood app](https://github.com/georgeyanceyjr-hash/Foulbrood), **MzingaViewer** and others,
+just like Mzinga and Nokamute. You can also play it online on [hivegame.com](https://hivegame.com) as the bot
+**HotFrass**.
 
-This is **version 1.0**. During development the engine was called ThoraxRex (and its working folder still is);
-the program file is still named `thoraxrex`.
+## Download
 
-## Build and run
+**[FoulBrood Engine v1.0](https://github.com/georgeyanceyjr-hash/FoulBrood-Engine/releases/latest)**: Mac (Apple Silicon)
+and Windows 10/11 (64-bit). Unzip, keep the four files together, and point your Hive viewer at `foulbrood-engine`.
+Each zip has a README with first-run steps.
+
+## How strong is it?
+
+Before release it played **Nokamute** (a well-known open-source Hive engine) with real game clocks, both
+engines on 8 threads, Nokamute choosing its own openings:
+
+| Time control | Won | Drawn | Lost |
+|---|---|---|---|
+| 1 min + 2 s | 128 | 0 | 0 |
+| 3 min + 3 s | 64 | 0 | 0 |
+| 5 min + 4 s | 32 | 0 | 0 |
+
+## Build from source
 
     cargo build --release
 
-The engine is `target/release/thoraxrex`. Put a net next to it as `thoraxrex-net.txt` and, for the opening book,
-`thoraxrex-book.txt` (`h2h/v218/` is the build currently installed in the viewer — the same program with net q19 (self-play data plus 4,496 strong-player games), installed 26 Nov 2026 as a trial against Antsy and Formi: level with q17 in self-play, 102.5/200, and much better on the turning-point test in `cloud-tools/loss-analysis/review-1125.md`; `h2h/v216/` is the same program with net q17, which scored 228.5/400 against net q15 over two matches; `h2h/v215/` is the v214 program with net q15, which scored 225.5/400 against net q12; `h2h/v214/` is version 1.0 with a faster net evaluation, same net and same scores as v213; `h2h/v213/` is version 1.0 as first built for Apple Silicon, with its net; `tools/thoraxrex-book-v7.txt` is the installed book: v5 without the White line wP; bG1 -wP; wA1 wP/, lost 7 times out of 7 on 25 Nov). Then add the program to
-the viewer on its Engine tab. It is listed as "FoulBrood Book" when it finds a book and "FoulBrood" without one.
+The program is `target/release/thoraxrex` (the engine's development name was ThoraxRex). Put
+`foulbrood-net.txt`, `foulbrood-policy.txt` and `foulbrood-book.txt` from a release zip beside it.
+Options: `Threads`, `HashMB`. Set `TR_BOOK=none` to play without the book.
 
 ## What it is
 
