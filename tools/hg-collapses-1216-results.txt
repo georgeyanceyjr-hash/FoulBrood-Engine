@@ -1,0 +1,67 @@
+== verify 60s
+Formi 60+2 White ply 43            game wG3 wA3\     deep wG3 wA2-       -17 vs   -64  no clear mistake
+Antsy 60+2 White ply 31            game wB2 bB1      deep wB2 bB1        -23 vs   -93  no clear mistake
+Formi 60+2 Black ply 28            game bB1 bM\      deep bG2 bB2/       -59 vs   -78  no clear mistake
+Formi 60+2 White ply 37            game wB2 bB2\     deep wL /wB2         10 vs   -76  MISTAKE
+penguiNN 60+2 White ply 43         game bL wQ\       deep wG2 -wA1       -45 vs   -99  MISTAKE
+Antsy 1200+20 White ply 29         game wS1 /wA3     deep wS1 /wA3        -5 vs   -18  no clear mistake
+AlphaHive 60+2 Black ply 56        game bG3 bA1\     deep bG3 \bS2       -11 vs  -100  MISTAKE
+Hammerhead 60+2 Black ply 104      game bG2 wQ/      deep bA3 wA1\        -4 vs   -63  MISTAKE
+== test 3s
+Formi 60+2 White ply 37            wG1 /wB2     solved
+penguiNN 60+2 White ply 43         bL wQ\       FAILED (game move)
+AlphaHive 60+2 Black ply 56        bG3 \bS2     exact
+Hammerhead 60+2 Black ply 104      bA3 wA1\     exact
+solved 3/4, exact 2/4 at 3.0s
+== test 5s
+Formi 60+2 White ply 37            wG1 /wB2     solved
+penguiNN 60+2 White ply 43         bL wQ\       FAILED (game move)
+AlphaHive 60+2 Black ply 56        bG3 \bS2     exact
+Hammerhead 60+2 Black ply 104      bA3 wA1\     exact
+solved 3/4, exact 2/4 at 5.0s
+== test 10s
+Formi 60+2 White ply 37            wG1 /wB2     solved
+penguiNN 60+2 White ply 43         wM wA3\      solved
+AlphaHive 60+2 Black ply 56        bG3 \bS2     exact
+Hammerhead 60+2 Black ply 104      bA3 wQ-      solved
+solved 4/4, exact 1/4 at 10.0s
+== walkback 30s
+Formi 60+2 White ply 43            back 1 (ply 41) game wS1 wA1\     deep wS1 wA1/         3 vs   -60  MISTAKE
+Antsy 60+2 White ply 31            back 1 (ply 29) game wB2 \wB1     deep wB2 \wB1        42 vs   -20  -
+Antsy 60+2 White ply 31            back 2 (ply 27) game wA3 \bB2     deep wA3 \bB2        28 vs    50  -
+Antsy 60+2 White ply 31            back 3 (ply 25) game wA3 wA2\     deep wA3 -wB2        41 vs    20  MISTAKE
+Formi 60+2 Black ply 28            back 1 (ply 26) game bB2 wQ       deep bB2 wQ         -45 vs   -63  -
+Formi 60+2 Black ply 28            back 2 (ply 24) game bB2 bM       deep bB2 bM           5 vs   -26  -
+Formi 60+2 Black ply 28            back 3 (ply 22) game bA2 \wB1     deep bA2 \wB1         7 vs    -5  -
+Formi 60+2 Black ply 28            back 4 (ply 20) game bA3 bA1\     deep bA3 -bQ         11 vs    -4  -
+Formi 60+2 Black ply 28            back 5 (ply 18) game bA2 bB2\     deep bA2 bB1/        -4 vs    -7  -
+Antsy 1200+20 White ply 29         back 1 (ply 27) game wA2 bB2\     deep wA2 bB2\        10 vs   -15  -
+Antsy 1200+20 White ply 29         back 2 (ply 25) game wL \wA2      deep wG1 \wA2        42 vs     4  MISTAKE
+added 3 earlier mistakes
+== test 3s
+Formi 60+2 White ply 37            wL /wB2      exact
+penguiNN 60+2 White ply 43         bL wQ\       FAILED (game move)
+AlphaHive 60+2 Black ply 56        bG3 bA1\     FAILED (game move)
+Hammerhead 60+2 Black ply 104      bA3 wQ-      solved
+Formi 60+2 White ply 41 (before the collapse) wS1 wA1/     exact
+Antsy 60+2 White ply 25 (before the collapse) wA3 -wB2     exact
+Antsy 1200+20 White ply 25 (before the collapse) wL \wA2      FAILED (game move)
+solved 4/7, exact 3/7 at 3.0s
+== test 5s
+Formi 60+2 White ply 37            wB2 wB1-     FAILED (game move)
+penguiNN 60+2 White ply 43         bL wQ\       FAILED (game move)
+AlphaHive 60+2 Black ply 56        bG3 bB2-     solved
+Hammerhead 60+2 Black ply 104      bA3 wQ-      solved
+Formi 60+2 White ply 41 (before the collapse) wS1 wA1/     exact
+Antsy 60+2 White ply 25 (before the collapse) wA3 -wA2     solved
+Antsy 1200+20 White ply 25 (before the collapse) wL \wA2      FAILED (game move)
+solved 4/7, exact 1/7 at 5.0s
+== test 10s
+Formi 60+2 White ply 37            wG1 /wB2     solved
+penguiNN 60+2 White ply 43         wM wB1\      solved
+AlphaHive 60+2 Black ply 56        bG3 \bS2     exact
+Hammerhead 60+2 Black ply 104      bA3 wQ-      solved
+Formi 60+2 White ply 41 (before the collapse) wS1 wA1/     exact
+Antsy 60+2 White ply 25 (before the collapse) wB2 \wB1     solved
+Antsy 1200+20 White ply 25 (before the collapse) wL \wA2      FAILED (game move)
+solved 6/7, exact 2/7 at 10.0s

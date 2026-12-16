@@ -50,7 +50,15 @@
   "reply": "bG1 wP\\",
   "bot_view_before": 10,
   "bot_view_after_reply": -46,
-  "depth": 10
+  "depth": 10,
+  "deep": {
+   "secs": 60.0,
+   "best": "wG3 wA2-",
+   "best_view": -17,
+   "played_view": -64,
+   "real": false
+  },
+  "walked": "Formi 60+2 White ply 41 (before the collapse)"
  },
  {
   "name": "Antsy 60+2 White ply 31",
@@ -91,7 +99,15 @@
   "reply": "bG1 bL\\",
   "bot_view_before": 46,
   "bot_view_after_reply": -27,
-  "depth": 8
+  "depth": 8,
+  "deep": {
+   "secs": 60.0,
+   "best": "wB2 bB1",
+   "best_view": -23,
+   "played_view": -93,
+   "real": false
+  },
+  "walked": "Antsy 60+2 White ply 25 (before the collapse)"
  },
  {
   "name": "Formi 60+2 Black ply 28",
@@ -129,7 +145,15 @@
   "reply": "wM wA1\\",
   "bot_view_before": -7,
   "bot_view_after_reply": -64,
-  "depth": 7
+  "depth": 7,
+  "deep": {
+   "secs": 60.0,
+   "best": "bG2 bB2/",
+   "best_view": -59,
+   "played_view": -78,
+   "real": false
+  },
+  "walked": null
  },
  {
   "name": "Formi 60+2 White ply 37",
@@ -176,7 +200,14 @@
   "reply": "bG3 \\bA2",
   "bot_view_before": 16,
   "bot_view_after_reply": -46,
-  "depth": 7
+  "depth": 7,
+  "deep": {
+   "secs": 60.0,
+   "best": "wL /wB2",
+   "best_view": 10,
+   "played_view": -76,
+   "real": true
+  }
  },
  {
   "name": "penguiNN 60+2 White ply 43",
@@ -229,7 +260,14 @@
   "reply": "bG3 bP\\",
   "bot_view_before": 32,
   "bot_view_after_reply": -99,
-  "depth": 5
+  "depth": 5,
+  "deep": {
+   "secs": 60.0,
+   "best": "wG2 -wA1",
+   "best_view": -45,
+   "played_view": -99,
+   "real": true
+  }
  },
  {
   "name": "Antsy 1200+20 White ply 29",
@@ -268,7 +306,15 @@
   "reply": "bA3 bL\\",
   "bot_view_before": 9,
   "bot_view_after_reply": -89,
-  "depth": 12
+  "depth": 12,
+  "deep": {
+   "secs": 60.0,
+   "best": "wS1 /wA3",
+   "best_view": -5,
+   "played_view": -18,
+   "real": false
+  },
+  "walked": "Antsy 1200+20 White ply 25 (before the collapse)"
  },
  {
   "name": "AlphaHive 60+2 Black ply 56",
@@ -334,7 +380,14 @@
   "reply": "wS2 bQ\\",
   "bot_view_before": -10,
   "bot_view_after_reply": -100,
-  "depth": 9
+  "depth": 9,
+  "deep": {
+   "secs": 60.0,
+   "best": "bG3 \\bS2",
+   "best_view": -11,
+   "played_view": -100,
+   "real": true
+  }
  },
  {
   "name": "Hammerhead 60+2 Black ply 104",
@@ -448,6 +501,146 @@
   "reply": "wA1 \\bA3",
   "bot_view_before": 28,
   "bot_view_after_reply": -30,
-  "depth": 9
+  "depth": 9,
+  "deep": {
+   "secs": 60.0,
+   "best": "bA3 wA1\\",
+   "best_view": -4,
+   "played_view": -63,
+   "real": true
+  }
+ },
+ {
+  "name": "Formi 60+2 White ply 41 (before the collapse)",
+  "game": "YPrpg-fWTrBX",
+  "moves": [
+   "wP",
+   "bB1 wP-",
+   "wQ -wP",
+   "bQ bB1\\",
+   "wA1 \\wQ",
+   "bM bQ\\",
+   "wA1 /bM",
+   "bA1 bM-",
+   "wM wA1\\",
+   "bA1 /wM",
+   "wA2 \\wP",
+   "bS1 bB1/",
+   "wA2 bM/",
+   "bA2 -bA1",
+   "wA3 wA2/",
+   "bS1 wA3/",
+   "wB1 wQ\\",
+   "bA2 /wB1",
+   "wB2 wA3\\",
+   "bB2 bA2\\",
+   "wB2 wA2",
+   "bA3 bA1\\",
+   "wB2 bM",
+   "bA3 wA2\\",
+   "wQ \\bB1",
+   "bB2 wB1\\",
+   "wQ bB1/",
+   "bB2 wB1",
+   "wG1 -wA1",
+   "bS2 /bA1",
+   "wG2 wM-",
+   "bS2 wG2\\",
+   "wL \\wP",
+   "bA2 \\wL",
+   "wG1 wB2\\",
+   "bP bB2\\",
+   "wA1 /bA1",
+   "bL bS1-",
+   "wA1 bL-",
+   "bG1 bP\\"
+  ],
+  "played": "wS1 wA1\\",
+  "reply": "bA3 wS1-",
+  "deep": {
+   "secs": 30.0,
+   "best": "wS1 wA1/",
+   "best_view": 3,
+   "played_view": -60,
+   "real": true
+  }
+ },
+ {
+  "name": "Antsy 60+2 White ply 25 (before the collapse)",
+  "game": "kojIvhLIhiYe",
+  "moves": [
+   "wP",
+   "bB1 -wP",
+   "wQ wP-",
+   "bQ /bB1",
+   "wA1 wQ/",
+   "bA1 \\bB1",
+   "wA1 -bQ",
+   "bM bA1/",
+   "wM -wA1",
+   "bM wP\\",
+   "wB1 wM\\",
+   "bP /bM",
+   "wQ wP/",
+   "bA2 /bP",
+   "wB1 wA1\\",
+   "bA1 /wM",
+   "wB1 bQ",
+   "bA3 -bA2",
+   "wB2 \\wA1",
+   "bB2 \\bB1",
+   "wA2 \\wM",
+   "bS1 bM-",
+   "wA2 /bA3",
+   "bS1 wQ/"
+  ],
+  "played": "wA3 wA2\\",
+  "reply": "bB2 \\wP",
+  "deep": {
+   "secs": 30.0,
+   "best": "wA3 -wB2",
+   "best_view": 41,
+   "played_view": 20,
+   "real": true
+  }
+ },
+ {
+  "name": "Antsy 1200+20 White ply 25 (before the collapse)",
+  "game": "HtxMdJ7XBwUk",
+  "moves": [
+   "wP",
+   "bB1 -wP",
+   "wQ wP-",
+   "bA1 /bB1",
+   "wA1 \\wQ",
+   "bQ \\bB1",
+   "wA1 \\bQ",
+   "bM \\bA1",
+   "wB1 -wA1",
+   "bM \\wQ",
+   "wM \\wA1",
+   "bP \\bM",
+   "wQ wP\\",
+   "bL \\bA1",
+   "wB1 wA1",
+   "bA1 -wM",
+   "wA2 wB1/",
+   "bS1 bL\\",
+   "wA3 \\wA2",
+   "bS1 wQ\\",
+   "wA3 /bL",
+   "bA2 bM/",
+   "wB1 bQ",
+   "bA3 /bS1"
+  ],
+  "played": "wL \\wA2",
+  "reply": "bB2 bA2\\",
+  "deep": {
+   "secs": 30.0,
+   "best": "wG1 \\wA2",
+   "best_view": 42,
+   "played_view": 4,
+   "real": true
+  }
  }
 ]
