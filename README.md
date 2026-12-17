@@ -4,6 +4,11 @@
 
 **Swarm Global. Hive Local.**
 
+> **Just want to play it?** Get the **[FoulBrood app](https://github.com/georgeyanceyjr-hash/Foulbrood/releases/latest)**
+> for Mac and Windows. The engine comes built in, so there's nothing else to install, and it can also analyse your
+> games and run your own bot on hivegame.com. The downloads below are the engine on its own, for people who
+> already use a Hive viewer such as MzingaViewer.
+
 FoulBrood Engine is a free, open-source AI for the board game **Hive** (base game plus the Mosquito, Ladybug and
 Pillbug expansions), with its own opening book. It speaks the **Universal Hive Protocol (UHP)**, so it plugs into any
 UHP viewer: the [FoulBrood app](https://github.com/georgeyanceyjr-hash/Foulbrood), **MzingaViewer** and others,
