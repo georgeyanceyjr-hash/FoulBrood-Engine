@@ -1,0 +1,28 @@
+== verify 60s
+Hammerhead line, White move 14     game wB2 wA2      deep wB2 wA2         23 vs    21  no clear mistake
+Hammerhead line, White move 15     game wB2 bQ       deep wB2 bQ          44 vs    45  no clear mistake
+Hammerhead line, White move 16     game wG1 \wB1     deep wS1 \wB1        50 vs    33  no clear mistake
+Hammerhead line, White move 17     game wG2 \wM      deep wL wQ\          11 vs   -16  MISTAKE
+Hammerhead line, White move 18     game wL wQ\       deep wL wQ\          22 vs    16  no clear mistake
+Hammerhead line, White move 19     game wQ bB2/      deep wQ bB2/         -4 vs    21  no clear mistake
+Hammerhead line, White move 20     game wB2 bM       deep wB2 bP          -4 vs   -70  MISTAKE
+Hammerhead line, White move 21     game wA3 wA2\     deep wA2 bB2/       -62 vs   -88  MISTAKE
+Hammerhead line, White move 22     game wA3 bB2/     deep wA3 bB2/       -79 vs   -93  no clear mistake
+Hammerhead line, White move 23     game wG3 wA2\     deep wA2 /bA3       -45 vs   -87  MISTAKE
+Hammerhead line, White move 24     game wA2 \bA1     deep wB2 bP         -35 vs   -83  MISTAKE
+Hammerhead line, White move 25     game wB2 bQ       deep wA2 /bA3       -60 vs   -67  no clear mistake
+Hammerhead line, White move 26     game wA2 /bA3     deep wA2 /bA3       -55 vs   -81  no clear mistake
+== test 3s
+Hammerhead line, White move 17     wL wQ\       exact
+Hammerhead line, White move 20     wB2 bM       FAILED (game move)
+Hammerhead line, White move 21     wA3 wB1-     FAILED (game move)
+Hammerhead line, White move 23     wG3 wB1-     FAILED (game move)
+Hammerhead line, White move 24     wA2 /bA3     solved
+solved 2/5, exact 1/5 at 3.0s
+== test 10s
+Hammerhead line, White move 17     wG2 -wA1     FAILED (game move)
+Hammerhead line, White move 20     wG1 -wQ      solved
+Hammerhead line, White move 21     wA3 wB1-     FAILED (game move)
+Hammerhead line, White move 23     wG3 wB1-     FAILED (game move)
+Hammerhead line, White move 24     wA2 /wG2     FAILED (game move)
+solved 1/5, exact 0/5 at 10.0s

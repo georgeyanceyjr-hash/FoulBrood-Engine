@@ -4,6 +4,8 @@ the opponent's reply dropped its score by 50 or more (viewer scale). Made from t
   verify:  collapse_check.py verify engine positions.json secs [threads]
            Deep search of each position: the move it would play with time, and the scores (FoulBrood's view, viewer scale) of
            that move and of the move played in the game. Writes the results back into positions.json ("deep").
+  walkback: collapse_check.py walkback engine positions.json secs [threads]
+           Where the game move was not the mistake, looks back through FoulBrood's own earlier moves for the real one.
   test:    collapse_check.py test engine positions.json secs [threads] [ENV=V ...]
            Plays each verified position (deep best clearly better than the game move) at a bot-like time.
            Solved = it avoids the game move; exact = it plays the deep move.
@@ -59,6 +61,37 @@ def verify(eng, path, secs, threads):
     json.dump(pos, open(path, 'w'), indent=1)
 
 
+def walkback(eng, path, secs, threads, back=5):
+    """For each collapse where the game move was not the mistake (the position was already worse than FoulBrood thought),
+    deep-check up to `back` of its own earlier moves and add the latest real mistake to the set."""
+    pos = json.load(open(path))
+    added = []
+    for p in pos:
+        d = p.get('deep') or {}
+        if d.get('real') or 'walked' in p:
+            continue
+        p['walked'] = None
+        for j in range(1, back + 1):
+            i = len(p['moves']) - 2 * j
+            if i < 8:
+                break
+            pre, played = p['moves'][:i], p['moves'][i]
+            best, s_best = run(eng, pre, secs, threads)
+            _, s_reply = run(eng, pre + [played], secs, threads)
+            bv, pv = view(s_best), -view(s_reply)
+            real = not same(eng, pre, best, played) and bv - pv >= 20
+            print('%-34s back %d (ply %d) game %-12s deep %-12s %5s vs %5s  %s' % (p['name'], j, i + 1, played, best, bv, pv,
+                                                                                 'MISTAKE' if real else '-'), flush=True)
+            if real:
+                q = dict(name=p['name'].rsplit(' ply', 1)[0] + ' ply %d (before the collapse)' % (i + 1), game=p['game'], moves=pre,
+                         played=played, reply=p['moves'][i + 1], deep=dict(secs=secs, best=best, best_view=bv, played_view=pv, real=True))
+                added.append(q)
+                p['walked'] = q['name']
+                break
+    json.dump(pos + added, open(path, 'w'), indent=1)
+    print('added %d earlier mistakes' % len(added))
+
+
 def test(eng, path, secs, threads, env):
     pos = [p for p in json.load(open(path)) if p.get('deep', {}).get('real')]
     solved = exact = 0
@@ -74,4 +107,4 @@ if __name__ == '__main__':
     mode, eng, path, secs = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
     threads = int(sys.argv[5]) if len(sys.argv) > 5 and '=' not in sys.argv[5] else 0  # 0: the engine's default, as in games
     env = dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a)
-    verify(eng, path, secs, threads) if mode == 'verify' else test(eng, path, secs, threads, env)
+    {'verify': verify, 'walkback': walkback}[mode](eng, path, secs, threads) if mode in ('verify', 'walkback') else test(eng, path, secs, threads, env)
