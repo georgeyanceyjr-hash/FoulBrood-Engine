@@ -1,0 +1,815 @@
+  1/605 ply  0 book wP             31 | wL             10 -
+  2/605 ply  1 book bP wL\         -9 | bL wL-        -26 -
+  3/605 ply  2 book wA1 -wL        27 | wM \wL         19 KEEP
+  3/605 ply  2 book wA1 -wL        27 | wA1 \wL        23 KEEP
+  3/605 ply  2 book wA1 -wL        27 | wQ wL/         18 KEEP
+  4/605 ply  3 book bA1 bL\       -35 | bM bL\        -38 KEEP
+  4/605 ply  3 book bA1 bL\       -35 | bA1 bL-       -41 KEEP
+  5/605 ply  4 book wA1 /wQ        38 | wP wQ/          6 -
+  6/605 ply  1 book bP /wG1       -11 | bB1 wG1-      -30 -
+  7/605 ply  1 book bG1 wP\       -38 | bM wP-        -33 KEEP
+  8/605 ply  2 book wA1 \wP        39 | wQ -wP         39 KEEP
+  9/605 ply  3 book bQ bL-        -51 | bQ bL/        -47 KEEP
+  9/605 ply  3 book bQ bL-        -51 | bM bL-        -46 KEEP
+ 10/605 ply  4 book wA1 wQ/        48 | wA1 /wQ        49 KEEP
+ 11/605 ply  5 book bB1 bL/       -48 | bP bQ\        -53 KEEP
+ 11/605 ply  5 book bB1 bL/       -48 | bM bQ\        -49 KEEP
+ 12/605 ply  2 book wQ wP-         42 | wA1 wP/        38 KEEP
+ 13/605 ply  3 book bP \bG1       -41 | bB1 -bG1      -46 KEEP
+ 14/605 ply  4 book wA1 /wQ        44 | wA1 wQ/        47 KEEP
+ 15/605 ply  5 book bA1 bB1\      -44 | bQ -bB1       -52 KEEP
+ 16/605 ply  6 book wA1 -bQ        51 | wA2 wQ\        41 KEEP
+ 16/605 ply  6 book wA1 -bQ        51 | wM \wA1        54 KEEP
+ 17/605 ply  7 book bP bQ\        -42 | bL -bQ        -55 -
+ 17/605 ply  7 book bP bQ\        -42 | bA1 bB1/      -45 KEEP
+ 18/605 ply  8 book wA2 \bQ        51 | wA3 wQ-        35 -
+ 18/605 ply  8 book wA2 \bQ        51 | wM /wQ         57 KEEP
+ 18/605 ply  8 book wA2 \bQ        51 | wG1 wQ-        29 -
+ 19/605 ply  9 book bP bQ\        -37 | bM bQ/        -53 -
+ 19/605 ply  9 book bP bQ\        -37 | bM bQ\        -53 -
+ 20/605 ply 10 book wA1 bM/        39 | wA2 bM/        44 KEEP
+ 21/605 ply  2 book wP -wG1        15 | wA1 \wG1        8 KEEP
+ 21/605 ply  2 book wP -wG1        15 | wM -wG1         2 -
+ 22/605 ply  3 book bA1 bP/        -7 | bQ bP\         -9 KEEP
+ 22/605 ply  3 book bA1 bP/        -7 | bM bP-         -6 KEEP
+ 22/605 ply  3 book bA1 bP/        -7 | bA1 bP\       -17 KEEP
+ 23/605 ply  4 book wP -wG1        12 | wB1 -wG1        2 KEEP
+ 24/605 ply  9 book bM bP/         -4 | bB1 bP/        -6 KEEP
+ 24/605 ply  9 book bM bP/         -4 | bA2 bP/       -29 -
+ 25/605 ply  3 book bA1 -bL       -23 | bQ -bL        -35 -
+ 26/605 ply  2 book wA1 wG1\       29 | wM wG1-        27 KEEP
+ 26/605 ply  2 book wA1 wG1\       29 | wL wG1-        10 -
+ 27/605 ply  3 book bA1 \bB1      -24 | bA1 -bB1      -29 KEEP
+ 27/605 ply  3 book bA1 \bB1      -24 | bG1 \bB1      -45 -
+ 28/605 ply  4 book wQ wM\         29 | wA1 wG1/       26 KEEP
+ 29/605 ply  5 book bQ /bB1       -26 | bM -bB1       -34 KEEP
+ 30/605 ply  8 book wA2 \wQ        23 | wA2 wG1\       26 KEEP
+ 31/605 ply  9 book bM wQ-        -21 | bP bQ\        -39 -
+ 32/605 ply  4 book wQ /wG1        13 | wQ wG1\        12 KEEP
+ 33/605 ply  5 book bQ -bM        -21 | bB1 bM\       -23 KEEP
+ 33/605 ply  5 book bQ -bM        -21 | bL bM\        -38 -
+ 34/605 ply  6 book wA1 bM/        25 | wA1 bB1-       -6 -
+ 35/605 ply  7 book bQ -bM          4 | bQ \bM        -13 -
+ 36/605 ply  8 book wM wA1/        12 | wA2 -wG1        6 KEEP
+ 37/605 ply  9 book bA1 /bQ         1 | bG1 /bQ       -23 -
+ 38/605 ply  2 book wP \wG1        23 | wA1 \wG1       24 KEEP
+ 39/605 ply  3 book bP bG1\       -25 | bM bG1-       -23 KEEP
+ 40/605 ply  3 book bA1 -bL       -28 | bM \bL        -21 KEEP
+ 41/605 ply  2 book wA1 wP/        30 | wQ wP-         38 KEEP
+ 42/605 ply  3 book bQ \bM        -47 | bA1 \bM       -47 KEEP
+ 43/605 ply  4 book wA1 wQ\        43 | wA1 wQ/        39 KEEP
+ 44/605 ply  5 book bB1 \bM       -44 | bP bQ\        -54 KEEP
+ 44/605 ply  5 book bB1 \bM       -44 | bA1 \bM       -51 KEEP
+ 45/605 ply  6 book wB1 /wQ        56 | wA1 -bQ        44 -
+ 45/605 ply  6 book wB1 /wQ        56 | wM /wQ         50 KEEP
+ 46/605 ply  7 book bB1 bP-       -56 | bA1 bP-       -67 -
+ 47/605 ply  8 book wB1 /wA1       62 | wB1 \wA1       60 KEEP
+ 48/605 ply  3 book bM -bG1       -44 | bB1 -bG1      -51 KEEP
+ 49/605 ply  4 book wQ wA1\        53 | wM wA1-        47 KEEP
+ 49/605 ply  4 book wQ wA1\        53 | wQ wP\         31 -
+ 50/605 ply  9 book bA1 bB1/      -56 | bA1 bB1\      -54 KEEP
+ 51/605 ply  4 book wP -wG1         8 | wM -wG1        -1 KEEP
+ 52/605 ply  5 book bQ bA1\         0 | bQ bP\         -1 KEEP
+ 53/605 ply  3 book bQ bM-        -39 | bQ \bM        -45 KEEP
+ 53/605 ply  3 book bQ bM-        -39 | bB1 \bM       -34 KEEP
+ 54/605 ply  5 book bB1 \bM       -39 | bA1 \bM       -50 -
+ 55/605 ply  4 book wA1 wQ\        42 | wA1 \wQ        47 KEEP
+ 55/605 ply  4 book wA1 wQ\        42 | wA1 /wQ        46 KEEP
+ 56/605 ply  1 book bP wB1-       -12 | bG1 wB1-      -15 KEEP
+ 56/605 ply  1 book bP wB1-       -12 | bL wB1-       -18 KEEP
+ 57/605 ply  2 book wQ /wB1        15 | wA1 \wB1       11 KEEP
+ 57/605 ply  2 book wQ /wB1        15 | wM -wB1        10 KEEP
+ 58/605 ply  3 book bP bG1\       -17 | bB1 bG1-      -31 -
+ 59/605 ply  2 book wA1 wL/        11 | wM \wL          5 KEEP
+ 59/605 ply  2 book wA1 wL/        11 | wQ wL/         16 KEEP
+ 60/605 ply  3 book bQ bP\         -7 | bM bP\         -8 KEEP
+ 61/605 ply  7 book bA1 bB1/      -52 | bA1 bB1\      -55 KEEP
+ 62/605 ply  8 book wM /bQ         54 | wM \bQ         54 KEEP
+ 62/605 ply  8 book wM /bQ         54 | wM bQ\         32 -
+ 63/605 ply  9 book bA2 bB1\      -42 | bP bQ\        -41 KEEP
+ 63/605 ply  9 book bA2 bB1\      -42 | bL -bQ        -51 KEEP
+ 64/605 ply 11 book bA2 -bQ       -41 | bA2 /bQ       -44 KEEP
+ 65/605 ply 12 book wB1 /wA1       34 | wB1 wA1-       39 KEEP
+ 66/605 ply 13 book bA2 wB1-      -42 | bA2 wB1\      -39 KEEP
+ 67/605 ply  4 book wA1 wQ/        45 | wA1 /wQ        38 KEEP
+ 68/605 ply  5 book bQ bB1\       -35 | bQ bM\        -42 KEEP
+ 69/605 ply  6 book wB1 wQ\        50 | wM wQ\         40 KEEP
+ 70/605 ply  2 book wQ \wL         20 | wA1 wL/        21 KEEP
+ 70/605 ply  2 book wQ \wL         20 | wQ wL/         18 KEEP
+ 71/605 ply  3 book bP /bG1       -22 | bB1 bG1\      -45 -
+ 71/605 ply  3 book bP /bG1       -22 | bM bG1\       -30 KEEP
+ 72/605 ply  5 book bP /bG1       -48 | bB1 -bG1      -48 KEEP
+ 73/605 ply  6 book wM wA1/        53 | wM wQ/         49 KEEP
+ 74/605 ply  7 book bQ \bB1       -51 | bQ -bB1       -58 KEEP
+ 75/605 ply  8 book wM /bQ         55 | wM \bA1        43 -
+ 75/605 ply  8 book wM /bQ         55 | wM bQ\         35 -
+ 76/605 ply  3 book bM bG1\       -21 | bB1 bG1\      -32 -
+ 77/605 ply  2 book wP wL/         25 | wM wL-         24 KEEP
+ 77/605 ply  2 book wP wL/         25 | wQ wL-         25 KEEP
+ 77/605 ply  2 book wP wL/         25 | wA1 wL/        25 KEEP
+ 77/605 ply  2 book wP wL/         25 | wQ wL/         18 KEEP
+ 78/605 ply  3 book bA1 /bB1      -24 | bM -bB1       -20 KEEP
+ 78/605 ply  3 book bA1 /bB1      -24 | bL \bB1       -38 -
+ 79/605 ply  5 book bP /bQ        -34 | bP bQ\        -41 KEEP
+ 80/605 ply  5 book bA1 bB1/      -52 | bQ -bB1       -53 KEEP
+ 81/605 ply  6 book wA1 -bQ        51 | wM /wQ         52 KEEP
+ 82/605 ply  7 book bM bQ\        -53 | bA1 bB1/      -53 KEEP
+ 82/605 ply  7 book bM bQ\        -53 | bA1 bB1\      -54 KEEP
+ 83/605 ply  8 book wM /bQ         55 | wM bQ\         35 -
+ 83/605 ply  8 book wM /bQ         55 | wM \bQ         54 KEEP
+ 84/605 ply  9 book bA2 bB1\      -41 | bP bQ\        -46 KEEP
+ 85/605 ply  3 book bQ bL\        -22 | bM bL\        -22 KEEP
+ 85/605 ply  3 book bQ bL\        -22 | bQ bL-        -29 KEEP
+ 85/605 ply  3 book bQ bL\        -22 | bA1 bL-       -19 KEEP
+ 86/605 ply  5 book bQ /bM        -26 | bA1 bM/       -41 -
+ 86/605 ply  5 book bQ /bM        -26 | bA1 -bM       -44 -
+ 87/605 ply  6 book wQ /wM         25 | wQ \wA1        14 -
+ 88/605 ply  5 book bQ bP/         -9 | bM bA1/       -19 KEEP
+ 89/605 ply  8 book wB1 wA1\       12 | wB1 /wG1       16 KEEP
+ 90/605 ply  9 book bQ \wA1       -19 | bB1 \bQ       -33 -
+ 91/605 ply 12 book wQ \bB1         6 | wB1 bB1        29 KEEP
+ 92/605 ply 13 book bQ /wA1       -26 | bA1 -wQ       -31 KEEP
+ 93/605 ply  3 book bM bP\        -17 | bL bP/        -31 -
+ 93/605 ply  3 book bM bP\        -17 | bM bP-        -17 KEEP
+ 93/605 ply  3 book bM bP\        -17 | bL bP\        -29 -
+ 94/605 ply  4 book wA1 \wL        37 | wB1 \wL         2 -
+ 94/605 ply  4 book wA1 \wL        37 | wA1 -wQ        31 KEEP
+ 95/605 ply  7 book bB1 bP\        13 | bM /bQ         12 KEEP
+ 95/605 ply  7 book bB1 bP\        13 | bB1 /bQ         6 KEEP
+ 96/605 ply  3 book bQ bP-         -9 | bM bP-        -16 KEEP
+ 96/605 ply  3 book bQ bP-         -9 | bA1 bP-        -7 KEEP
+ 97/605 ply  4 book wQ \wM         13 | wA1 \wG1        4 KEEP
+ 97/605 ply  4 book wQ \wM         13 | wL \wG1        -6 -
+ 98/605 ply  3 book bM bB1-       -25 | bA1 bB1/      -29 KEEP
+ 99/605 ply  8 book wA2 wM\        21 | wA1 bM-        24 KEEP
+100/605 ply  9 book bA1 wQ/       -25 | bA2 bQ\       -43 -
+100/605 ply  9 book bA1 wQ/       -25 | bA2 /bQ       -42 -
+100/605 ply  9 book bA1 wQ/       -25 | bA2 \bA1      -45 -
+101/605 ply  3 book bA1 bM-       -23 | bQ bM/        -27 KEEP
+102/605 ply  5 book bQ bA1\       -48 | bQ bM\        -49 KEEP
+103/605 ply  6 book wA1 bQ-        51 | wA1 bQ\        49 KEEP
+104/605 ply  7 book bA2 bQ/       -53 | bA2 bA1-      -52 KEEP
+104/605 ply  7 book bA2 bQ/       -53 | bA2 \bA1      -52 KEEP
+104/605 ply  7 book bA2 bQ/       -53 | bA2 bA1/      -50 KEEP
+105/605 ply  8 book wM wA1-        50 | wB1 /wA1       51 KEEP
+105/605 ply  8 book wM wA1-        50 | wM wQ\         41 KEEP
+106/605 ply  3 book bA1 bP\       -40 | bQ bP/        -43 KEEP
+106/605 ply  3 book bA1 bP\       -40 | bM bP-        -43 KEEP
+107/605 ply  4 book wA1 \wQ        38 | wA1 /wQ        46 KEEP
+107/605 ply  4 book wA1 \wQ        38 | wA1 wQ/        40 KEEP
+108/605 ply  7 book bA1 \bM       -42 | bA1 bM/       -47 KEEP
+109/605 ply  8 book wA2 \bQ        47 | wA2 /bA1       38 KEEP
+109/605 ply  8 book wA2 \bQ        47 | wA1 /bA1       39 KEEP
+110/605 ply  9 book bA2 bB1/      -39 | bS1 bB1/      -53 -
+111/605 ply  5 book bB1 bM\       -50 | bA1 bM\       -52 KEEP
+111/605 ply  5 book bB1 bM\       -50 | bP \bQ        -58 KEEP
+111/605 ply  5 book bB1 bM\       -50 | bA1 bQ/       -53 KEEP
+111/605 ply  5 book bB1 bM\       -50 | bP bQ/        -56 KEEP
+112/605 ply  6 book wA1 bQ-        53 | wA1 bQ/        52 KEEP
+113/605 ply  8 book wM \wA1        47 | wM wQ\         37 KEEP
+113/605 ply  8 book wM \wA1        47 | wM wQ/         43 KEEP
+113/605 ply  8 book wM \wA1        47 | wB1 wA1-       43 KEEP
+114/605 ply  6 book wM wA1/        48 | wM -wQ         51 KEEP
+115/605 ply  9 book bA2 \bB1      -48 | bS1 \bB1      -50 KEEP
+115/605 ply  9 book bA2 \bB1      -48 | bL -bQ        -54 KEEP
+116/605 ply  3 book bA1 \bP       -10 | bM bP/         -5 KEEP
+116/605 ply  3 book bA1 \bP       -10 | bG1 bP-       -20 KEEP
+116/605 ply  3 book bA1 \bP       -10 | bB1 bP/       -19 KEEP
+117/605 ply  3 book bM bB1-       -43 | bA1 bB1-      -41 KEEP
+117/605 ply  3 book bM bB1-       -43 | bQ bB1/       -41 KEEP
+117/605 ply  3 book bM bB1-       -43 | bL bB1/       -55 -
+118/605 ply  4 book wA1 wQ/        48 | wA1 \wQ        46 KEEP
+119/605 ply  5 book bM bB1\       -43 | bL bB1/       -59 -
+120/605 ply  6 book wM wA1\        59 | wM wQ/         47 -
+120/605 ply  6 book wM wA1\        59 | wA2 /wQ        55 KEEP
+121/605 ply  4 book wA1 wQ/        41 | wA1 -wQ        37 KEEP
+122/605 ply  5 book bM -bQ        -44 | bP /bQ        -48 KEEP
+123/605 ply  4 book wP wM/         28 | wQ wM\         27 KEEP
+123/605 ply  4 book wP wM/         28 | wQ \wM         33 KEEP
+124/605 ply  7 book bA1 -wM       -13 | bM bQ\        -42 -
+125/605 ply  5 book bQ /bM        -39 | bA1 /bM       -43 KEEP
+126/605 ply  6 book wA1 bM-        35 | wM wQ\         27 KEEP
+127/605 ply  7 book bQ /bM        -23 | bQ bM-        -61 -
+128/605 ply  9 book bM \wQ        -42 | bA2 bA1-      -33 KEEP
+129/605 ply  7 book bP bQ/        -47 | bL -bQ        -51 KEEP
+130/605 ply  8 book wA1 /bQ        54 | wG1 wQ-        17 -
+130/605 ply  8 book wA1 /bQ        54 | wA3 wQ-        38 -
+131/605 ply  4 book wA1 /wQ        55 | wA1 wQ/        52 KEEP
+131/605 ply  4 book wA1 /wQ        55 | wA1 -wQ        48 KEEP
+132/605 ply  5 book bA1 bB1-      -53 | bM bB1-       -51 KEEP
+133/605 ply  9 book bA2 wB1/      -49 | bA2 \wB1      -57 KEEP
+134/605 ply 10 book wA2 wA1-       50 | wM wQ/         42 KEEP
+135/605 ply  3 book bM bP/        -29 | bM bP-        -18 KEEP
+136/605 ply  4 book wA1 wQ/         9 | wA1 \wQ        10 KEEP
+136/605 ply  4 book wA1 wQ/         9 | wB1 wQ/         6 KEEP
+137/605 ply  5 book bA1 /bM       -20 | bQ \bM        -16 KEEP
+137/605 ply  5 book bA1 /bM       -20 | bL \bM        -37 -
+138/605 ply  8 book wA2 wQ/        -7 | wA2 wA1-      -21 -
+139/605 ply  7 book bA2 bA1-      -40 | bM bQ/        -37 KEEP
+140/605 ply  8 book wB1 /wA1       42 | wM wQ\         27 -
+140/605 ply  8 book wB1 /wA1       42 | wB1 wA1-       39 KEEP
+141/605 ply  9 book bA2 bB1/      -48 | bL \bQ        -47 KEEP
+142/605 ply 11 book bS1 \wA2      -50 | bA2 /bQ       -55 KEEP
+143/605 ply  5 book bM bA1/       -34 | bQ bP/        -37 KEEP
+144/605 ply  6 book wA1 bQ-        44 | wA1 bQ/        46 KEEP
+145/605 ply  8 book wA2 /wA1       50 | wB1 /wA1       45 KEEP
+145/605 ply  8 book wA2 /wA1       50 | wM wQ\         42 KEEP
+146/605 ply  4 book wA1 \wQ        41 | wA1 wQ\        41 KEEP
+146/605 ply  4 book wA1 \wQ        41 | wA1 /wQ        46 KEEP
+147/605 ply  7 book bA2 -bA1      -46 | bM bA1\       -50 KEEP
+147/605 ply  7 book bA2 -bA1      -46 | bM -bA1       -48 KEEP
+148/605 ply  8 book wM -wA1        49 | wM \wQ         35 -
+149/605 ply  9 book bM /wP        -47 | bM \wM        -62 -
+150/605 ply 10 book wB1 /wA1       50 | wA2 wQ/        49 KEEP
+150/605 ply 10 book wB1 /wA1       50 | wA2 /wA1       39 -
+151/605 ply  8 book wA2 \bQ        46 | wA1 \bA1       39 KEEP
+152/605 ply  4 book wQ wM\         25 | wA1 \wM        22 KEEP
+152/605 ply  4 book wQ wM\         25 | wA1 wM/        28 KEEP
+153/605 ply  5 book bP /bB1       -26 | bA1 \bB1      -30 KEEP
+153/605 ply  5 book bP /bB1       -26 | bQ \bB1       -37 -
+154/605 ply  6 book wQ /wM         20 | wQ wA1-        28 KEEP
+155/605 ply  3 book bA1 /bB1      -31 | bG1 -bB1      -37 KEEP
+156/605 ply  3 book bA1 bL/       -22 | bM bL/        -32 KEEP
+156/605 ply  3 book bA1 bL/       -22 | bQ bL-        -38 -
+157/605 ply  5 book bP bM\        -32 | bQ -bM        -50 -
+157/605 ply  5 book bP bM\        -32 | bA1 -bM       -36 KEEP
+158/605 ply  7 book bM -wQ        -71 | bA1 bM\       -47 KEEP
+158/605 ply  7 book bM -wQ        -71 | bM -wL        -79 KEEP
+159/605 ply  8 book wB1 wA1/       49 | wB1 -wA1       46 KEEP
+160/605 ply  5 book bQ -bB1       -41 | bQ \bB1       -47 KEEP
+160/605 ply  5 book bQ -bB1       -41 | bL -bB1       -53 -
+161/605 ply  5 book bA1 bB1\      -49 | bQ -bB1       -54 KEEP
+162/605 ply  6 book wA1 /bQ        54 | wM wQ/         58 KEEP
+162/605 ply  6 book wA1 /bQ        54 | wA2 wQ/        44 KEEP
+163/605 ply 10 book wA2 -wQ        42 | wS1 /wM        13 -
+164/605 ply  3 book bA1 \bG1      -37 | bB1 -bG1      -50 -
+165/605 ply  5 book bA1 bB1\      -54 | bQ -bB1       -52 KEEP
+166/605 ply  6 book wA1 \wQ        54 | wA1 wQ-        52 KEEP
+167/605 ply  7 book bA1 bB1\      -53 | bS1 bB1/      -61 KEEP
+167/605 ply  7 book bA1 bB1\      -53 | bA1 bB1/      -52 KEEP
+168/605 ply  8 book wM \bQ         67 | wM bQ\         50 -
+169/605 ply 10 book wB1 /wM        49 | wM bB1         36 -
+170/605 ply 11 book bA1 \bS1      -36 | bS1 wA1/      -51 -
+171/605 ply 13 book bQ /bB1       -58 | bA1 bB1\      -57 KEEP
+171/605 ply 13 book bQ /bB1       -58 | bM bQ\        -57 KEEP
+172/605 ply  6 book wA1 bM-        33 | wA2 wA1/       37 KEEP
+173/605 ply  7 book bQ bA1-       -40 | bQ \bM        -32 KEEP
+174/605 ply  3 book bM -bB1       -39 | bA1 \bB1      -25 KEEP
+174/605 ply  3 book bM -bB1       -39 | bQ /bB1       -29 KEEP
+175/605 ply  4 book wA1 -wQ        55 | wA1 wQ/        56 KEEP
+176/605 ply  3 book bA1 -bB1      -25 | bA1 \bB1      -28 KEEP
+176/605 ply  3 book bA1 -bB1      -25 | bL -bB1       -43 -
+177/605 ply  7 book bM bQ/        -54 | bA1 bB1\      -52 KEEP
+177/605 ply  7 book bM bQ/        -54 | bA1 bB1/      -50 KEEP
+178/605 ply  8 book wM \bQ         51 | wM /bA1        43 KEEP
+179/605 ply  3 book bP /bL        -21 | bQ /bL        -23 KEEP
+179/605 ply  3 book bP /bL        -21 | bQ bL-        -38 -
+180/605 ply  4 book wA1 wQ/        31 | wA1 wL/        30 KEEP
+181/605 ply  3 book bP bG1/        -9 | bB1 bG1-      -30 -
+182/605 ply  3 book bP -bG1       -15 | bB1 /bG1      -24 KEEP
+183/605 ply  4 book wA1 \wB1       23 | wM \wQ         23 KEEP
+183/605 ply  4 book wA1 \wB1       23 | wQ wB1\       -12 -
+184/605 ply  5 book bQ -bB1       -21 | bA1 \bB1      -25 KEEP
+184/605 ply  5 book bQ -bB1       -21 | bQ /bB1       -22 KEEP
+185/605 ply  8 book wM bQ\         17 | wM bQ-         20 KEEP
+186/605 ply 10 book wB2 wM-        11 | wM bB1         -8 -
+186/605 ply 10 book wB2 wM-        11 | wA1 /bQ         3 KEEP
+187/605 ply  3 book bP \bG1       -22 | bB1 -bG1      -33 -
+187/605 ply  3 book bP \bG1       -22 | bM -bG1       -23 KEEP
+187/605 ply  3 book bP \bG1       -22 | bL \bG1       -43 -
+188/605 ply  4 book wA1 \wQ        33 | wA1 wL\        32 KEEP
+189/605 ply  4 book wA1 \wL        19 | wB1 \wQ       -13 -
+190/605 ply  5 book bB1 /bM       -23 | bL /bM        -35 -
+191/605 ply  8 book wB1 wA1/       19 | wB1 \wL        11 KEEP
+192/605 ply  9 book bQ /wA1       -12 | bA1 -wB1      -26 -
+193/605 ply 10 book wB2 wA1/       16 | wB2 wA1\       32 KEEP
+194/605 ply  4 book wM /wA1        27 | wQ wB1\        28 KEEP
+195/605 ply  2 book wQ wG1-        23 | wA1 wG1/       30 KEEP
+196/605 ply  3 book bP \bB1        -9 | bM -bB1       -22 -
+197/605 ply  4 book wM wL\         29 | wA1 wL\         9 -
+198/605 ply  3 book bA1 bP/        -9 | bM bP-         -8 KEEP
+198/605 ply  3 book bA1 bP/        -9 | bL bP-        -14 KEEP
+199/605 ply  4 book wA1 wB1\        3 | wQ wB1/        -5 KEEP
+200/605 ply  3 book bP bB1-       -45 | bM bB1\       -40 KEEP
+200/605 ply  3 book bP bB1-       -45 | bA1 bB1-      -50 KEEP
+201/605 ply  5 book bP bB1-       -46 | bA1 bB1-      -45 KEEP
+202/605 ply  4 book wM -wG1        19 | wQ \wG1        19 KEEP
+203/605 ply  3 book bA1 bP/       -18 | bA1 bP\       -18 KEEP
+203/605 ply  3 book bA1 bP/       -18 | bM bP-        -12 KEEP
+203/605 ply  3 book bA1 bP/       -18 | bQ bP/         -6 KEEP
+204/605 ply  2 book wQ -wP         50 | wA1 \wP        47 KEEP
+204/605 ply  2 book wQ -wP         50 | wQ \wP         37 -
+205/605 ply  6 book wM -wQ         19 | wA2 wQ-        14 KEEP
+206/605 ply  7 book bQ bM-        -18 | bQ bP-        -22 KEEP
+207/605 ply  8 book wA2 bQ/        29 | wM -wQ          9 -
+208/605 ply  9 book bM \wM         -6 | bA1 /bQ       -40 -
+209/605 ply  7 book bM -bQ        -50 | bA1 -bB1      -52 KEEP
+209/605 ply  7 book bM -bQ        -50 | bA1 bB1/      -53 KEEP
+210/605 ply  5 book bB1 -bQ       -51 | bM bQ/        -48 KEEP
+210/605 ply  5 book bB1 -bQ       -51 | bP \bQ        -49 KEEP
+210/605 ply  5 book bB1 -bQ       -51 | bP bQ/        -55 KEEP
+211/605 ply  6 book wA1 bQ\        48 | wA1 /bQ        46 KEEP
+212/605 ply  7 book bA1 bQ/       -37 | bA1 bQ\       -56 -
+213/605 ply  5 book bQ bB1-       -48 | bQ bB1\       -50 KEEP
+213/605 ply  5 book bQ bB1-       -48 | bM bB1-       -43 KEEP
+214/605 ply  8 book wB1 wA1\       56 | wM wQ\         36 -
+215/605 ply  9 book bM wM-        -50 | bM wM\        -62 -
+216/605 ply  3 book bQ bL/        -46 | bQ bL-        -46 KEEP
+216/605 ply  3 book bQ bL/        -46 | bQ \bL        -49 KEEP
+216/605 ply  3 book bQ bL/        -46 | bM bL/        -52 KEEP
+217/605 ply  6 book wA1 bM-        15 | wB1 -wQ         6 KEEP
+218/605 ply  4 book wQ wM/          8 | wA1 wM-        10 KEEP
+218/605 ply  4 book wQ wM/          8 | wQ wM-          3 KEEP
+219/605 ply  5 book bQ bM/        -12 | bQ /bM        -22 KEEP
+220/605 ply  6 book wQ -wM         17 | wQ /wM          4 -
+220/605 ply  6 book wQ -wM         17 | wQ \wA1        14 KEEP
+221/605 ply  7 book bB1 \bQ       -25 | bL \bQ        -34 KEEP
+221/605 ply  7 book bB1 \bQ       -25 | bL -bQ        -36 -
+222/605 ply  7 book bM bQ/        -55 | bA1 bB1\      -52 KEEP
+223/605 ply  9 book bA2 bB1\      -43 | bP bQ\        -40 KEEP
+224/605 ply  3 book bB1 bG1-      -23 | bQ /bG1       -24 KEEP
+225/605 ply  5 book bB2 -bB1      -39 | bQ bB1\       -46 KEEP
+226/605 ply  6 book wM wA1-        49 | wM wQ/         48 KEEP
+227/605 ply  3 book bQ bP-         -7 | bL bP/        -28 -
+227/605 ply  3 book bQ bP-         -7 | bM bP-        -11 KEEP
+228/605 ply 11 book bB1 /bM       -29 | bS1 bQ/       -41 -
+229/605 ply 13 book bB1 /bM       -41 | bS1 wQ/       -53 -
+230/605 ply  5 book bB1 bM/       -48 | bA1 bM/       -49 KEEP
+230/605 ply  5 book bB1 bM/       -48 | bP /bQ        -55 KEEP
+231/605 ply  8 book wM /bQ         47 | wM /bB1         3 -
+232/605 ply  7 book bQ \bB1       -51 | bQ -bB1       -52 KEEP
+233/605 ply  5 book bM bA1\       -20 | bQ bP\        -19 KEEP
+234/605 ply  7 book bA1 bB1/      -52 | bA1 bB1\      -52 KEEP
+235/605 ply  8 book wM \bQ         38 | wM \bA1        44 KEEP
+235/605 ply  8 book wM \bQ         38 | wM bQ\         32 KEEP
+236/605 ply  4 book wQ wM\         45 | wA1 wM\        38 KEEP
+237/605 ply  5 book bA1 bB1/      -50 | bQ -bB1       -55 KEEP
+237/605 ply  5 book bA1 bB1/      -50 | bA1 bB1\      -52 KEEP
+238/605 ply  7 book bQ \bB1       -48 | bQ -bB1       -52 KEEP
+239/605 ply  8 book wM /bQ         43 | wM \bQ         55 KEEP
+239/605 ply  8 book wM /bQ         43 | wM bQ\         38 KEEP
+240/605 ply  5 book bQ \bB1       -54 | bA1 bB1/      -54 KEEP
+241/605 ply  6 book wA1 wQ/        51 | wA1 wQ\        51 KEEP
+242/605 ply  7 book bQ \bB1       -51 | bQ -bB1       -53 KEEP
+243/605 ply  6 book wA1 \wQ        48 | wA1 wQ-        51 KEEP
+244/605 ply  7 book bQ /bB1       -50 | bQ -bB1       -52 KEEP
+245/605 ply  7 book bA2 /bA1      -46 | bA2 \bA1      -49 KEEP
+246/605 ply  9 book bA2 \bA1      -55 | bA2 /bA1      -55 KEEP
+247/605 ply  1 book bP wS1/        -1 | bG1 wS1-      -19 -
+248/605 ply  5 book bP bG1\       -23 | bQ bM\        -24 KEEP
+249/605 ply  4 book wA1 /wM        31 | wQ wM/         31 KEEP
+250/605 ply  8 book wM /bQ         42 | wM bQ\         39 KEEP
+251/605 ply 10 book wB1 /wM        39 | wM bB1         12 -
+252/605 ply 12 book wA1 /bQ        14 | wG1 wQ/        12 KEEP
+252/605 ply 12 book wA1 /bQ        14 | wA1 \bA1        2 -
+253/605 ply 13 book bL -bQ         -9 | bA1 wG1-      -21 -
+254/605 ply 10 book wM \wA2        36 | wA2 \bA1       17 -
+255/605 ply 11 book bP \wQ        -16 | bM wQ-        -44 -
+256/605 ply 12 book wM bQ/         28 | wM bQ-         27 KEEP
+257/605 ply 13 book bB1 bM/       -51 | bA2 \bG1      -44 KEEP
+258/605 ply  3 book bB1 -bG1      -37 | bM -bG1       -28 KEEP
+259/605 ply  4 book wA1 /wM        28 | wQ \wM         17 -
+259/605 ply  4 book wA1 /wM        28 | wA1 wM/        29 KEEP
+260/605 ply  5 book bQ \bB1       -36 | bG2 bB1/      -60 -
+260/605 ply  5 book bQ \bB1       -36 | bL bB1/       -52 -
+260/605 ply  5 book bQ \bB1       -36 | bA1 bB1\      -44 KEEP
+261/605 ply  6 book wQ \wM         58 | wQ wA1-        43 -
+262/605 ply 12 book wP -wQ         21 | wM -wA2         0 -
+263/605 ply  4 book wQ \wM         29 | wA1 wM/        27 KEEP
+263/605 ply  4 book wQ \wM         29 | wA1 \wM        28 KEEP
+264/605 ply  4 book wA1 wQ/        49 | wA1 -wQ        46 KEEP
+264/605 ply  4 book wA1 wQ/        49 | wM wQ-         40 KEEP
+265/605 ply  6 book wQ \wM         54 | wQ wM/         33 -
+265/605 ply  6 book wQ \wM         54 | wQ wA1-        32 -
+266/605 ply 10 book wB2 /wA1       58 | wB1 wP         56 KEEP
+267/605 ply  5 book bM bQ\        -45 | bA1 \bB1      -50 KEEP
+268/605 ply  4 book wA1 \wQ        56 | wA1 wQ\        51 KEEP
+268/605 ply  4 book wA1 \wQ        56 | wA1 wQ/        39 -
+269/605 ply  5 book bB2 \bB1      -50 | bA1 -bB1      -52 KEEP
+269/605 ply  5 book bB2 \bB1      -50 | bQ bL\        -72 -
+270/605 ply  6 book wA2 \wQ        54 | wM /wQ         40 -
+271/605 ply  8 book wM /bQ         58 | wM bQ\         43 -
+271/605 ply  8 book wM /bQ         58 | wM \bA1        44 -
+272/605 ply 10 book wB1 /wM        39 | wM bB1         17 -
+272/605 ply 10 book wB1 /wM        39 | wS1 wM\        23 -
+273/605 ply 12 book wA1 \bQ        21 | wA1 \bA1        2 -
+274/605 ply  6 book wM \wQ         63 | wA1 bQ/        62 KEEP
+275/605 ply  7 book bM -bB1       -67 | bA1 -bL       -72 KEEP
+276/605 ply 10 book wB1 wM\        33 | wM bB1         17 -
+276/605 ply 10 book wB1 wM\        33 | wS1 wM\        27 KEEP
+277/605 ply 12 book wA1 /bQ        17 | wA1 \bA1       -4 -
+278/605 ply  6 book wA1 \wM        29 | wM -wQ         10 -
+278/605 ply  6 book wA1 \wM        29 | wA1 wQ-        18 -
+279/605 ply 13 book bA2 wB1-      -43 | bA2 wB1\      -37 KEEP
+280/605 ply  6 book wA1 bM\        46 | wA1 /bM        35 -
+281/605 ply  7 book bQ bA1\       -36 | bQ bA1-       -46 KEEP
+282/605 ply  8 book wM /wA1        48 | wM -wA1        50 KEEP
+282/605 ply  8 book wM /wA1        48 | wM wA1\        48 KEEP
+283/605 ply  2 book wA1 /wM         7 | wQ \wM         -1 KEEP
+284/605 ply  3 book bA1 bG1\       -3 | bL bG1-       -17 -
+284/605 ply  3 book bA1 bG1\       -3 | bB1 bG1-      -11 KEEP
+284/605 ply  3 book bA1 bG1\       -3 | bB1 bG1\       -9 KEEP
+285/605 ply  4 book wA1 \wQ        15 | wA1 wQ\        17 KEEP
+285/605 ply  4 book wA1 \wQ        15 | wA1 \wM        14 KEEP
+286/605 ply  6 book wA1 bB1\        7 | wA1 bL-        12 KEEP
+287/605 ply  7 book bQ bB1\        -8 | bQ /bB1       -20 -
+288/605 ply  8 book wA2 \wM        24 | wA2 \wQ        18 KEEP
+288/605 ply  8 book wA2 \wM        24 | wA2 -wQ        22 KEEP
+289/605 ply  4 book wA1 wQ-        47 | wA1 wQ/        34 -
+290/605 ply  5 book bP bB1-       -33 | bA1 /bB1      -43 KEEP
+290/605 ply  5 book bP bB1-       -33 | bA1 bB1-      -41 KEEP
+290/605 ply  5 book bP bB1-       -33 | bL /bB1       -61 -
+291/605 ply  6 book wA1 bM\        44 | wA1 bM-        38 KEEP
+292/605 ply  9 book bP bQ-        -47 | bA2 bQ-       -48 KEEP
+293/605 ply 10 book wM bQ\         52 | wM \bQ         24 -
+294/605 ply 12 book wA2 wA1\       19 | wB1 -wM        12 KEEP
+295/605 ply  4 book wQ \wA1        24 | wQ \wL         14 KEEP
+296/605 ply  5 book bQ bM\        -17 | bQ bM-        -26 KEEP
+297/605 ply  7 book bB1 bP\       -29 | bA1 bP\       -28 KEEP
+298/605 ply  8 book wB1 wA1-       26 | wA2 /wL        27 KEEP
+299/605 ply  4 book wQ \wA1        10 | wQ \wL          8 KEEP
+300/605 ply  5 book bA1 bP/        -7 | bM bQ/        -24 -
+301/605 ply  7 book bA1 bQ-       -13 | bA1 /bQ       -28 -
+302/605 ply 10 book wA2 wB1\       14 | wB2 \wA1       20 KEEP
+303/605 ply 13 book bB1 bQ-       -29 | bA2 \wQ       -45 -
+304/605 ply  6 book wA1 bM/        42 | wA1 bM-        33 KEEP
+305/605 ply  9 book bA1 \wQ       -15 | bA1 -wB1      -33 -
+306/605 ply  5 book bB1 bG1\      -10 | bQ bL-        -25 -
+307/605 ply  6 book wA2 \wQ         7 | wA1 bL-         6 KEEP
+307/605 ply  6 book wA2 \wQ         7 | wA2 wQ\        10 KEEP
+308/605 ply  6 book wB1 wQ/        14 | wB1 /wQ         1 -
+309/605 ply  7 book bM \bA1        -1 | bA2 bQ-       -19 -
+310/605 ply  4 book wA1 \wQ        16 | wA1 \wM        17 KEEP
+311/605 ply  5 book bB2 /bB1      -13 | bQ bB1-       -16 KEEP
+312/605 ply  8 book wB1 wA1/       57 | wM wQ/         42 -
+312/605 ply  8 book wB1 wA1/       57 | wM wQ\         42 -
+313/605 ply  8 book wB1 /wL        24 | wP \wQ        -20 -
+314/605 ply  9 book bA2 /wQ         0 | bM \bA1        11 KEEP
+315/605 ply 10 book wA2 wP/       -16 | wA2 /wL       -25 KEEP
+316/605 ply  5 book bA1 bB1-      -54 | bQ /bL        -67 -
+316/605 ply  5 book bA1 bB1-      -54 | bM bB1-       -56 KEEP
+317/605 ply  8 book wB1 -wA1       72 | wM wQ\         52 -
+318/605 ply  5 book bM bB1/       -43 | bL bB1\       -55 -
+319/605 ply  7 book bQ bB1/       -54 | bQ /bL        -64 KEEP
+320/605 ply  8 book wA1 bQ\        59 | wA1 /bQ        58 KEEP
+321/605 ply  9 book bM bA1\       -54 | bA2 bA1\      -59 KEEP
+322/605 ply 11 book bA1 -wB1      -51 | bA1 /wB1      -57 KEEP
+323/605 ply  5 book bM bQ/        -49 | bA1 bP/       -42 KEEP
+324/605 ply  7 book bA1 -wB1        3 | bM bQ/        -14 -
+324/605 ply  7 book bA1 -wB1        3 | bA1 \wQ       -12 -
+325/605 ply  9 book bM -wQ        -38 | bA1 \wQ       -28 KEEP
+326/605 ply 10 book wA1 bM/        28 | wB1 bP          7 -
+327/605 ply 12 book wA1 bQ\         4 | wA2 wA1\        2 KEEP
+328/605 ply 10 book wB1 wA1-       59 | wA2 \wA1       39 -
+329/605 ply 11 book bA1 wB1/      -60 | bB1 -bA2      -67 KEEP
+329/605 ply 11 book bA1 wB1/      -60 | bB1 bA2/      -62 KEEP
+330/605 ply 10 book wA1 -bQ        48 | wB1 -wQ        37 -
+331/605 ply  8 book wM bQ/         49 | wM -bA1        44 KEEP
+332/605 ply 10 book wB1 wM\        37 | wM bB1         17 -
+333/605 ply 12 book wA1 /bQ        18 | wA1 \bA1       -4 -
+334/605 ply  7 book bQ \bB1       -50 | bQ -bB1       -50 KEEP
+335/605 ply  4 book wA1 wM-         1 | wA1 -wQ         0 KEEP
+336/605 ply  8 book wA2 -wA1       32 | wA2 wQ\        25 KEEP
+337/605 ply  6 book wB1 wQ\        43 | wA1 bQ\        28 -
+337/605 ply  6 book wB1 wQ\        43 | wM wQ/         40 KEEP
+338/605 ply  8 book wB1 wQ/        25 | wB1 /wA1      -11 -
+338/605 ply  8 book wB1 wQ/        25 | wM wQ/        -26 -
+339/605 ply  9 book bM wP           1 | bA1 bM/       -37 -
+339/605 ply  9 book bM wP           1 | bA1 bQ/       -56 -
+340/605 ply  6 book wA1 bM\        35 | wA1 /bQ        26 KEEP
+341/605 ply  7 book bP bQ/        -47 | bL -bQ        -54 KEEP
+341/605 ply  7 book bP bQ/        -47 | bA1 bB1/      -44 KEEP
+341/605 ply  7 book bP bQ/        -47 | bG2 -bQ       -63 -
+341/605 ply  7 book bP bQ/        -47 | bA1 bB1\      -44 KEEP
+342/605 ply  8 book wA2 /bQ        52 | wA3 wQ\        37 -
+343/605 ply  9 book bP bQ/        -39 | bM bQ\        -56 -
+344/605 ply  8 book wM /bQ         53 | wM \bA1        38 -
+345/605 ply  3 book bP /bL        -34 | bQ bL-        -37 KEEP
+345/605 ply  3 book bP /bL        -34 | bM bL\        -31 KEEP
+345/605 ply  3 book bP /bL        -34 | bA1 bL-       -37 KEEP
+346/605 ply  5 book bP bQ-        -44 | bP bQ\        -43 KEEP
+346/605 ply  5 book bP bQ-        -44 | bA1 /bL       -44 KEEP
+347/605 ply  6 book wA1 bQ/        41 | wB1 wQ/        22 -
+347/605 ply  6 book wA1 bQ/        41 | wM wQ/         34 KEEP
+348/605 ply  6 book wA1 bB1/       29 | wA1 bQ-        28 KEEP
+348/605 ply  6 book wA1 bB1/       29 | wM wA1-        27 KEEP
+349/605 ply  9 book bB1 bQ\       -42 | bA2 \wM       -54 -
+350/605 ply  8 book wM bQ-         53 | wM bQ/         41 -
+351/605 ply  7 book bM bQ\        -59 | bA1 bB1/      -52 KEEP
+351/605 ply  7 book bM bQ\        -59 | bS1 bB1\      -58 KEEP
+352/605 ply  4 book wA1 \wQ        42 | wA1 wQ/        40 KEEP
+353/605 ply  7 book bA1 bP-       -45 | bA1 /bM       -50 KEEP
+354/605 ply 13 book bB1 bA1\       -7 | bA2 bA1\      -19 -
+355/605 ply  9 book bM bP\         -7 | bM bQ\        -40 -
+356/605 ply 10 book wA2 \wA1       11 | wB1 bP         16 KEEP
+357/605 ply  7 book bB1 /bM       -24 | bA1 /bM       -24 KEEP
+357/605 ply  7 book bB1 /bM       -24 | bA1 bQ-       -15 KEEP
+358/605 ply  6 book wM -wA1        26 | wB1 \wQ         6 -
+358/605 ply  6 book wM -wA1        26 | wM \wQ         30 KEEP
+358/605 ply  6 book wM -wA1        26 | wA1 bL\         5 -
+359/605 ply  9 book bA1 \bM        13 | bS1 /bL         4 KEEP
+360/605 ply  9 book bB1 /bM       -20 | bA1 /wQ       -30 KEEP
+361/605 ply 13 book bL bB1-       -33 | bG2 bB1-      -33 KEEP
+362/605 ply  9 book bP bQ/        -38 | bM bQ/        -54 -
+362/605 ply  9 book bP bQ/        -38 | bM bQ\        -53 -
+363/605 ply  8 book wM /bQ         55 | wM \bA1        41 -
+363/605 ply  8 book wM /bQ         55 | wM bQ\         41 -
+364/605 ply  9 book bA2 bB1/      -41 | bP bQ/        -41 KEEP
+364/605 ply  9 book bA2 bB1/      -41 | bL -bQ        -50 KEEP
+365/605 ply  8 book wM \bQ         54 | wM /bA1        44 KEEP
+366/605 ply  5 book bP \bQ        -51 | bP bQ/        -57 KEEP
+366/605 ply  5 book bP \bQ        -51 | bM bQ/        -51 KEEP
+367/605 ply  6 book wM /wA1        61 | wM -wA1        57 KEEP
+368/605 ply  6 book wM wA1-        52 | wM \wQ         48 KEEP
+369/605 ply  9 book bP bQ\        -57 | bP /bQ        -57 KEEP
+370/605 ply  4 book wQ \wA1        54 | wQ \wP         46 KEEP
+371/605 ply  6 book wA1 bM-        55 | wA1 bQ\        36 -
+372/605 ply 12 book wB1 \wA1       51 | wB1 wA1-       31 -
+373/605 ply 13 book bA1 /wQ       -57 | bA1 \wB1      -53 KEEP
+374/605 ply  5 book bP bQ-        -46 | bM bQ\        -55 KEEP
+374/605 ply  5 book bP bQ-        -46 | bA1 bQ-       -53 KEEP
+374/605 ply  5 book bP bQ-        -46 | bP bQ\        -50 KEEP
+375/605 ply  5 book bQ /bB1       -41 | bQ -bB1       -47 KEEP
+375/605 ply  5 book bQ /bB1       -41 | bA1 bB1/      -41 KEEP
+376/605 ply  8 book wM /bQ         46 | wM bQ\         41 KEEP
+377/605 ply  9 book bM bQ/        -35 | bB2 bQ/       -43 KEEP
+378/605 ply 10 book wB1 /wM        38 | wM bB1         13 -
+379/605 ply 12 book wA1 \bQ        15 | wA1 -bQ         9 KEEP
+380/605 ply 13 book bA1 -wA1      -11 | bM bQ/        -23 -
+381/605 ply  4 book wQ \wA1        41 | wQ \wP         42 KEEP
+382/605 ply  5 book bP bG1/       -40 | bB1 bG1\      -54 -
+382/605 ply  5 book bP bG1/       -40 | bB1 bG1/      -51 -
+383/605 ply  6 book wA1 bM-        46 | wM wA1\        50 KEEP
+384/605 ply  7 book bQ bB1\       -52 | bQ bG1/       -57 KEEP
+384/605 ply  7 book bQ bB1\       -52 | bQ /bB1       -50 KEEP
+385/605 ply  8 book wM wA1/        59 | wM wA1\        58 KEEP
+386/605 ply  6 book wQ \wA1        17 | wQ wM/         -1 -
+387/605 ply  8 book wM /bQ         69 | wM \bQ         65 KEEP
+388/605 ply  4 book wQ \wA1        44 | wQ \wP         45 KEEP
+389/605 ply  5 book bQ \bB1       -40 | bQ /bB1       -40 KEEP
+390/605 ply  5 book bQ \bM        -20 | bA1 \bM       -16 KEEP
+390/605 ply  5 book bQ \bM        -20 | bQ bM\        -43 -
+390/605 ply  5 book bQ \bM        -20 | bQ bM/        -49 -
+391/605 ply  5 book bA1 bB1/      -56 | bM bB1/       -54 KEEP
+392/605 ply  9 book bB1 bG1       -66 | bL \bQ        -68 KEEP
+393/605 ply  7 book bA1 bQ-       -30 | bA1 \bQ       -42 -
+394/605 ply  5 book bM bQ-        -41 | bP bQ-        -38 KEEP
+394/605 ply  5 book bM bQ-        -41 | bA1 \bL       -52 -
+395/605 ply  4 book wQ wP/         45 | wL wP/         13 -
+396/605 ply  4 book wA1 \wQ        54 | wA1 wQ/        51 KEEP
+397/605 ply  7 book bQ -bB1       -62 | bQ bG2/       -62 KEEP
+398/605 ply  8 book wM \bQ         61 | wM /bB1        36 -
+399/605 ply  4 book wQ \wM         47 | wB1 \wP        34 -
+400/605 ply 11 book bA2 -wA2      -48 | bA2 /wA2      -45 KEEP
+401/605 ply  6 book wA1 bA1/       54 | wA1 bA1-       49 KEEP
+402/605 ply  5 book bP bG1/        -3 | bL bB1/       -16 -
+403/605 ply 10 book wB1 wM\        56 | wA2 wM/        47 KEEP
+404/605 ply  4 book wA1 wM-        23 | wA1 \wM        14 KEEP
+404/605 ply  4 book wA1 wM-        23 | wQ wM-         17 KEEP
+405/605 ply  5 book bQ \bL        -25 | bM \bA1       -37 -
+406/605 ply  4 book wA1 /wQ        47 | wA1 wQ/        39 KEEP
+407/605 ply  5 book bP bG1/       -41 | bB1 bG1/      -54 -
+408/605 ply  7 book bQ bB1/       -50 | bQ bB1-       -53 KEEP
+409/605 ply  9 book bM -bQ        -48 | bA1 \bB1      -43 KEEP
+410/605 ply 10 book wA1 \bQ        37 | wA1 \bA1       17 -
+411/605 ply 11 book bA2 \bQ       -18 | bA2 bQ/       -26 KEEP
+412/605 ply  9 book bA1 bG1/       -8 | bA1 bL/        -9 KEEP
+413/605 ply  6 book wM /wQ         47 | wM /wA1        58 KEEP
+414/605 ply  7 book bA1 bP-       -55 | bM /bP        -62 KEEP
+415/605 ply 12 book wL wQ-         18 | wL wQ/         19 KEEP
+416/605 ply  7 book bA1 bB1\      -42 | bA1 bB1/      -47 KEEP
+417/605 ply  8 book wM \bQ         51 | wM bQ/         35 -
+417/605 ply  8 book wM \bQ         51 | wM /bQ         43 KEEP
+418/605 ply 13 book bM bB2/        -2 | bA2 bB2/      -12 KEEP
+419/605 ply  9 book bA1 wA1/      -44 | bA2 \bA1      -67 -
+419/605 ply  9 book bA1 wA1/      -44 | bM wA1/       -57 -
+420/605 ply  3 book bA1 bP\       -17 | bM bP-        -19 KEEP
+421/605 ply  6 book wM -wA1        46 | wM -wQ         46 KEEP
+422/605 ply  6 book wA1 bM-        37 | wM wQ\         34 KEEP
+423/605 ply  8 book wB1 -wA1       50 | wB1 wA1\       50 KEEP
+424/605 ply  9 book bA1 /wB1      -44 | bA1 wB1\      -51 KEEP
+425/605 ply 11 book bM bQ/        -47 | bA2 bB1\      -52 KEEP
+426/605 ply 12 book wB2 wA1        48 | wB2 \wA1       40 KEEP
+427/605 ply  6 book wA1 bA1-       52 | wA1 bA1/       42 KEEP
+428/605 ply  7 book bB1 bM\       -47 | bA2 bM\       -49 KEEP
+429/605 ply  8 book wM wQ/         44 | wB1 wQ\        41 KEEP
+430/605 ply  8 book wA1 \bA1       48 | wA1 bA1/       49 KEEP
+431/605 ply  9 book bM wP          21 | bA1 bM\       -10 -
+431/605 ply  9 book bM wP          21 | bA1 \bB1      -13 -
+432/605 ply 10 book wB1 wA1/       20 | wB1 wA1-       14 KEEP
+433/605 ply  6 book wA1 \bA1       53 | wA1 bA1/       45 KEEP
+434/605 ply 10 book wB1 -wM        51 | wB1 wM\        44 KEEP
+435/605 ply  9 book bA2 bB1/      -55 | bA1 -wB1      -54 KEEP
+436/605 ply  5 book bM -bQ        -52 | bP -bQ        -50 KEEP
+437/605 ply  9 book bP \bQ        -57 | bA1 wA1-      -63 KEEP
+438/605 ply  5 book bP -bQ        -48 | bM \bQ        -48 KEEP
+439/605 ply  6 book wM /wA1        40 | wM /wQ         45 KEEP
+440/605 ply  4 book wA1 wQ-        41 | wA1 wQ/        33 KEEP
+441/605 ply  5 book bB1 bQ-       -49 | bA1 bQ/       -52 KEEP
+441/605 ply  5 book bB1 bQ-       -49 | bA1 \bQ       -51 KEEP
+442/605 ply  7 book bM \bQ        -52 | bA2 /bQ       -49 KEEP
+443/605 ply  9 book bM bQ\        -35 | bB2 bQ\       -36 KEEP
+444/605 ply  4 book wQ wA1-        52 | wM wA1-        29 -
+445/605 ply 10 book wB1 -wM        56 | wB1 wM/        46 KEEP
+445/605 ply 10 book wB1 -wM        56 | wA2 wM/        44 -
+446/605 ply  6 book wA1 -bQ        38 | wA1 /bQ        37 KEEP
+447/605 ply  7 book bA1 bM/       -44 | bA1 \bM       -49 KEEP
+448/605 ply  8 book wM -bA1        38 | wA1 -bA1       23 -
+449/605 ply  5 book bQ /bM         -3 | bL bM\         -2 KEEP
+450/605 ply  6 book wA1 wQ-         3 | wB1 wL        -15 -
+451/605 ply  7 book bQ bM/        -45 | bQ bM-        -61 -
+452/605 ply  5 book bQ /bM        -23 | bA1 bM/       -13 KEEP
+453/605 ply  6 book wA1 \bQ        52 | wM wA1-        54 KEEP
+453/605 ply  6 book wA1 \bQ        52 | wM wA1\        43 KEEP
+454/605 ply 11 book bA1 -wB1      -48 | bA1 /wB1      -56 KEEP
+455/605 ply  3 book bP \bG1        -6 | bB1 -bG1      -22 -
+455/605 ply  3 book bP \bG1        -6 | bL -bG1       -23 -
+456/605 ply  5 book bQ bB1-       -45 | bM bB1-       -52 KEEP
+457/605 ply  6 book wM wQ\         49 | wB1 wQ\        52 KEEP
+458/605 ply  6 book wM wQ-         51 | wB1 wQ-        42 KEEP
+459/605 ply  3 book bP bG1-        -8 | bB1 bG1/      -18 KEEP
+460/605 ply  8 book wM wA1\        42 | wA2 /wQ        20 -
+461/605 ply  7 book bL -bQ         15 | bG1 -bQ         6 KEEP
+462/605 ply  8 book wB1 bP         -3 | wA1 wQ\        -5 KEEP
+463/605 ply  4 book wA1 wP\        25 | wM wQ\         17 KEEP
+464/605 ply  5 book bB1 /bG1      -24 | bB1 /bQ       -26 KEEP
+465/605 ply 10 book wB1 \wM        33 | wM bB1         15 -
+466/605 ply  5 book bQ \bM        -54 | bB1 /bM       -55 KEEP
+466/605 ply  5 book bQ \bM        -54 | bA1 /bM       -49 KEEP
+467/605 ply  6 book wA1 bM-        46 | wA1 bM\        50 KEEP
+468/605 ply  7 book bP bQ-        -52 | bA1 \bQ       -52 KEEP
+468/605 ply  7 book bP bQ-        -52 | bP \bQ        -56 KEEP
+469/605 ply 12 book wA1 /bQ        16 | wA1 -bQ         7 KEEP
+469/605 ply 12 book wA1 /bQ        16 | wA1 \bA1        3 -
+470/605 ply 13 book bA1 -wA1       -7 | bA2 bQ/       -16 KEEP
+470/605 ply 13 book bA1 -wA1       -7 | bA2 bB2\      -13 KEEP
+471/605 ply  5 book bA1 \bQ       -39 | bM -bQ        -54 -
+472/605 ply  7 book bQ /bM        -28 | bQ bL\        -49 -
+473/605 ply  5 book bA1 -bQ       -42 | bB2 -bQ       -47 KEEP
+474/605 ply  6 book wA1 /bA1       54 | wA1 bA1\       36 -
+475/605 ply  4 book wQ \wA1        31 | wQ \wL         34 KEEP
+476/605 ply  5 book bP \bM        -31 | bQ bM/        -58 -
+476/605 ply  5 book bP \bM        -31 | bQ /bM        -47 -
+477/605 ply  8 book wB1 wA1/       58 | wB1 -wA1       51 KEEP
+478/605 ply  6 book wM /wQ         53 | wM wA1\        55 KEEP
+479/605 ply  8 book wB1 wA1/       70 | wB1 -wA1       62 KEEP
+480/605 ply  5 book bP bQ-        -51 | bM bQ/        -48 KEEP
+481/605 ply  6 book wM wA1\        51 | wA2 /wQ        37 -
+482/605 ply  6 book wB1 wQ-        57 | wA1 bQ/        48 KEEP
+483/605 ply  8 book wB1 wP         57 | wA1 bQ/        55 KEEP
+484/605 ply 11 book bA2 wQ\       -54 | bA3 /bP       -60 KEEP
+485/605 ply  8 book wA2 wA1\       55 | wM wQ/         40 -
+486/605 ply  8 book wM /bQ         54 | wM /bA1        44 KEEP
+486/605 ply  8 book wM /bQ         54 | wM bQ/         35 -
+487/605 ply  9 book bA2 bB1/      -50 | bA1 -wB1      -50 KEEP
+487/605 ply  9 book bA2 bB1/      -50 | bM bQ/        -50 KEEP
+488/605 ply  9 book bA1 bB1/      -39 | bB2 bB1/      -34 KEEP
+489/605 ply 10 book wA2 wM\        21 | wM bB1         21 KEEP
+490/605 ply 12 book wA1 /bQ        22 | wA2 \wQ        10 -
+491/605 ply  5 book bQ bM/        -52 | bA1 bM/       -47 KEEP
+492/605 ply  5 book bQ /bM         -5 | bL bM\        -33 -
+492/605 ply  5 book bQ /bM         -5 | bL bM/        -34 -
+492/605 ply  5 book bQ /bM         -5 | bB1 bM\       -28 -
+493/605 ply  4 book wP wL/         29 | wQ wL/         24 KEEP
+493/605 ply  4 book wP wL/         29 | wM wA1/        31 KEEP
+494/605 ply  5 book bB1 bL/       -23 | bM /bL        -36 -
+494/605 ply  5 book bB1 bL/       -23 | bQ bL/        -43 -
+495/605 ply  4 book wA1 wQ/        47 | wA1 \wQ        55 KEEP
+495/605 ply  4 book wA1 wQ/        47 | wA1 wQ-        56 KEEP
+496/605 ply 13 book bM -bB1        -6 | bL -bB1        -3 KEEP
+497/605 ply  6 book wA1 \bM        47 | wA2 wQ/        36 -
+498/605 ply  8 book wA1 \bQ        36 | wA1 bQ/        23 -
+499/605 ply  7 book bQ bM\        -40 | bQ bL/        -60 -
+500/605 ply  6 book wM /wQ         55 | wA1 -bM        46 KEEP
+501/605 ply  4 book wA1 \wQ        47 | wA1 wQ\        38 KEEP
+502/605 ply  5 book bQ /bB1       -37 | bA1 /bB1      -50 -
+503/605 ply  5 book bA1 bM\       -48 | bA1 /bM       -68 -
+504/605 ply  5 book bA1 /bB1      -50 | bM /bB1       -54 KEEP
+505/605 ply  9 book bA1 bM/       -33 | bA1 bL\       -42 KEEP
+506/605 ply  7 book bA1 bB1-      -42 | bG2 /bQ       -64 -
+507/605 ply  6 book wA1 bM\        49 | wA1 bM-        38 -
+508/605 ply  8 book wA2 wA1/       31 | wM /wQ         33 KEEP
+509/605 ply  9 book bA1 \wQ       -28 | bP -bQ        -47 -
+510/605 ply  7 book bA1 bQ-       -16 | bB1 bQ-       -22 KEEP
+510/605 ply  7 book bA1 bQ-       -16 | bG1 bQ-       -36 -
+511/605 ply  8 book wM /bQ         33 | wM -bQ         40 KEEP
+512/605 ply  3 book bA1 \bP       -12 | bA1 -bP       -15 KEEP
+513/605 ply  7 book bA1 \bQ       -35 | bA1 \bM       -38 KEEP
+513/605 ply  7 book bA1 \bQ       -35 | bA1 bM-       -48 -
+514/605 ply  6 book wA1 \bM        35 | wM /wQ         37 KEEP
+515/605 ply  7 book bQ bB1\       -55 | bQ -bM        -55 KEEP
+516/605 ply  3 book bM \bG1       -14 | bB1 bG1/      -17 KEEP
+517/605 ply  3 book bM /bP        -16 | bL \bP        -30 -
+517/605 ply  3 book bM /bP        -16 | bM -bP        -10 KEEP
+518/605 ply  4 book wQ \wA1        40 | wQ \wL         33 KEEP
+519/605 ply  5 book bA1 bL\       -21 | bA1 bQ-       -26 KEEP
+520/605 ply  6 book wM /wQ         36 | wB1 /wQ        23 -
+521/605 ply  2 book wA1 \wL        28 | wQ \wL         30 KEEP
+522/605 ply  8 book wA2 /bQ        45 | wA1 /bA1       40 KEEP
+523/605 ply 13 book bA2 -bQ       -59 | bL wA2\       -74 -
+524/605 ply 11 book bP bQ/        -44 | bM bQ/        -60 -
+525/605 ply 11 book bA2 bB1/      -41 | bM bQ/        -48 KEEP
+526/605 ply 12 book wM bM/         44 | wB1 -wA1       30 -
+527/605 ply 10 book wA1 \bQ        48 | wA2 wQ-        43 KEEP
+527/605 ply 10 book wA1 \bQ        48 | wA2 wQ\        43 KEEP
+528/605 ply 11 book bP bQ/        -46 | bM bQ/        -60 -
+529/605 ply 12 book wA2 \bM        39 | wB1 wM\        31 KEEP
+529/605 ply 12 book wA2 \bM        39 | wA1 bM/        30 KEEP
+530/605 ply 10 book wB1 wA1/       58 | wB1 wA1\       62 KEEP
+530/605 ply 10 book wB1 wA1/       58 | wA2 \wQ        42 -
+531/605 ply 12 book wA2 -wA1       45 | wA1 bM/        32 -
+531/605 ply 12 book wA2 -wA1       45 | wA2 bM/        44 KEEP
+531/605 ply 12 book wA2 -wA1       45 | wB1 /wQ        33 -
+532/605 ply  3 book bP /bB1       -12 | bM -bB1       -17 KEEP
+533/605 ply 10 book wA2 bM\        51 | wA1 bM\        47 KEEP
+534/605 ply 12 book wA2 -bQ        49 | wM wQ\         25 -
+535/605 ply 13 book bA1 bB1/      -44 | bM wA1        -68 -
+536/605 ply  9 book bP \bQ        -39 | bB2 bQ/       -62 -
+537/605 ply  5 book bA1 /bP       -10 | bM /bQ        -36 -
+538/605 ply  3 book bA1 \bP         1 | bM -bP         -9 KEEP
+539/605 ply  5 book bQ bM\         -4 | bA1 bM/        -7 KEEP
+540/605 ply  6 book wA1 /bQ        46 | wA1 bM-        38 KEEP
+541/605 ply  5 book bQ \bM          8 | bL bM/         -9 -
+541/605 ply  5 book bQ \bM          8 | bB1 bM\         2 KEEP
+542/605 ply  6 book wA1 bM\        55 | wM /wQ         62 KEEP
+543/605 ply  8 book wM wQ/        -26 | wB1 bP        -33 KEEP
+544/605 ply 13 book bM bB2/        -7 | bA2 /bQ        -5 KEEP
+544/605 ply 13 book bM bB2/        -7 | bA2 bB2/       -3 KEEP
+545/605 ply  3 book bP \bB1       -10 | bL -bB1       -30 -
+545/605 ply  3 book bP \bB1       -10 | bG1 -bB1      -33 -
+546/605 ply  3 book bP \bB1       -12 | bG1 -bB1      -23 -
+547/605 ply  3 book bM -bG1       -31 | bB1 \bG1      -38 KEEP
+547/605 ply  3 book bM -bG1       -31 | bL -bG1       -47 -
+548/605 ply  8 book wM /bQ         49 | wM \bA1        26 -
+548/605 ply  8 book wM /bQ         49 | wM bQ\         37 -
+548/605 ply  8 book wM /bQ         49 | wM \bQ         41 KEEP
+549/605 ply  4 book wM wA1/        48 | wM \wA1        38 KEEP
+549/605 ply  4 book wM wA1/        48 | wQ \wA1        45 KEEP
+550/605 ply  8 book wM /bQ         46 | wM bQ/         39 KEEP
+550/605 ply  8 book wM /bQ         46 | wM /bA1        38 KEEP
+551/605 ply  7 book bM bQ\        -48 | bA1 bB1\      -42 KEEP
+552/605 ply  3 book bQ /bP         -6 | bM /bP        -12 KEEP
+553/605 ply  4 book wA1 \wQ        50 | wA1 wQ/        51 KEEP
+554/605 ply  6 book wA1 bM-        47 | wA1 bM\        40 KEEP
+554/605 ply  6 book wA1 bM-        47 | wM wQ\         50 KEEP
+555/605 ply  3 book bM -bP         -2 | bL /bP        -13 -
+556/605 ply  7 book bM \bP        -58 | bA1 /bP       -65 KEEP
+556/605 ply  7 book bM \bP        -58 | bA1 \bP       -61 KEEP
+557/605 ply  2 book wA1 /wL        33 | wQ wL-         23 KEEP
+558/605 ply  4 book wP wA1/        22 | wQ \wA1        19 KEEP
+559/605 ply  3 book bA1 /bP        17 | bM -bP         12 KEEP
+560/605 ply  7 book bA1 bQ-       -21 | bS1 bM\       -43 -
+561/605 ply  6 book wM -wQ         42 | wB1 -wQ        24 -
+562/605 ply  3 book bP bG1\        -7 | bB1 bG1-      -23 -
+563/605 ply  5 book bQ bB1\       -19 | bQ bB1-       -21 KEEP
+564/605 ply  5 book bQ /bM         15 | bB1 bM\        14 KEEP
+565/605 ply  6 book wM /wQ         24 | wM wA1\        23 KEEP
+566/605 ply  3 book bP -bG1        -5 | bM /bG1       -14 KEEP
+567/605 ply  3 book bA1 /bP         4 | bA1 -bP        -3 KEEP
+568/605 ply  5 book bA1 bM/       -12 | bL bM/        -26 -
+568/605 ply  5 book bA1 bM/       -12 | bL bM\        -33 -
+569/605 ply  8 book wM bB1/        42 | wM bQ-         51 KEEP
+569/605 ply  8 book wM bB1/        42 | wM bQ\         46 KEEP
+570/605 ply  2 book wQ -wL         25 | wA1 \wL        26 KEEP
+571/605 ply  5 book bP /bB1        -9 | bA1 \bB1      -20 -
+571/605 ply  5 book bP /bB1        -9 | bQ \bB1       -12 KEEP
+572/605 ply  5 book bA1 bM\         5 | bQ \bM          5 KEEP
+573/605 ply  6 book wA1 bM-        51 | wA1 bQ/        40 -
+573/605 ply  6 book wA1 bM-        51 | wM wQ\         44 KEEP
+574/605 ply  4 book wA1 -wQ        52 | wM \wQ         46 KEEP
+575/605 ply 10 book wB1 wA1-       49 | wA2 wQ/        31 -
+576/605 ply  6 book wA1 /bM        35 | wA1 bM\        19 -
+576/605 ply  6 book wA1 /bM        35 | wM \wQ         29 KEEP
+577/605 ply  4 book wA1 \wQ        50 | wA1 wQ/        54 KEEP
+577/605 ply  4 book wA1 \wQ        50 | wA1 /wQ        47 KEEP
+577/605 ply  4 book wA1 \wQ        50 | wA1 wQ\        51 KEEP
+578/605 ply  8 book wM bM\         55 | wM bQ/         36 -
+579/605 ply  7 book bA1 -bP       -42 | bA1 /bL       -43 KEEP
+579/605 ply  7 book bA1 -bP       -42 | bA1 bP/       -47 KEEP
+580/605 ply  3 book bQ -bP         -2 | bM -bP        -15 -
+581/605 ply 10 book wM wA1-        21 | wM /wQ         23 KEEP
+582/605 ply  7 book bA1 bP\       -48 | bS1 /bM       -70 -
+583/605 ply 11 book bA1 -wB1      -53 | bA1 /wB1      -56 KEEP
+584/605 ply  8 book wA1 bQ-        45 | wM bQ\         48 KEEP
+585/605 ply  5 book bP /bB1       -30 | bP \bB1       -17 KEEP
+586/605 ply  8 book wM -bQ         61 | wM bQ\         44 -
+587/605 ply  4 book wA1 wQ\        52 | wA1 \wQ        49 KEEP
+588/605 ply  5 book bA1 bM/       -12 | bL bM/        -23 -
+589/605 ply  6 book wA1 bM-        49 | wM wQ\         51 KEEP
+590/605 ply  6 book wA1 -bM        46 | wM \wQ         50 KEEP
+591/605 ply  7 book bA1 bL/       -43 | bP /bQ        -48 KEEP
+592/605 ply  6 book wA1 /wB1       -3 | wB1 wL        -13 KEEP
+593/605 ply  6 book wA1 bQ\        43 | wA1 /bQ        46 KEEP
+594/605 ply  7 book bA1 wA1\      -44 | bA2 -bQ       -53 KEEP
+595/605 ply  4 book wA1 wQ\        22 | wA1 wP\        21 KEEP
+596/605 ply  4 book wQ wA1/        49 | wA2 wP/        41 KEEP
+597/605 ply 10 book wB1 wM/        32 | wA1 bA1\       16 -
+597/605 ply 10 book wB1 wM/        32 | wA2 -wQ        21 -
+598/605 ply 12 book wA2 /wQ        16 | wA2 /wL         3 -
+599/605 ply  4 book wA1 /wL        41 | wA1 \wQ        41 KEEP
+600/605 ply  6 book wM wA1-        38 | wB1 wA1-       33 KEEP
+601/605 ply  6 book wA1 -bM        35 | wA1 /bM        11 -
+602/605 ply  7 book bA1 wM/       -18 | bM -bQ        -34 -
+603/605 ply  7 book bA1 \bP       -38 | bA1 -bL       -51 -
+604/605 ply  5 book bQ /bA1       -17 | bM /bA1       -39 -
+605/605 ply  8 book wM wA1/        33 | wB1 wA1-       39 KEEP
